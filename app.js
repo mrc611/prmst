@@ -9,66 +9,7 @@ const operations = {
   parts: ["Расходники и запчасти", "M6 4h12l5 8-5 8H6l-4-8z M16 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"]
 };
 
-const materials = [
-  ["steel", "Сталь"],
-  ["stainless", "Нержавеющая сталь"],
-  ["aluminum", "Алюминий"],
-  ["copper", "Медь и латунь"],
-  ["galvanized", "Оцинковка"],
-  ["other", "Другой материал"]
-];
-
-const ladders = {
-  sheet: [
-    { key: "material", title: "Какой материал режете?", values: materials },
-    { key: "thickness", title: "Максимальная толщина", values: [["t3", "До 3 мм"], ["t6", "До 6 мм"], ["t10", "До 10 мм"], ["t12", "До 12 мм"], ["t20", "До 20 мм"], ["t25", "До 25 мм"], ["t30", "Больше 25 мм"]] },
-    { key: "format", title: "Формат листа", values: [["std", "1500 × 3000 мм"], ["big", "2000 × 6000 мм"], ["bigger", "Больше 2000 × 6000"]] },
-    { key: "automation", title: "Загрузка и защита", values: [["manual", "Ручная загрузка"], ["table", "Сменный стол"], ["cabin", "Защитная кабина"]] }
-  ],
-  tube: [
-    { key: "material", title: "Какой материал режете?", values: materials },
-    { key: "size", title: "Максимальное сечение", values: [["d60", "До 60 мм"], ["d120", "До 120 мм"], ["d200", "До 200 мм"], ["d400", "Больше 200 мм"]] },
-    { key: "length", title: "Длина заготовки", values: [["l3", "До 3 метров"], ["l6", "До 6 метров"], ["l12", "До 12 метров"]] },
-    { key: "blank", title: "Что режете", values: [["round", "Круглые трубы"], ["profile", "Профиль и квадрат"], ["both", "И то, и другое"]] }
-  ],
-  bend: [
-    { key: "material", title: "Какой материал гнёте?", values: materials },
-    { key: "thickness", title: "Максимальная толщина", values: [["t2", "До 2 мм"], ["t4", "До 4 мм"], ["t8", "До 8 мм"], ["t12", "Больше 8 мм"]] },
-    { key: "length", title: "Длина гиба", values: [["l1600", "До 1600 мм"], ["l3200", "До 3200 мм"], ["l4000", "До 4000 мм"], ["lmore", "Больше 4000 мм"]] },
-    { key: "control", title: "Управление", values: [["manual", "Ручная подача"], ["controller", "Контроллер"], ["cnc", "ЧПУ"]] }
-  ],
-  turn: [
-    { key: "part", title: "Что точите", values: [["shafts", "Валы и втулки"], ["flanges", "Фланцы и диски"], ["other", "Другие детали"]] },
-    { key: "size", title: "Максимальный диаметр", values: [["d300", "До 300 мм"], ["d600", "До 600 мм"], ["d1000", "До 1000 мм"], ["dmore", "Больше 1000 мм"]] },
-    { key: "batch", title: "Размер партий", values: [["one", "Единичные детали"], ["series", "Серия"], ["mass", "Массовое производство"]] }
-  ],
-  mill: [
-    { key: "part", title: "Что фрезеруете", values: [["planes", "Плоскости и пазы"], ["shapes", "Детали сложной формы"], ["other", "Другие детали"]] },
-    { key: "size", title: "Размер стола", values: [["s600", "До 600 мм"], ["s1000", "До 1000 мм"], ["s2000", "До 2000 мм"], ["smore", "Больше 2000 мм"]] },
-    { key: "axes", title: "Число осей", values: [["a3", "3 оси"], ["a4", "4 оси"], ["a5", "5 осей"], ["any", "Пока не знаю"]] }
-  ],
-  weld: [
-    { key: "task", title: "Что нужно делать", values: [["weld", "Сварка"], ["clean", "Очистка"], ["both", "Сварка и очистка"]] },
-    { key: "material", title: "Какой материал", values: materials },
-    { key: "thickness", title: "Толщина металла", values: [["w2", "До 2 мм"], ["w4", "До 4 мм"], ["w8", "До 8 мм"], ["wmore", "Больше 8 мм"]] },
-    { key: "mode", title: "Режим работы", values: [["hand", "Ручной"], ["auto", "Автоматизация"], ["any", "Пока не знаю"]] }
-  ],
-  punch: [
-    { key: "material", title: "Какой материал пробиваете?", values: materials },
-    { key: "thickness", title: "Максимальная толщина", values: [["t2", "До 2 мм"], ["t4", "До 4 мм"], ["t6", "До 6 мм"], ["t8", "До 8 мм"]] },
-    { key: "format", title: "Формат листа", values: [["std", "1500 × 3000 мм"], ["big", "2000 × 6000 мм"], ["bigger", "Больше 2000 × 6000"]] }
-  ],
-  parts: [
-    { key: "kind", title: "Что нужно", values: [["consumables", "Расходные материалы"], ["spares", "Запчасти"], ["help", "Нужна помощь с выбором"]] },
-    { key: "machine", title: "Знаете станок", values: [["own", "Да, знаю серию"], ["unknown", "Нет, нужен подбор"]] }
-  ]
-};
-
-const conditions = [
-  { key: "budget", title: "Бюджет на станок", hint: "Ориентировочный коридор — без него подбор шире.", values: [["b3", "До 3 млн ₽"], ["b8", "3–8 млн ₽"], ["b15", "8–15 млн ₽"], ["b30", "15–30 млн ₽"], ["bmore", "Больше 30 млн ₽"], ["bnone", "Пока не определён"]] },
-  { key: "start", title: "Когда нужен запуск", values: [["s1", "До 1 месяца"], ["s3", "1–3 месяца"], ["s6", "3–6 месяцев"], ["slater", "Позже"]] },
-  { key: "payment", title: "Как планируете оплачивать", values: [["own", "Свои средства"], ["lease", "Лизинг"], ["tender", "Тендер"], ["undecided", "Пока не решил"]] }
-];
+const { ladders, conditions } = window.primeSelector;
 
 const budgetLimit = { b3: 3000000, b8: 8000000, b15: 15000000, b30: 30000000, bmore: Infinity, bnone: null };
 
@@ -76,10 +17,15 @@ const tableNames = { single: "один рабочий стол", cabin: "защ�
 
 const question = document.querySelector("#question");
 const intro = document.querySelector("#intro");
+const startTitle = Array.from(question.childNodes, node => node.cloneNode(true));
+const startIntro = intro.textContent;
+const workspace = document.querySelector(".workspace");
+const evidenceBox = document.querySelector("#scene-evidence");
 const choices = document.querySelector("#choices");
 const shortlist = document.querySelector("#shortlist");
 const taskForm = document.querySelector("#task-search");
 const taskQuery = document.querySelector("#task-query");
+const taskExample = document.querySelector("#task-example");
 const searchFeedback = document.querySelector("#search-feedback");
 const choiceHeading = document.querySelector(".choice-heading");
 const sceneActions = document.querySelector("#scene-actions");
@@ -87,13 +33,43 @@ const sceneNav = document.querySelector("#scene-nav");
 const chipsBox = document.querySelector("#passport-chips");
 const panel = document.querySelector("#panel");
 const panelContent = document.querySelector("#panel-content");
-const countEl = document.querySelector("#count");
-const countLabel = document.querySelector("#count-label");
-const resultNote = document.querySelector("#result-note");
-const resultFacts = document.querySelector("#result-facts");
+const basket = document.querySelector("#selection-basket");
+const basketNeeds = document.querySelector("#basket-needs");
+const basketNote = document.querySelector("#basket-note");
+const basketSeries = document.querySelector("#basket-series");
 const catalog = window.primeCatalog;
 const seriesData = window.primeSeries || {};
 const storageKey = "prime-task";
+const taskHistoryKey = "prime-task-history";
+const privacyUrl = document.querySelector('meta[name="lead-privacy-url"]')?.content;
+const leadActions = {
+  quote: ["Запросить расчёт", "Приложим параметры подбора к запросу на расчёт."],
+  demo: ["Запросить видеопоказ", "Согласуем время и возможность показать оборудование."],
+  engineer: ["Связаться с инженером", "Передадим инженеру паспорт задачи и ваш контакт."],
+  trial: ["Пробная обработка", "Укажите материал и размеры. Чертёж можно приложить на странице задачи, когда загрузка подключена."],
+  reserve: ["Запросить бронь", "Менеджер проверит наличие и подтвердит условия брони."]
+};
+const utm = captureUtm();
+const previewAfter = { sheet: 3, weld: 2 };
+const catalogPaths = {
+  sheet: "/catalog/lazernaya-rezka-lista/",
+  tube: "/catalog/dlya-rezki-trub-i-profilya/",
+  bend: "/catalog/gibochnye-stanki/",
+  turn: "/catalog/tokarnoe-oborudovanie/",
+  mill: "/catalog/frezernye-stanki-po-metallu/",
+  weld: "/catalog/lazernaya-svarka-i-ochistka/",
+  punch: "/catalog/probivnye-pressy/",
+  parts: "/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/"
+};
+
+function seriesHref(item) {
+  return "/catalog/" + item.category + "/" + item.id + "/";
+}
+
+function modelHref([code, operation, seriesId]) {
+  const item = seriesData[operation]?.find(series => series.id === seriesId);
+  return item ? seriesHref(item) + "#" + code.toLowerCase() : "/podbor/" + operation;
+}
 
 const operationTerms = {
   sheet: ["лист", "листа", "листовой", "листовую", "лазер", "лазером", "лазерная резка", "резка листа", "раскрой листа", "раскрой металла", "плазма", "плазменная резка", "гильотина"],
@@ -110,6 +86,22 @@ let state = { op: "", answers: [], skipped: false };
 let compare = [];
 let motion;
 let returnFocus;
+let lastTrackedRoute;
+let lastSyncedDraft;
+let draftQueue = Promise.resolve();
+
+function captureUtm() {
+  const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  const query = new URLSearchParams(location.search);
+  const values = Object.fromEntries(keys.filter(key => query.has(key)).map(key => [key, query.get(key).slice(0, 200)]));
+  try {
+    if (Object.keys(values).length) sessionStorage.setItem("prime-utm", JSON.stringify(values));
+    else return JSON.parse(sessionStorage.getItem("prime-utm")) || {};
+  } catch {
+    // The form still works without browser storage.
+  }
+  return values;
+}
 
 function stepsFor(op) {
   if (!op || !ladders[op]) return [];
@@ -121,7 +113,7 @@ function stageIndex() {
   const params = ladders[state.op];
   const stages = stepsFor(state.op);
   if (state.answers.length >= stages.length) return 3;
-  if (state.skipped && state.answers.length >= params.length) return 3;
+  if (state.skipped) return 3;
   return state.answers.length < params.length ? 1 : 2;
 }
 
@@ -140,39 +132,88 @@ function labelOf(step, value) {
 }
 
 function routeFromState() {
-  if (!state.op) return "";
+  if (!state.op) return "/";
   const tail = state.answers.map(value => "/" + value).join("");
-  return "#podbor/" + state.op + tail + (state.skipped ? "/skip" : "");
+  return "/podbor/" + state.op + tail + (state.skipped ? "/skip" : "");
 }
 
 function go(route) {
-  if (location.hash === route) render(true);
-  else location.hash = route;
+  const path = route || "/";
+  const series = new URLSearchParams(location.search).get("series");
+  const operation = path.split("/")[2];
+  const preserve = series && seriesData[operation]?.some(item => item.id === series);
+  const href = path + (preserve ? "?series=" + encodeURIComponent(series) : "");
+  if (location.pathname + location.search !== href || location.hash) history.pushState(null, "", href);
+  parseRoute();
+  render(true);
 }
 
 function parseRoute() {
-  const parts = decodeURIComponent(location.hash.replace(/^#/, "")).split("/").filter(Boolean);
+  const path = location.hash.startsWith("#podbor/") ? "/" + location.hash.slice(1) : location.pathname;
   state = { op: "", answers: [], skipped: false };
-  if (parts[0] !== "podbor" || !operations[parts[1]]) return;
-  state.op = parts[1];
-  const stages = stepsFor(state.op);
-  for (const part of parts.slice(2)) {
-    if (part === "skip") {
-      state.skipped = true;
-      continue;
+  const parsed = readTaskRoute(path);
+  if (parsed) {
+    state = parsed;
+    if (path !== routeFromState() || location.hash.startsWith("#podbor/")) {
+      history.replaceState(null, "", routeFromState() + location.search);
     }
-    const step = stages[state.answers.length];
-    if (!step || !step.values.some(([id]) => id === part)) break;
-    state.answers.push(part);
   }
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = new URL(catalogPaths[state.op] || "/", canonical.href);
+}
+
+function readTaskRoute(path) {
+  const [, section, op, ...tail] = path.split("/");
+  if (section !== "podbor" || !Object.hasOwn(operations, op)) return null;
+  const stages = stepsFor(op);
+  const answers = [];
+  for (const part of tail) {
+    const step = stages[answers.length];
+    if (!step?.values.some(([id]) => id === part)) break;
+    answers.push(part);
+  }
+  const skipped = op !== "parts" && answers.length >= (previewAfter[op] ?? ladders[op].length)
+    && tail.length === answers.length + 1 && tail.at(-1) === "skip";
+  return { op, answers, skipped };
 }
 
 function save() {
+  const route = routeFromState();
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ route: routeFromState() }));
+    localStorage.setItem(storageKey, JSON.stringify({ route }));
   } catch {
     // Navigation remains available when the browser restricts storage.
   }
+  if (privacyUrl && lastSyncedDraft !== route) {
+    lastSyncedDraft = route;
+    draftQueue = draftQueue.then(() => fetch("/api/draft", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ route })
+    })).catch(() => {});
+  }
+}
+
+function storedTaskRoute() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey))?.route;
+    return typeof saved === "string" ? saved.replace(/^#podbor\//, "/podbor/") : "";
+  } catch {
+    return "";
+  }
+}
+
+function submittedTasks() {
+  try {
+    const tasks = JSON.parse(localStorage.getItem(taskHistoryKey));
+    return Array.isArray(tasks) ? tasks.filter(item => /^\/task\/[0-9a-f]{16}\/$/.test(item?.path)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberTask(url, reference, op) {
+  const path = new URL(url, location.origin).pathname;
+  const recent = [{ path, reference, op }, ...submittedTasks().filter(item => item.path !== path)].slice(0, 8);
+  try { localStorage.setItem(taskHistoryKey, JSON.stringify(recent)); } catch {}
 }
 
 function button(label, className, action) {
@@ -184,19 +225,8 @@ function button(label, className, action) {
   return node;
 }
 
-function makeChoice(label, path, action) {
+function makeChoice(label, action) {
   const card = button("", "choice", action);
-  if (path) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 26 26");
-    svg.setAttribute("aria-hidden", "true");
-    const shape = document.createElementNS(svg.namespaceURI, "path");
-    shape.setAttribute("d", path);
-    svg.append(shape);
-    card.append(svg);
-  } else {
-    card.append(document.createElement("span"));
-  }
   const title = document.createElement("span");
   title.textContent = label;
   card.append(title);
@@ -220,12 +250,29 @@ function money(value) {
   return "от " + new Intl.NumberFormat("ru-RU").format(value) + " ₽";
 }
 
+function seriesFit(item, answers, operation = state.op) {
+  const checks = [];
+  if (answers.material && answers.thickness) {
+    const openRange = operation === "sheet" && answers.thickness === "t30"
+      || operation === "weld" && answers.thickness === "wmore";
+    const amount = Number(answers.thickness.slice(1));
+    const maximum = item.limits?.materialThicknessMm?.[answers.material];
+    checks.push(openRange || !Number.isFinite(amount) || maximum == null ? null : maximum >= amount);
+  }
+  if (operation === "sheet" && answers.format) {
+    const target = { std: [1500, 3000], big: [2000, 6000] }[answers.format];
+    const actual = item.limits?.workAreaMm?.slice().sort((a, b) => a - b);
+    checks.push(actual && target ? actual.every((value, index) => value >= target[index]) : null);
+  }
+  return checks.includes(false) ? false : checks.length && checks.every(Boolean) ? true : null;
+}
+
 function filterSeries() {
   const all = seriesData[state.op] || [];
   const answers = answerMap();
   let items = all.slice();
   if (state.op === "sheet") {
-    if (answers.automation === "cabin") items = items.filter(item => item.table === "cabin" || item.table === "swap");
+    if (answers.automation === "cabin") items = items.filter(item => item.table === "cabin" || item.cabin);
     else if (answers.automation === "table") items = items.filter(item => item.table === "swap");
     if (answers.format === "bigger") items = items.filter(item => item.wide);
   }
@@ -235,69 +282,63 @@ function filterSeries() {
   }
   if (state.op === "bend" && answers.control === "cnc") items = items.filter(item => !item.id.endsWith("controller"));
   if (state.op === "bend" && answers.control === "controller") items = items.filter(item => item.id.endsWith("controller"));
+  if (state.op === "parts" && answers.kind === "spares") items = items.filter(item => item.category === "zapchasti");
+  if (state.op === "parts" && answers.kind === "consumables") items = items.filter(item => item.category !== "zapchasti");
+  items = items.filter(item => seriesFit(item, answers) !== false);
   const limit = answers.budget ? budgetLimit[answers.budget] : null;
   const within = limit ? items.filter(item => item.priceFrom == null || item.priceFrom <= limit) : items;
   const over = limit ? items.filter(item => item.priceFrom != null && item.priceFrom > limit) : [];
+  const preferred = new URLSearchParams(location.search).get("series");
   const sorted = within.slice().sort((a, b) => {
+    const fit = Number(seriesFit(b, answers) === true) - Number(seriesFit(a, answers) === true);
+    if (fit) return fit;
+    if (Boolean(a.available) !== Boolean(b.available)) return Number(Boolean(b.available)) - Number(Boolean(a.available));
+    if (preferred && (a.id === preferred || b.id === preferred)) return a.id === preferred ? -1 : 1;
     if (a.priceFrom == null && b.priceFrom == null) return b.models - a.models;
     if (a.priceFrom == null) return 1;
     if (b.priceFrom == null) return -1;
-    return a.priceFrom - b.priceFrom || b.models - a.models;
+    return a.priceFrom - b.priceFrom || (a.leadDays ?? Infinity) - (b.leadDays ?? Infinity) || b.models - a.models;
   });
   return { total: all.length, items: sorted, over: over.sort((a, b) => a.priceFrom - b.priceFrom) };
 }
 
-function renderLive() {
-  resultFacts.replaceChildren();
-  resultFacts.hidden = true;
-  if (!state.op) {
-    countEl.textContent = catalog.total;
-    countLabel.textContent = "позиций в каталоге";
-    resultNote.textContent = "Выберите операцию, чтобы сузить список оборудования.";
+function renderBasket(selection) {
+  basket.hidden = state.answers.length === 0;
+  basketNeeds.replaceChildren();
+  basketSeries.replaceChildren();
+  basketSeries.hidden = true;
+  if (basket.hidden) {
+    basketNote.textContent = "";
     return;
   }
-  const { total, items } = filterSeries();
-  if (!total) {
-    countEl.textContent = catalog.counts[state.op] ?? 0;
-    countLabel.textContent = "позиций в категории";
-    resultNote.textContent = "Серии по этому направлению подберёт инженер: каталог ещё не размечен по параметрам.";
-    return;
+  const steps = stepsFor(state.op);
+  const labels = [operations[state.op][0], ...state.answers.map((value, index) => labelOf(steps[index], value))];
+  for (const label of labels) {
+    const tag = document.createElement("li");
+    tag.textContent = label;
+    basketNeeds.append(tag);
   }
-  countEl.textContent = items.length;
-  countLabel.textContent = "из " + total + " серий";
-  const prices = items.map(item => item.priceFrom).filter(value => value != null);
-  const answers = answerMap();
-  const parts = [operations[state.op][0]];
-  const material = labelOf(ladders[state.op].find(step => step.key === "material"), answers.material);
-  if (material) parts.push(material.toLowerCase());
-  const thickness = labelOf(ladders[state.op].find(step => step.key === "thickness"), answers.thickness);
-  if (thickness) parts.push(thickness.toLowerCase());
-  resultNote.textContent = items.length
-    ? "Подбор обновлён: " + parts.join(" · ") + "."
-    : "Под эти условия серий нет — покажем альтернативу ниже.";
-  if (prices.length) {
-    const row = document.createElement("div");
-    const term = document.createElement("dt");
-    term.textContent = "Цена";
-    const value = document.createElement("dd");
-    value.textContent = money(Math.min(...prices));
-    row.append(term, value);
-    resultFacts.append(row);
+
+  let note = "Серии появятся после уточнения параметров.";
+  if (selection) {
+    const { total, items } = selection;
+    if (!total) note = "Подходящие серии уточнит инженер.";
+    else if (!items.length) note = "Под выбранные условия серий нет.";
+    else note = state.answers.length === steps.length ? "Серии по вашим ответам" : "Предварительные варианты";
+
+    for (const item of items.slice(0, 3)) {
+      const row = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = seriesHref(item);
+      link.textContent = item.name;
+      const price = document.createElement("small");
+      price.textContent = money(item.priceFrom);
+      row.append(link, price);
+      basketSeries.append(row);
+    }
+    basketSeries.hidden = !items.length;
   }
-  const stock = document.createElement("div");
-  const stockTerm = document.createElement("dt");
-  stockTerm.textContent = "Наличие";
-  const stockValue = document.createElement("dd");
-  stockValue.textContent = "уточним у инженера";
-  stock.append(stockTerm, stockValue);
-  const limits = document.createElement("div");
-  const limitsTerm = document.createElement("dt");
-  limitsTerm.textContent = "Материал и толщина";
-  const limitsValue = document.createElement("dd");
-  limitsValue.textContent = "по паспорту задачи";
-  limits.append(limitsTerm, limitsValue);
-  resultFacts.append(stock, limits);
-  resultFacts.hidden = false;
+  if (basketNote.textContent !== note) basketNote.textContent = note;
 }
 
 function renderChips() {
@@ -327,7 +368,7 @@ function passportText(seriesName = "") {
     const step = stages[index];
     if (step) lines.push(step.title + ": " + labelOf(step, value));
   });
-  if (state.skipped) lines.push("Условия: пропущены");
+  if (state.skipped) lines.push("Часть вопросов пропущена");
   return lines.join("\n");
 }
 
@@ -349,10 +390,19 @@ function renderOperations() {
   taskForm.hidden = false;
   choiceHeading.hidden = false;
   sceneActions.hidden = false;
-  question.textContent = "Опишите задачу";
-  intro.textContent = "Выберите направление — дальше уточним параметры.";
-  for (const [key, [title, path]] of Object.entries(operations)) {
-    choices.append(makeChoice(title, path, () => go("#podbor/" + key)));
+  if (window.primeExperiment?.title) question.textContent = window.primeExperiment.title;
+  else question.replaceChildren(...startTitle.map(node => node.cloneNode(true)));
+  intro.textContent = startIntro;
+  sceneActions.querySelector("[data-continue-task]")?.remove();
+  const draft = storedTaskRoute();
+  const saved = readTaskRoute(draft);
+  if (saved) {
+    const resume = button("Продолжить · " + operations[saved.op][0], "plain", () => go(draft));
+    resume.dataset.continueTask = "";
+    sceneActions.append(resume);
+  }
+  for (const [key, [title]] of Object.entries(operations)) {
+    choices.append(makeChoice(title, () => go("/podbor/" + key)));
   }
 }
 
@@ -367,7 +417,7 @@ function renderQuestion() {
   const level = index < ladders[state.op].length ? "Параметры" : "Условия";
   intro.textContent = "Шаг " + (index + 1) + " из " + stages.length + " · " + level + (step.hint ? ". " + step.hint : "");
   for (const [id, label] of step.values) {
-    const card = makeChoice(label, operations[state.op][1], () => {
+    const card = makeChoice(label, () => {
       state.answers = state.answers.slice(0, index).concat(id);
       state.skipped = false;
       go(routeFromState());
@@ -377,31 +427,61 @@ function renderQuestion() {
   }
   sceneNav.hidden = false;
   sceneNav.append(button("Назад", "plain", () => {
-    if (state.answers.length) state.answers = state.answers.slice(0, -1);
-    go(state.answers.length || state.op ? routeFromState() : "");
+    if (!state.answers.length) {
+      go("/");
+      return;
+    }
+    state.answers = state.answers.slice(0, -1);
+    go(routeFromState());
   }));
+  if (privacyUrl) sceneNav.append(leadButton("engineer", "plain"));
   if (index >= ladders[state.op].length) {
     sceneNav.append(button("Пропустить условия", "outline", () => {
+      state.skipped = true;
+      go(routeFromState());
+    }));
+  } else if (index >= previewAfter[state.op]) {
+    sceneNav.append(button("Посмотреть серии", "outline", () => {
       state.skipped = true;
       go(routeFromState());
     }));
   }
 }
 
-function renderResult() {
+function refineShortlist() {
+  state.answers = state.answers.slice(0, ladders[state.op].length);
+  state.skipped = false;
+  go(routeFromState());
+}
+
+function leadButton(action, style, item) {
+  return button(leadActions[action][0], style, () => openPanel(action, item));
+}
+
+function shortlistActions(actions) {
+  const row = document.createElement("div");
+  row.className = "shortlist-actions";
+  if (privacyUrl) {
+    actions.forEach((action, index) => {
+      row.append(leadButton(action, index === 0 ? "search-submit" : "outline"));
+    });
+  }
+  row.append(button("Скопировать паспорт задачи", "plain", event => copyPassport("", event.currentTarget)));
+  return row;
+}
+
+function renderResult({ total, items, over }) {
   taskForm.hidden = true;
   choiceHeading.hidden = true;
   sceneActions.hidden = true;
-  const { total, items, over } = filterSeries();
   question.textContent = "Подборка";
   const answers = answerMap();
   if (!total) {
     intro.textContent = "По этому направлению серии подбирает инженер: каталог ещё не размечен по параметрам.";
     const note = document.createElement("p");
     note.className = "shortlist-note";
-    note.textContent = "Мы сохранили паспорт задачи. Отправьте его инженеру — он вернётся с 1–3 сериями и ценой.";
-    shortlist.append(note);
-    shortlist.append(button("Скопировать паспорт задачи", "outline", event => copyPassport("", event.currentTarget)));
+    note.textContent = "Паспорт задачи готов. Его можно передать инженеру для уточнения.";
+    shortlist.append(note, shortlistActions(["engineer"]));
     shortlist.append(button("Изменить параметры", "plain", () => {
       state.answers = state.answers.slice(0, ladders[state.op].length - 1);
       go(routeFromState());
@@ -418,23 +498,14 @@ function renderResult() {
       : "Можно изменить бюджет или снять ограничение по формату — пересчитаем подбор.";
     shortlist.append(note);
     if (alternative) shortlist.append(seriesCard(alternative, answers, "Ближайшая по цене"));
-          shortlist.append(button("Изменить условия", "plain", () => {
-      state.answers = state.answers.slice(0, ladders[state.op].length);
-      state.skipped = false;
-      go(routeFromState());
-    }));
+    shortlist.append(shortlistActions(["engineer"]));
+    shortlist.append(button("Уточнить подбор", "plain", refineShortlist));
     return;
   }
-  intro.textContent = items.length + " из " + total + " серий — показываем до трёх, от меньшей цены.";
+  intro.textContent = "Показываем до трёх серий с учётом задачи, наличия и цены.";
   for (const item of items.slice(0, 3)) shortlist.append(seriesCard(item, answers));
-  const actions = document.createElement("div");
-  actions.className = "shortlist-actions";
-  actions.append(button("Скопировать паспорт задачи", "outline", event => copyPassport("", event.currentTarget)));
-  actions.append(button("Изменить условия", "plain", () => {
-    state.answers = state.answers.slice(0, ladders[state.op].length);
-    state.skipped = false;
-    go(routeFromState());
-  }));
+  const actions = shortlistActions(["quote", "demo", "engineer", "trial", "reserve"]);
+  actions.append(button("Уточнить подбор", "plain", refineShortlist));
   shortlist.append(actions);
   renderCompare();
 }
@@ -459,18 +530,20 @@ function seriesCard(item, answers, badge = "") {
   facts.className = "series-facts";
   const why = document.createElement("div");
   const whyTerm = document.createElement("dt");
-  whyTerm.textContent = "Почему подходит";
+  whyTerm.textContent = "Основание для отбора";
   const whyValue = document.createElement("dd");
   const reasons = [];
   if (tableNames[item.table]) reasons.push(tableNames[item.table]);
   if (item.role === "weld") reasons.push("сварка");
   if (item.role === "clean") reasons.push("очистка");
   reasons.push(item.models + " моделей — есть из чего выбрать");
-  if (answers.budget && budgetLimit[answers.budget] && item.priceFrom != null) reasons.push("укладывается в бюджет");
+  if (answers.budget && budgetLimit[answers.budget] && item.priceFrom != null &&
+      item.priceFrom <= budgetLimit[answers.budget]) reasons.push("цена «от» в пределах бюджета");
   why.append(whyTerm, whyValue);
-  whyValue.textContent = reasons.join(", ") + (item.priceFrom == null
-    ? ". Цену, материал и толщину подтвердит инженер."
-    : ". Материал и толщину подтвердит инженер.");
+  if (seriesFit(item, answers) === true) reasons.unshift("выбранные параметры подтверждены характеристиками серии");
+  else reasons.push("технические параметры нужно подтвердить");
+  if (item.available) reasons.push("в наличии: " + item.available);
+  whyValue.textContent = reasons.join(", ") + ".";
   facts.append(why);
   card.append(facts);
   const actions = document.createElement("div");
@@ -483,7 +556,16 @@ function seriesCard(item, answers, badge = "") {
     compareToggle.disabled = true;
     compareToggle.title = "Сравнить можно до трёх серий";
   }
-  actions.append(button("Спросить про серию", "outline", event => copyPassport(item.name, event.currentTarget)), compareToggle);
+  actions.append(button("Скопировать паспорт", "outline", event => copyPassport(item.name, event.currentTarget)), compareToggle);
+  if (privacyUrl) actions.prepend(leadButton("quote", "outline", item));
+  if (catalogPaths[state.op]) {
+    const link = document.createElement("a");
+    link.className = "plain";
+    link.href = seriesHref(item);
+    link.textContent = "О серии";
+    link.setAttribute("aria-label", "О серии «" + item.name + "»");
+    actions.append(link);
+  }
   card.append(actions);
   return card;
 }
@@ -492,6 +574,7 @@ function toggleCompare(id) {
   const index = compare.indexOf(id);
   if (index >= 0) compare.splice(index, 1);
   else if (compare.length < 3) compare.push(id);
+  window.primeTrack?.("compare", state.answers.length, state.op);
   render(false);
   const toggle = shortlist.querySelector('[data-compare-id="' + id + '"]');
   if (toggle) toggle.focus({ preventScroll: true });
@@ -534,7 +617,7 @@ function renderCompare() {
   const rows = [
     ["Цена «от»", item => money(item.priceFrom)],
     ["Моделей в серии", item => String(item.models)],
-    ["Наличие", () => "уточним у инженера"]
+    ["Наличие", item => item.available ? "Свободно: " + item.available : "уточним у инженера"]
   ];
   for (const [label, value] of rows) {
     const row = document.createElement("tr");
@@ -561,6 +644,9 @@ function renderCompare() {
 function render(focus = false) {
   if (!panel.hidden) closePanel(false);
   const stage = stageIndex();
+  const selection = stage >= 2 ? filterSeries() : null;
+  const basketWasHidden = basket.hidden;
+  workspace.toggleAttribute("data-selector-start", stage === 0);
   if (stage !== 3) compare = [];
   document.querySelectorAll(".steps li").forEach((step, position) => {
     step.classList.toggle("done", position < stage);
@@ -568,7 +654,7 @@ function render(focus = false) {
     if (position === stage) step.setAttribute("aria-current", "step");
     else step.removeAttribute("aria-current");
   });
-  document.querySelector("#selection").textContent = state.op ? operations[state.op][0] : "Выбор задачи";
+  document.querySelector("#selection").textContent = state.op ? operations[state.op][0] : "Определяем тип обработки";
   choices.hidden = false;
   shortlist.hidden = false;
   choices.replaceChildren();
@@ -576,16 +662,41 @@ function render(focus = false) {
   sceneNav.hidden = true;
   sceneNav.replaceChildren();
   renderChips();
-  renderLive();
+  renderBasket(selection);
+  renderEvidence();
   if (stage === 0) renderOperations();
-  else if (stage === 3) renderResult();
+  else if (stage === 3) renderResult(selection);
   else renderQuestion();
   if (state.op) save();
+  const route = routeFromState();
+  if (state.op && lastTrackedRoute !== route) {
+    const event = stage === 3 ? "shortlist" : state.answers.length === 0 ? "operation" : stage === 2 ? "conditions" : "parameters";
+    window.primeTrack?.(event, state.answers.length, state.op);
+  }
+  lastTrackedRoute = route;
   if (focus) {
-    question.focus({ preventScroll: true });
+    question.focus();
+    animate([intro]);
+    if (basketWasHidden && !basket.hidden) animate([basket]);
     animate([...choices.children]);
     animate([...shortlist.children]);
   }
+}
+
+function renderEvidence() {
+  evidenceBox.replaceChildren();
+  const { material } = answerMap();
+  const examples = (window.primeEvidence || []).filter(item =>
+    item.operation === state.op && (!material || item.material === material)
+  ).slice(0, 2);
+  for (const item of examples) {
+    const link = document.createElement("a");
+    link.className = "outline";
+    link.href = item.href;
+    link.textContent = "Кейс · " + item.title;
+    evidenceBox.append(link);
+  }
+  evidenceBox.hidden = examples.length === 0;
 }
 
 function showSearchMessage(message, suggestions = []) {
@@ -597,11 +708,11 @@ function showSearchMessage(message, suggestions = []) {
   if (suggestions.length) {
     const list = document.createElement("div");
     list.className = "search-suggestions";
-    for (const [label, key] of suggestions) {
+    for (const [label, key, answers] of suggestions) {
       list.append(button(label, "suggestion", () => {
         taskQuery.value = "";
         searchFeedback.hidden = true;
-        go("#podbor/" + key);
+        go("/podbor/" + [key, ...(answers || [])].join("/"));
       }));
     }
     searchFeedback.append(list);
@@ -620,9 +731,7 @@ function findTaskLocally(query, fallbackMessage = "") {
   const models = normalized.length >= 2 ? catalog.models.filter(([code]) => code.toLocaleLowerCase("ru-RU").includes(normalized)).slice(0, 5) : [];
   const exactModel = models.find(([code]) => code.toLocaleLowerCase("ru-RU") === normalized);
   if (exactModel) {
-    const route = "#podbor/" + exactModel[1];
-    if (fallbackMessage) showSearchMessage(fallbackMessage, [["Модель " + exactModel[0], exactModel[1]]]);
-    else go(route);
+    location.assign(modelHref(exactModel));
     return;
   }
 
@@ -641,7 +750,7 @@ function findTaskLocally(query, fallbackMessage = "") {
   if (hasSheet && !hasWeldOrClean && /рез|лазер|раскро/.test(normalized)) resolved = "sheet";
   if (resolved) {
     if (fallbackMessage) showSearchMessage(fallbackMessage + " По ключевым словам подходит направление:", [[operations[resolved][0], resolved]]);
-    else go("#podbor/" + resolved);
+    else go("/podbor/" + resolved);
     return;
   }
 
@@ -694,7 +803,9 @@ taskForm.addEventListener("submit", async event => {
     return;
   }
   const submit = taskForm.querySelector(".search-submit");
+  const submittedRoute = routeFromState();
   submit.disabled = true;
+  taskExample.disabled = true;
   taskQuery.readOnly = true;
   submit.setAttribute("aria-busy", "true");
   showSearchMessage("Сверяем описание с направлениями каталога…");
@@ -705,6 +816,7 @@ taskForm.addEventListener("submit", async event => {
       body: JSON.stringify({ task })
     });
     const result = await response.json();
+    if (routeFromState() !== submittedRoute) return;
     if (!response.ok) {
       findTaskLocally(task, result.error || "ИИ-подбор временно недоступен.");
     } else if (result.operationKey && Object.hasOwn(operations, result.operationKey)) {
@@ -712,19 +824,35 @@ taskForm.addEventListener("submit", async event => {
       const description = [result.summary, result.clarifyingQuestion].filter(Boolean).join(" ");
       const note = (confidence < 0.55 ? "Предварительно подходит направление: " : "Подходит направление: ")
         + operations[result.operationKey][0] + (description ? ". " + description : ".");
-      showSearchMessage(note, [["Продолжить подбор · " + operations[result.operationKey][0], result.operationKey]]);
+      const path = readTaskRoute("/podbor/" + [result.operationKey, ...(Array.isArray(result.answers) ? result.answers : [])].join("/"));
+      const labels = path?.answers.map((value, index) => labelOf(ladders[result.operationKey][index], value)) || [];
+      const options = [["Продолжить подбор · " + operations[result.operationKey][0], result.operationKey]];
+      if (labels.length) {
+        options.unshift(["Подтвердить · " + labels.join(" · "), result.operationKey, path.answers]);
+        options[1][0] = "Выбрать параметры вручную";
+      }
+      showSearchMessage(note, options);
     } else {
       const note = [result.summary, result.clarifyingQuestion].filter(Boolean).join(" ")
         || "Не удалось однозначно определить операцию. Выберите направление из каталога ниже.";
       showSearchMessage(note);
     }
   } catch {
-    findTaskLocally(task, "ИИ-сервер сейчас недоступен.");
+    if (routeFromState() === submittedRoute) findTaskLocally(task, "ИИ-сервер сейчас недоступен.");
   } finally {
+    if (routeFromState() !== submittedRoute) searchFeedback.hidden = true;
     submit.disabled = false;
+    taskExample.disabled = false;
     taskQuery.readOnly = false;
     submit.removeAttribute("aria-busy");
   }
+});
+
+taskExample.addEventListener("click", () => {
+  taskQuery.value = taskExample.dataset.example;
+  taskQuery.focus();
+  taskQuery.setSelectionRange(taskQuery.value.length, taskQuery.value.length);
+  searchFeedback.hidden = true;
 });
 
 taskQuery.addEventListener("input", () => {
@@ -750,18 +878,162 @@ function closePanel(restore = true) {
   panel.hidden = true;
   render(false);
   if (!restore) return;
-  const target = returnFocus && document.contains(returnFocus) && !returnFocus.closest("#panel") ? returnFocus : question;
+  const target = returnFocus?.getClientRects().length && !returnFocus.closest("#panel")
+    ? returnFocus
+    : returnFocus?.closest(".motion-nav")?.querySelector("summary") || question;
   target.focus({ preventScroll: true });
 }
 
-function openPanel(mode) {
+function leadField(form, caption, name, limit, autocomplete) {
+  const label = document.createElement("label");
+  label.textContent = caption;
+  const input = document.createElement("input");
+  input.name = name;
+  input.maxLength = limit;
+  input.autocomplete = autocomplete;
+  input.required = true;
+  label.append(input);
+  form.append(label);
+  return input;
+}
+
+function renderLeadForm(action, item) {
+  window.primeTrack?.("lead_form", state.answers.length, state.op);
+  const title = document.querySelector("#panel-title");
+  const [label, description] = leadActions[action];
+  title.textContent = label;
+  const intro = document.createElement("p");
+  intro.textContent = description;
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Паспорт задачи";
+  const passport = document.createElement("p");
+  passport.className = "lead-passport";
+  passport.textContent = passportText(item?.name);
+  details.append(summary, passport);
+  const form = document.createElement("form");
+  form.className = "lead-form ym-disable-submit";
+  const name = leadField(form, "Ваше имя", "name", 80, "name");
+  name.minLength = 2;
+  const contact = leadField(form, "Телефон, e-mail или @username в Telegram", "contact", 160, "off");
+  let slot;
+  let materialNote;
+  if (action === "trial") {
+    materialNote = leadField(form, "Материал и размеры заготовки", "materialNote", 300, "off");
+  }
+  if (action === "demo") {
+    const label = document.createElement("label");
+    label.textContent = "Время видеопоказа";
+    slot = document.createElement("select");
+    slot.append(new Option("Согласовать время с менеджером", ""));
+    label.append(slot);
+    label.hidden = true;
+    form.append(label);
+    fetch("/api/demo-slots").then(response => response.json()).then(data => {
+      if (!data.slots?.length) return;
+      const format = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Moscow" });
+      data.slots.forEach(item => {
+        const label = format.format(new Date(item.startsAt)) + " (МСК)" + (item.id.startsWith("preview-") ? " · демо" : "");
+        slot.append(new Option(label, item.id));
+      });
+      label.hidden = false;
+    }).catch(() => {});
+  }
+  const trap = document.createElement("input");
+  trap.name = "website";
+  trap.autocomplete = "off";
+  trap.hidden = true;
+  const consentLabel = document.createElement("label");
+  consentLabel.className = "lead-consent";
+  const consent = document.createElement("input");
+  consent.type = "checkbox";
+  consent.required = true;
+  const consentText = document.createElement("span");
+  consentText.textContent = "Согласен на обработку контактных данных по ";
+  const privacy = document.createElement("a");
+  privacy.href = privacyUrl;
+  privacy.target = "_blank";
+  privacy.rel = "noopener";
+  privacy.textContent = "политике конфиденциальности";
+  consentText.append(privacy);
+  consentLabel.append(consent, consentText);
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "search-submit";
+  submit.textContent = "Отправить заявку";
+  const status = document.createElement("p");
+  status.className = "lead-status";
+  status.setAttribute("role", "status");
+  form.append(trap, consentLabel, submit, status);
+  panelContent.append(intro, details, form);
+  name.focus();
+
+  const task = { action, operation: state.op, answers: [...state.answers], series: item?.id || "", utm };
+  const requested = new URLSearchParams(location.search);
+  if (action === "reserve") task.stockUnit = requested.get("stock") || "";
+  if (action === "quote" && item && requested.get("config")) {
+    task.config = requested.get("config");
+    task.extras = requested.get("extras")?.split(",") || [];
+  }
+  let fingerprint;
+  let requestId;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const data = { ...task, name: name.value.trim(), contact: contact.value.trim(), consent: consent.checked, website: trap.value };
+    if (slot) data.slot = slot.value;
+    if (materialNote) data.materialNote = materialNote.value.trim();
+    const nextFingerprint = JSON.stringify(data);
+    if (nextFingerprint !== fingerprint) {
+      requestId = crypto.randomUUID();
+      fingerprint = nextFingerprint;
+    }
+    submit.disabled = true;
+    status.textContent = "Отправляем заявку…";
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...data, requestId }),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Не удалось отправить заявку.");
+      if (!result.reference) throw new Error("Сервер не подтвердил получение заявки.");
+      window.primeTrack?.("lead_sent", task.answers.length, task.operation);
+      if (!form.isConnected) return;
+      title.textContent = "Заявка принята";
+      const confirmation = document.createElement("p");
+      confirmation.textContent = "Номер заявки: " + result.reference + ".";
+      const taskLink = document.createElement("a");
+      taskLink.className = "outline";
+      taskLink.textContent = "Открыть задачу и скачать PDF";
+      taskLink.href = result.taskUrl;
+      taskLink.addEventListener("click", () => rememberTask(taskLink.href, result.reference, task.operation));
+      panelContent.replaceChildren(confirmation, taskLink, button("Вернуться к подбору", "plain", () => closePanel()));
+      title.focus();
+    } catch (error) {
+      status.textContent = error.name === "TimeoutError"
+        ? "Ответ задерживается. Повторите отправку, чтобы получить номер заявки."
+        : error instanceof TypeError ? "Соединение прервалось. Повторите отправку." : error.message;
+      submit.disabled = false;
+    }
+  });
+}
+
+function openPanel(mode, item) {
   if (panel.hidden) returnFocus = document.activeElement;
   panel.hidden = false;
   choices.hidden = true;
   shortlist.hidden = true;
   choiceHeading.hidden = true;
   sceneActions.hidden = true;
+  sceneNav.hidden = true;
   const names = { help: "Помощь с подбором", model: "Поиск модели", tasks: "Мои задачи" };
+  if (Object.hasOwn(leadActions, mode)) {
+    renderLeadForm(mode, item);
+    return;
+  }
   document.querySelector("#panel-title").textContent = names[mode];
   panelContent.replaceChildren();
   const copy = document.createElement("p");
@@ -783,10 +1055,11 @@ function openPanel(mode) {
       if (query.length < 2) return;
       const found = catalog.models.filter(([code]) => code.includes(query)).slice(0, 7);
       if (!found.length) matches.textContent = "Модели с таким кодом не найдены.";
-      for (const [code, key] of found) {
+      for (const model of found) {
+        const [code, key] = model;
         matches.append(button(code + " · " + operations[key][0], "outline", () => {
           closePanel(false);
-          go("#podbor/" + key);
+          location.assign(modelHref(model));
         }));
       }
     });
@@ -794,20 +1067,26 @@ function openPanel(mode) {
     return;
   }
   if (mode === "tasks") {
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
-    if (saved && typeof saved.route === "string" && saved.route.startsWith("#podbor/")) {
-      const [, , op, ...rest] = saved.route.split("/");
-      copy.textContent = (operations[op] ? operations[op][0] : "Подбор") + (rest.length ? " · " + rest.length + " ответов сохранено" : "");
+    const savedRoute = storedTaskRoute();
+    const savedTask = readTaskRoute(savedRoute);
+    if (savedTask) {
+      copy.textContent = operations[savedTask.op][0] + (savedTask.answers.length ? " · Ответов сохранено: " + savedTask.answers.length : "");
       panelContent.append(button("Продолжить подбор", "outline", () => {
         closePanel(false);
-        go(saved.route);
+        go(savedRoute);
       }));
       panelContent.append(button("Начать заново", "plain", () => {
         closePanel(false);
         go("");
       }));
-    } else copy.textContent = "Выбранная операция появится здесь после начала подбора.";
+    } else copy.textContent = "Незавершённый подбор появится здесь после выбора направления.";
+    for (const item of submittedTasks()) {
+      const link = document.createElement("a");
+      link.href = item.path;
+      link.className = "outline";
+      link.textContent = (operations[item.op]?.[0] || "Задача") + " · № " + item.reference;
+      panelContent.append(link);
+    }
   } else {
     copy.textContent = "Опишите задачу в поиске на главном экране — подбор начнётся с направления. Если известен код станка, воспользуйтесь поиском модели.";
     panelContent.append(button("Перейти к поиску модели", "outline", () => {
@@ -822,17 +1101,35 @@ panel.querySelector(".close").addEventListener("click", () => closePanel());
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !panel.hidden) closePanel();
 });
-window.addEventListener("hashchange", () => { parseRoute(); render(true); });
+window.addEventListener("popstate", () => { parseRoute(); render(true); });
 parseRoute();
 render();
+if (privacyUrl && !state.op && !storedTaskRoute()) {
+  fetch("/api/draft").then(response => response.json()).then(data => {
+    if (!state.op && !storedTaskRoute() && readTaskRoute(data.route || "")) {
+      try { localStorage.setItem(storageKey, JSON.stringify({ route: data.route })); } catch {}
+      if (panel.hidden) render(false);
+    }
+  }).catch(() => {});
+}
+
+const entryUrl = new URL(location.href);
+const entryPanel = entryUrl.searchParams.get("panel");
+if (entryPanel === "help" || entryPanel === "tasks" || entryPanel === "model" ||
+    (privacyUrl && state.op && Object.hasOwn(leadActions, entryPanel))) {
+  entryUrl.searchParams.delete("panel");
+  history.replaceState(null, "", entryUrl.pathname + entryUrl.search + entryUrl.hash);
+  const item = seriesData[state.op]?.find(series => series.id === entryUrl.searchParams.get("series"));
+  openPanel(entryPanel, item);
+}
 
 if (window.gsap) {
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     motion = true;
     const timeline = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.34 } });
-    timeline.from([".passport", "h1", ".intro", ".task-search", ".choice-heading"], { y: 8, opacity: 0.87, stagger: 0.035, clearProps: "transform,opacity" }, 0)
-      .from(".choice", { y: 7, opacity: 0.87, stagger: 0.02, clearProps: "transform,opacity" }, 0.04)
-      .from(".result", { y: 8, opacity: 0.87, clearProps: "transform,opacity" }, 0.08);
+    timeline.from([".passport", "#question", "#intro", ".task-label", ".search-row", ".task-guidance"], { y: 8, opacity: 0.76, stagger: 0.04, clearProps: "transform,opacity" }, 0)
+      .from(choices.children, { y: 7, opacity: 0.87, stagger: 0.02, clearProps: "transform,opacity" }, 0.04);
+    if (!basket.hidden) timeline.from(basket, { y: 8, opacity: 0.87, clearProps: "transform,opacity" }, 0.08);
     return () => { motion = false; };
   });
 }

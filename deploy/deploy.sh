@@ -9,19 +9,29 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCHIVE="$(mktemp "${TMPDIR:-/tmp}/primestanki.XXXXXX.tar.gz")"
 trap 'rm -f "$ARCHIVE"' EXIT
 
-if [[ "${1:-}" != "--local" && ! -f "$SSH_KEY" ]]; then
+if [[ "${1:-}" != "--local" && "${1:-}" != "--package" && ! -f "$SSH_KEY" ]]; then
   echo "SSH key not found: $SSH_KEY" >&2
   exit 1
 fi
 
 cd "$ROOT"
+"${DEPLOY_PYTHON:-/usr/bin/python3}" brand_guard.py
 COPYFILE_DISABLE=1 tar -czf "$ARCHIVE" \
   --exclude='._*' \
   --exclude='catalog-source' \
   --exclude='.git' \
   --exclude='.env*' \
   --exclude='deploy' \
-  server.py index.html styles.css app.js dark.svg light.svg Vector.svg assets
+  server.py catalog_pages.py site_data.py brand_guard.py leads.py tasks.py passport_pdf.py outbox.py management.py rate_limits.py drawings.py storefront.py analytics.py drafts.py pricing.py price_documents.py index.html styles.css app.js dark.svg light.svg Vector.svg assets data
+
+if [[ "${1:-}" == "--package" ]]; then
+  if [[ -z "${2:-}" || -e "$2" ]]; then
+    echo "Specify a new archive path: deploy.sh --package /absolute/path/primestanki.tar.gz" >&2
+    exit 1
+  fi
+  cp "$ARCHIVE" "$2"
+  exit
+fi
 
 if [[ "${1:-}" == "--local" ]]; then
   if systemctl is-active --quiet primestanki.service; then
@@ -51,7 +61,7 @@ if [[ "${1:-}" == "--local" ]]; then
     sudo -n -u www-data tar --no-same-owner -xzf - -C "$APP_DIR" < "$ARCHIVE"
   fi
   "${systemctl_command[@]}" restart "$SERVICE.service"
-  curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 5 http://127.0.0.1:4173/ -o /dev/null
+  curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 5 http://127.0.0.1:4173/healthz -o /dev/null
   echo 'HTTP check: OK'
   exit
 fi
@@ -71,5 +81,5 @@ SCP=(scp -i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChec
   systemctl enable --now $SERVICE
   systemctl restart $SERVICE
   systemctl --no-pager --full status $SERVICE
-  curl -fsS http://127.0.0.1:4173/ -o /dev/null
+  curl -fsS http://127.0.0.1:4173/healthz -o /dev/null
   echo 'HTTP check: OK'"

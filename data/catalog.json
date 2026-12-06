@@ -1,0 +1,202 @@
+{
+  "frezernye-stanki-po-metallu": {
+    "title": "Фрезерные станки по металлу",
+    "parent": null,
+    "op": "mill"
+  },
+  "5-osevye-obrabatyvayushchie-tsentry": {
+    "title": "5-осевые обрабатывающие центры",
+    "parent": "frezernye-stanki-po-metallu",
+    "op": "mill"
+  },
+  "gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu": {
+    "title": "Горизонтально-фрезерные обрабатывающие центры с ЧПУ",
+    "parent": "frezernye-stanki-po-metallu",
+    "op": "mill"
+  },
+  "portalnye-frezernye-stanki": {
+    "title": "Портально-фрезерные обрабатывающие центры с ЧПУ",
+    "parent": "frezernye-stanki-po-metallu",
+    "op": "mill"
+  },
+  "vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu": {
+    "title": "Вертикально-фрезерные обрабатывающие центры с ЧПУ",
+    "parent": "frezernye-stanki-po-metallu",
+    "op": "mill"
+  },
+  "gibochnye-stanki": {
+    "title": "Гибочные станки",
+    "parent": null,
+    "op": "bend"
+  },
+  "listogibochnye-pressy-s-kontrollerom": {
+    "title": "Листогибочные прессы с контроллером",
+    "parent": "gibochnye-stanki",
+    "op": "bend"
+  },
+  "listogibochnye-pressy": {
+    "title": "Листогибочные прессы",
+    "parent": "gibochnye-stanki",
+    "op": "bend"
+  },
+  "panelegiby": {
+    "title": "Панелегибы",
+    "parent": "gibochnye-stanki",
+    "op": "bend"
+  },
+  "trubogiby": {
+    "title": "Трубогибы",
+    "parent": "gibochnye-stanki",
+    "op": "bend"
+  },
+  "valtsy-dlya-listovogo-metalla": {
+    "title": "Вальцы для листового металла",
+    "parent": "gibochnye-stanki",
+    "op": "bend"
+  },
+  "lazernoe-oborudovanie": {
+    "title": "Лазерное оборудование",
+    "parent": null,
+    "op": null
+  },
+  "dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy": {
+    "title": "Для резки листа со сменным столом и защитной кабиной",
+    "parent": "lazernoe-oborudovanie",
+    "op": "sheet"
+  },
+  "lazernaya-rezka-lista": {
+    "title": "Станки для лазерной резки листа",
+    "parent": "lazernoe-oborudovanie",
+    "op": "sheet"
+  },
+  "dlya-rezki-trub-i-profilya": {
+    "title": "Лазерное оборудование для резки труб",
+    "parent": "lazernoe-oborudovanie",
+    "op": "tube"
+  },
+  "lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki": {
+    "title": "Лазерное оборудование для резки двутавровой балки",
+    "parent": "lazernoe-oborudovanie",
+    "op": "tube"
+  },
+  "lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali": {
+    "title": "Лазерное оборудование для резки рулонной стали",
+    "parent": "lazernoe-oborudovanie",
+    "op": "sheet"
+  },
+  "lazernoe-oborudovanie-dlya-slozhnoy-5-ti-osevoy-obrabotki": {
+    "title": "Лазерное оборудование для сложной 5-ти осевой обработки",
+    "parent": "lazernoe-oborudovanie",
+    "op": "mill"
+  },
+  "lazernye-stanki-kombinirovannye": {
+    "title": "Лазерное оборудование для резки листа и трубы",
+    "parent": "lazernoe-oborudovanie",
+    "op": "sheet"
+  },
+  "lazernaya-svarka-i-ochistka": {
+    "title": "Лазерная сварка и очистка",
+    "parent": "lazernoe-oborudovanie",
+    "op": "weld"
+  },
+  "other": {
+    "title": "Другое",
+    "parent": null,
+    "op": "parts"
+  },
+  "zapchasti": {
+    "title": "Запчасти",
+    "parent": "other",
+    "op": "parts"
+  },
+  "premialnye-stanki": {
+    "title": "Премиальные станки",
+    "parent": null,
+    "op": "mill"
+  },
+  "probivnye-pressy": {
+    "title": "Пробивные прессы",
+    "parent": null,
+    "op": "punch"
+  },
+  "koordinatno-probivnye-pressy": {
+    "title": "Координатно-пробивные прессы",
+    "parent": "probivnye-pressy",
+    "op": "punch"
+  },
+  "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov": {
+    "title": "Расходные материалы для металлообрабатывающих станков",
+    "parent": null,
+    "op": "parts"
+  },
+  "elektronika-i-sistemy-upravleniya": {
+    "title": "Электроника и системы управления",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "kabeli": {
+    "title": "Кабели",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "keramika": {
+    "title": "Керамика",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "komplektuyushchie-lazernoy-golovy": {
+    "title": "Комплектующие лазерной головы",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "lazernye-golovki": {
+    "title": "Лазерные головки",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "optika": {
+    "title": "Оптика",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "sopla-dlya-lazernoy-rezki": {
+    "title": "Сопла для лазерной резки",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "uplotnitelnye-koltsa": {
+    "title": "Уплотнительные кольца",
+    "parent": "raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov",
+    "op": "parts"
+  },
+  "tokarnoe-oborudovanie": {
+    "title": "Токарное оборудование",
+    "parent": null,
+    "op": "turn"
+  },
+  "tokarno-frezernye-obrabatyvayushchie-tsentry": {
+    "title": "Токарно-фрезерные обрабатывающие центры",
+    "parent": "tokarnoe-oborudovanie",
+    "op": "turn"
+  },
+  "tokarno-karuselnye-stanki": {
+    "title": "Токарно-карусельные станки",
+    "parent": "tokarnoe-oborudovanie",
+    "op": "turn"
+  },
+  "tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy": {
+    "title": "Токарные станки с ЧПУ и горизонтальной станиной",
+    "parent": "tokarnoe-oborudovanie",
+    "op": "turn"
+  },
+  "tokarnye-stanki-s-chpu-i-naklonnoy-staninoy": {
+    "title": "Токарные станки с ЧПУ и наклонной станиной",
+    "parent": "tokarnoe-oborudovanie",
+    "op": "turn"
+  },
+  "vertikalnye-tokarnye-stanki": {
+    "title": "Вертикально-токарные станки",
+    "parent": "tokarnoe-oborudovanie",
+    "op": "turn"
+  }
+}

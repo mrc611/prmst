@@ -1,0 +1,4 @@
+{
+  "words": ["maihong", "mai hong", "майхонг", "маихонг", "майхон", "май хун", "迈鸿", "麦宏"],
+  "patterns": ["(?i)\\bml[0-9]{2,6}(?:-[0-9]{2,4})?[a-z]{1,4}\\b", "(?i)\\bml(?:lwc|lq|lc|gp|gx|xf|ef|hd|hl|hx|xm|xn|xr|tk|qt|ql|fr|gr)\\b"]
+}

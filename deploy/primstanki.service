@@ -7,6 +7,8 @@ Wants=network-online.target
 Type=simple
 User=www-data
 Group=www-data
+StateDirectory=primestanki
+StateDirectoryMode=0700
 WorkingDirectory=/opt/primstanki
 Environment=PORT=4173
 EnvironmentFile=-/etc/primstanki.env
