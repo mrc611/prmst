@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подбор металлообрабатывающего оборудования по вашей производственной задаче.">
+  <title>Подбор оборудования — Прайм Станки</title>
+  <link rel="icon" href="Vector.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/series.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Прайм Станки — начать подбор"><img src="dark.svg" alt="" width="149" height="45"></a>
+    <div class="top-actions">
+      <button class="plain" data-open="help">Помощь</button>
+      <button class="outline" data-open="tasks"><span aria-hidden="true">▤</span> Мои задачи</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="passport" aria-label="Паспорт задачи">
+      <h2>Паспорт задачи</h2>
+      <ol class="steps">
+        <li class="active" aria-current="step"><span>01</span><div>Операция<small id="selection">Выбор задачи</small></div></li>
+        <li><span>02</span><div>Параметры</div></li>
+        <li><span>03</span><div>Условия</div></li>
+        <li><span>04</span><div>Подборка</div></li>
+      </ol>
+      <div class="chips" id="passport-chips"></div>
+    </aside>
+    <section class="scene" id="scene" aria-labelledby="question">
+      <h1 id="question" tabindex="-1">Опишите задачу</h1>
+      <p class="intro" id="intro">Выберите направление — дальше уточним параметры.</p>
+      <form class="task-search" id="task-search" role="search" novalidate>
+        <div class="search-row">
+          <input id="task-query" name="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Что нужно изготовить или обработать?" aria-describedby="search-hint search-feedback" placeholder="Например: резать листовую сталь лазером">
+          <button class="search-submit" type="submit">Найти станок</button>
+        </div>
+        <p class="search-hint" id="search-hint">Операция, материал или код модели.</p>
+        <div class="search-feedback" id="search-feedback" aria-live="polite" aria-atomic="true" hidden></div>
+      </form>
+      <div class="choice-heading"><h2>Или выберите задачу</h2><span>08 направлений</span></div>
+      <div class="choices" id="choices"></div>
+      <div class="scene-nav" id="scene-nav" hidden></div>
+      <div class="shortlist" id="shortlist" aria-live="polite"></div>
+      <div class="scene-actions" id="scene-actions">
+        <button class="plain" data-open="model">Знаю модель</button>
+      </div>
+      <section id="panel" aria-labelledby="panel-title" hidden>
+        <div class="dialog-head"><h2 id="panel-title" tabindex="-1"></h2><button class="outline close" type="button" aria-label="Закрыть">×</button></div>
+        <div id="panel-content"></div>
+      </section>
+    </section>
+    <aside class="result" aria-labelledby="result-title">
+      <div class="result-head"><h2 id="result-title">Живой результат</h2><i aria-hidden="true"></i></div>
+      <div class="result-content" aria-live="polite" aria-atomic="true">
+        <div class="count"><strong id="count">—</strong><span id="count-label">позиций в каталоге</span></div>
+        <p id="result-note">Выберите операцию, чтобы сузить список оборудования.</p>
+        <dl class="result-facts" id="result-facts" hidden></dl>
+      </div>
+      <div class="machine"><img src="assets/machine.webp" width="860" height="663" alt="Обрабатывающий центр с защитной кабиной" fetchpriority="high"></div>
+    </aside>
+  </main>
+</body>
+</html>

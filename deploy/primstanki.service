@@ -1,0 +1,18 @@
+[Unit]
+Description=Prime Stanki static site + AI select API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/primstanki
+Environment=PORT=4173
+EnvironmentFile=-/etc/primstanki.env
+ExecStart=/usr/bin/python3 /opt/primstanki/server.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
