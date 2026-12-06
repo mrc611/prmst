@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ARCHIVE="$(mktemp "${TMPDIR:-/tmp}/primestanki.XXXXXX.tar.gz")"
 trap 'rm -f "$ARCHIVE"' EXIT
 
-if [[ ! -f "$SSH_KEY" ]]; then
+if [[ "${1:-}" != "--local" && ! -f "$SSH_KEY" ]]; then
   echo "SSH key not found: $SSH_KEY" >&2
   exit 1
 fi
@@ -22,6 +22,39 @@ COPYFILE_DISABLE=1 tar -czf "$ARCHIVE" \
   --exclude='.env*' \
   --exclude='deploy' \
   server.py index.html styles.css app.js dark.svg light.svg Vector.svg assets
+
+if [[ "${1:-}" == "--local" ]]; then
+  if systemctl is-active --quiet primestanki.service; then
+    SERVICE="primestanki"
+  elif systemctl is-active --quiet primstanki.service; then
+    SERVICE="primstanki"
+  else
+    echo "No active Primstanki systemd service found on this runner." >&2
+    exit 1
+  fi
+
+  APP_DIR="/opt/$SERVICE"
+  if [[ "$(systemctl show --property=WorkingDirectory --value "$SERVICE.service")" != "$APP_DIR" ]]; then
+    echo "Unexpected working directory for $SERVICE.service. Expected $APP_DIR." >&2
+    exit 1
+  fi
+
+  systemctl_command=(systemctl)
+  if (( EUID != 0 )); then
+    systemctl_command=(sudo -n systemctl)
+    sudo -n -l systemctl restart "$SERVICE.service" >/dev/null
+  fi
+
+  if [[ -w "$APP_DIR" ]]; then
+    tar --no-same-owner -xzf "$ARCHIVE" -C "$APP_DIR"
+  else
+    sudo -n -u www-data tar --no-same-owner -xzf - -C "$APP_DIR" < "$ARCHIVE"
+  fi
+  "${systemctl_command[@]}" restart "$SERVICE.service"
+  curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 5 http://127.0.0.1:4173/ -o /dev/null
+  echo 'HTTP check: OK'
+  exit
+fi
 
 SSH=(ssh -i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new)
 SCP=(scp -i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-new)
