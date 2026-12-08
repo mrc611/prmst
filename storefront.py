@@ -160,8 +160,10 @@ def about_page():
   <link rel="canonical" href="{escape(SITE_ORIGIN)}/about/">
   <link rel="icon" href="/Vector.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/motion.css">
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/about/about.css">
-  <script defer src="/assets/gsap.min.js"></script>
+  <script defer src="/assets/motion.js"></script>
   <script defer src="/assets/navigation.js"></script>
   <script defer src="/assets/about/about.js"></script>
   <script type="module" src="/assets/framer-nav/mount.mjs"></script>
@@ -251,7 +253,7 @@ def about_page():
   </main>
   <footer class="about-footer about-dark">
     <div class="about-wrap"><a href="/" aria-label="Прайм Станки — главная"><img src="/light.svg" alt="" width="112" height="34"></a>
-    <a href="#data">Показатели</a><a href="#process">Запуск</a><a href="/service/">Сервис</a><a href="/leasing/">Лизинг</a><a href="#contact">Контакты</a><!-- analytics-settings --></div>
+    <a href="#data">Показатели</a><a href="#process">Запуск</a><a href="/service/">Сервис</a><a href="/leasing/">Лизинг</a><a href="mailto:hello@primestanki.ru">hello@primestanki.ru</a><!-- analytics-settings --></div>
   </footer>
 </body>
 </html>"""

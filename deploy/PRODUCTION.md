@@ -35,7 +35,7 @@
 
 ## Формат данных
 
-- В `series` ключом служит нейтральный ID из `assets/series.js`. Поддерживаются `priceFrom`, `leadDays`, `included`, `options`, `video`, `documents`, `compatibleWith`, `configurations`. Для `limits` нужен `source`, допустимы `materialThicknessMm` и `workAreaMm`.
+- В `series` ключом служит нейтральный ID из `assets/series.js`. Поддерживаются `priceFrom`, `leadDays`, `included`, `options`, `video`, `photo`, `documents`, `compatibleWith`, `configurations`. Для `limits` нужен `source`, допустимы `materialThicknessMm` и `workAreaMm`.
 - Складская единица содержит `id`, `seriesId`, `serial`, `city`, `receivedAt` в формате ГГГГ-ММ-ДД и `status` из `available`, `reserved`, `shipped`. Необязательные `photo` и `video` должны вести к одобренным материалам.
 - В `demoSlots` записываются объекты `{"id":"show-1","startsAt":"2027-01-15T11:00:00+03:00"}`. Завершившиеся и занятые слоты исчезают из формы.
 - В `questionOverrides` ключ формата `sheet/material` или `conditions/budget` меняет заголовок, подсказку и подписи существующих вариантов. Коды остаются стабильными для старых ссылок. `scoreWeights` меняет баллы существующих сигналов.

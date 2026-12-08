@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Прайм Станки — Design System v1.0
+   Canonical tokens for every surface: selector, catalog, About, staff.
+   Runtime source of truth. Documentation: design-system/prime-stanki/MASTER.md
+   --------------------------------------------------------------------------
+   Rules:
+   1. Components use semantic tokens (--color-*, --space-*, --radius-*).
+   2. Hex values live only in the primitive layer below.
+   3. Public surfaces follow the system color scheme (light/dark); the staff workspace uses night.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* === Brand primitives ================================================== */
+
+  --ps-graphite-950: #1b1d1b;
+  --ps-graphite-900: #242621;
+  --ps-graphite-800: #272a27;
+  --ps-graphite-700: #2e2925;
+  --ps-graphite-600: #3a3733;
+
+  --ps-paper-50: #f9f8f4;
+  --ps-paper-100: #f7f5ed;
+  --ps-paper-200: #eeede8;
+  --ps-paper-300: #e8e7e1;
+  --ps-paper-400: #d7d7cd;
+  --ps-paper-500: #d4d4cb;
+  --ps-paper-600: #b8b4a9;
+  --ps-paper-700: #8a8479;
+  --ps-cream-50: #fff8f1;
+  --ps-muted-ink: #4f4f45;
+  --ps-placeholder: #6f6a61;
+
+  --ps-orange-300: #ff9b7d;
+  --ps-orange-400: #ff7c5a;
+  --ps-orange-500: #ef5f36;
+  --ps-orange-600: #d84f28;
+  --ps-orange-700: #b8431f;
+  --ps-orange-800: #8f3418;
+  --ps-orange-950: #2a1408;
+
+  --ps-night-950: #0b0b0b;
+  --ps-night-900: #101010;
+  --ps-night-850: #141414;
+  --ps-night-800: #191919;
+  --ps-night-750: #1e1e1e;
+  --ps-night-700: #222222;
+  --ps-night-650: #272727;
+  --ps-night-600: #3a3a3a;
+  --ps-night-500: #666666;
+  --ps-night-400: #7b7b7b;
+  --ps-night-300: #8a8a8a;
+  --ps-night-200: #9a9a9a;
+  --ps-night-100: #f1f1f1;
+
+  --ps-green-500: #3fcf8e;
+  --ps-amber-500: #ef9d0e;
+  --ps-red-500: #ff6a55;
+  --ps-red-700: #b42318;
+
+  /* === Semantic color — light ============================================ */
+
+  --color-background: var(--ps-paper-200);
+  --color-foreground: var(--ps-graphite-900);
+  --color-card: var(--ps-paper-50);
+  --color-card-foreground: var(--ps-graphite-900);
+  --color-surface: var(--ps-paper-100);
+  --color-muted: var(--ps-paper-300);
+  --color-muted-foreground: var(--ps-muted-ink);
+  --color-border: var(--ps-paper-500);
+  --color-border-strong: var(--ps-paper-400);
+  /* Only for controls whose border is the sole affordance (3.5:1 on card). */
+  --color-control-border: var(--ps-paper-700);
+  --color-placeholder: var(--ps-placeholder);
+
+  --color-primary: var(--ps-graphite-800);
+  --color-on-primary: var(--ps-paper-100);
+  --color-secondary: var(--ps-graphite-700);
+  --color-on-secondary: var(--ps-cream-50);
+
+  --color-accent: var(--ps-orange-500);
+  --color-accent-hover: var(--ps-orange-400);
+  --color-on-accent: var(--ps-orange-950);
+  --color-accent-strong: var(--ps-orange-700);
+  --color-accent-deep: var(--ps-orange-800);
+
+  --color-ring: var(--ps-orange-700);
+  --color-focus: var(--ps-orange-700);
+
+  --color-success: var(--ps-green-500);
+  --color-warning: var(--ps-amber-500);
+  --color-danger: var(--ps-red-700);
+  --color-on-danger: #ffffff;
+  --color-steel: var(--ps-paper-400);
+
+  --color-menu: var(--ps-graphite-700);
+  --color-on-menu: var(--ps-cream-50);
+
+  /* === Semantic color — night surface (staff workspace) ================== */
+
+  --color-night-background: var(--ps-night-900);
+  --color-night-surface: var(--ps-night-850);
+  --color-night-surface-2: var(--ps-night-800);
+  --color-night-pop: var(--ps-night-700);
+  --color-night-border: var(--ps-night-750);
+  --color-night-border-strong: var(--ps-night-650);
+  --color-night-border-control: var(--ps-night-500);
+  --color-night-text: var(--ps-night-100);
+  --color-night-text-muted: var(--ps-night-200);
+  --color-night-text-subtle: var(--ps-night-300);
+  --color-night-accent: var(--ps-orange-400);
+  --color-night-accent-strong: var(--ps-orange-500);
+  --color-night-accent-soft: rgba(255, 132, 84, 0.12);
+  --color-night-success: var(--ps-green-500);
+  --color-night-warning: var(--ps-amber-500);
+  --color-night-danger: var(--ps-red-500);
+
+  /* === Typography ======================================================== */
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-code: var(--font-mono);
+
+  --text-caption: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-3xl: clamp(2rem, 3.3vw, 3.625rem);
+  --text-display: clamp(2rem, 4.2vw, 4.25rem);
+
+  --leading-none: 1;
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  --tracking-tighter: -0.055em;
+  --tracking-tight: -0.032em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-caps: 0.11em;
+
+  /* === Spacing (4px base) ================================================ */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --space-xs: var(--space-1);
+  --space-sm: var(--space-2);
+  --space-md: var(--space-4);
+  --space-lg: var(--space-6);
+  --space-xl: var(--space-8);
+  --space-2xl: var(--space-12);
+  --space-3xl: var(--space-16);
+  --space-section: clamp(2rem, 6vw, 4.5rem);
+  --gutter: clamp(16px, 4vw, 64px);
+
+  /* === Radii ============================================================= */
+
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --radius-pill: 999px;
+
+  --radius-control: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-button: var(--radius-sm);
+
+  /* === Elevation ========================================================= */
+
+  --shadow-xs: 0 1px 2px rgba(58, 47, 36, 0.06);
+  --shadow-sm: 0 1px 2px rgba(58, 47, 36, 0.06), 0 2px 6px rgba(58, 47, 36, 0.05);
+  --shadow-md: 0 4px 12px rgba(55, 43, 32, 0.1);
+  --shadow-lg: 0 10px 24px rgba(55, 43, 32, 0.12);
+  --shadow-focus: 0 0 0 1px var(--color-card);
+
+  /* === Motion ============================================================ */
+
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* === Layout ============================================================ */
+
+  --topbar-height: 88px;
+  --touch-target: 44px;
+  --content-max: 1600px;
+  --prose-max: 65ch;
+
+  /* === Compatibility aliases ============================================= */
+  /* Existing component CSS uses these names. Point them at the system.     */
+
+  --bg: var(--color-background);
+  --ink: var(--color-foreground);
+  --muted: var(--color-muted-foreground);
+  --line: var(--color-border);
+  --paper: var(--color-card);
+  --side-panel: var(--color-muted);
+
+  --brand-graphite: var(--color-primary);
+  --brand-steel: var(--color-steel);
+  --brand-light: var(--ps-paper-100);
+  --brand-orange: var(--color-accent);
+  --brand-orange-hover: var(--color-accent-hover);
+  --brand-orange-ink: var(--color-on-accent);
+  --accent: var(--color-accent);
+  --accent-deep: var(--color-accent-deep);
+
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+}
+
+/* Baseline focus treatment for elements that do not override it. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+
+/* === System dark theme for public surfaces ============================== */
+/* Manual override: force dark */
+:root[data-theme="dark"] {
+  --color-background: var(--ps-night-900);
+  --color-foreground: var(--ps-night-100);
+  --color-card: var(--ps-night-850);
+  --color-card-foreground: var(--ps-night-100);
+  --color-surface: var(--ps-night-800);
+  --color-muted: var(--ps-night-750);
+  --color-muted-foreground: var(--ps-night-200);
+  --color-border: var(--ps-night-750);
+  --color-border-strong: var(--ps-night-650);
+  --color-control-border: var(--ps-night-500);
+  --color-placeholder: var(--ps-night-300);
+  --color-primary: var(--ps-night-700);
+  --color-on-primary: var(--ps-night-100);
+  --color-secondary: var(--ps-night-750);
+  --color-on-secondary: var(--ps-night-100);
+  --color-accent: var(--ps-orange-500);
+  --color-accent-hover: var(--ps-orange-400);
+  --color-on-accent: var(--ps-orange-950);
+  --color-accent-strong: var(--ps-orange-500);
+  --color-accent-deep: var(--ps-orange-800);
+  --color-ring: var(--ps-orange-500);
+  --color-focus: var(--ps-orange-500);
+  --color-success: var(--ps-green-500);
+  --color-warning: var(--ps-amber-500);
+  --color-danger: var(--ps-red-500);
+  --color-on-danger: #ffffff;
+  --color-steel: var(--ps-night-650);
+  --color-menu: var(--ps-night-700);
+  --color-on-menu: var(--ps-night-100);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-background: var(--ps-night-900);
+    --color-foreground: var(--ps-night-100);
+    --color-card: var(--ps-night-850);
+    --color-card-foreground: var(--ps-night-100);
+    --color-surface: var(--ps-night-800);
+    --color-muted: var(--ps-night-750);
+    --color-muted-foreground: var(--ps-night-200);
+    --color-border: var(--ps-night-750);
+    --color-border-strong: var(--ps-night-650);
+    --color-control-border: var(--ps-night-500);
+    --color-placeholder: var(--ps-night-300);
+
+    --color-primary: var(--ps-night-700);
+    --color-on-primary: var(--ps-night-100);
+    --color-secondary: var(--ps-night-750);
+    --color-on-secondary: var(--ps-night-100);
+
+    --color-accent: var(--ps-orange-500);
+    --color-accent-hover: var(--ps-orange-400);
+    --color-on-accent: var(--ps-orange-950);
+    --color-accent-strong: var(--ps-orange-500);
+    --color-accent-deep: var(--ps-orange-800);
+
+    --color-ring: var(--ps-orange-500);
+    --color-focus: var(--ps-orange-500);
+
+    --color-success: var(--ps-green-500);
+    --color-warning: var(--ps-amber-500);
+    --color-danger: var(--ps-red-500);
+    --color-on-danger: #ffffff;
+    --color-steel: var(--ps-night-650);
+
+    --color-menu: var(--ps-night-700);
+    --color-on-menu: var(--ps-night-100);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

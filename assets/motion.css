@@ -1,0 +1,14 @@
+/* Prime Stanki — motion layer (CSS + IntersectionObserver).
+   Animation only on hero elements. No JS library dependency. */
+@keyframes prime-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.prime-hero-anim {
+  animation: prime-fade-up 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prime-hero-anim { animation: none; }
+}

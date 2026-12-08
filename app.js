@@ -1,9 +1,9 @@
 const operations = {
-  sheet: ["Резать лист", "M3 19l17 0 3-4H6z M12 2h3v7h-3z M13.5 9v5 M10 13l-2-2 M17 13l2-2"],
+  sheet: ["Резка листа", "M3 19l17 0 3-4H6z M12 2h3v7h-3z M13.5 9v5 M10 13l-2-2 M17 13l2-2"],
   tube: ["Резать трубу и профиль", "M3 10l10-6 10 5v8l-10 6-10-5z M3 10l10 5 10-6 M13 15v8 M8 10l5 2 5-3"],
   bend: ["Гнуть металл", "M3 18h8l6-11h7 M3 22h21 M10 3v7l3-3 3 3"],
-  turn: ["Точить детали", "M3 7h5v15H3z M8 11h9v7H8 M17 14.5h7 M20 11l-3 3.5 3 3.5"],
-  mill: ["Фрезеровать", "M10 2h6v9l-3 4-3-4z M6 16h14v5H6z M3 24h21 M10 8l6-3"],
+  turn: ["Токарные работы", "M3 7h5v15H3z M8 11h9v7H8 M17 14.5h7 M20 11l-3 3.5 3 3.5"],
+  mill: ["Фрезерные работы", "M10 2h6v9l-3 4-3-4z M6 16h14v5H6z M3 24h21 M10 8l6-3"],
   weld: ["Сваривать или чистить лазером", "M5 6l4-4 9 9-4 4z M17 14l3 3 M20 13l4-1 M17 18l-1 5 M4 22h19 M21 18l2 2"],
   punch: ["Пробивать отверстия", "M10 3h7v7h-7z M12 10h3v7h-3 M3 19h8l2 3h2l2-3h7 M4 6h3 M20 6h3"],
   parts: ["Расходники и запчасти", "M6 4h12l5 8-5 8H6l-4-8z M16 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z"]
@@ -47,7 +47,8 @@ const leadActions = {
   demo: ["Запросить видеопоказ", "Согласуем время и возможность показать оборудование."],
   engineer: ["Связаться с инженером", "Передадим инженеру паспорт задачи и ваш контакт."],
   trial: ["Пробная обработка", "Укажите материал и размеры. Чертёж можно приложить на странице задачи, когда загрузка подключена."],
-  reserve: ["Запросить бронь", "Менеджер проверит наличие и подтвердит условия брони."]
+  reserve: ["Запросить бронь", "Менеджер проверит наличие и подтвердит условия брони."],
+  order: ["Оформить заказ", "Возьмём одну единицу оборудования. Проверим наличие, стоимость и срок поставки."]
 };
 const utm = captureUtm();
 const previewAfter = { sheet: 3, weld: 2 };
@@ -62,8 +63,32 @@ const catalogPaths = {
   parts: "/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/"
 };
 
-function seriesHref(item) {
-  return "/catalog/" + item.category + "/" + item.id + "/";
+function seriesHref(item, includeState = false) {
+  const path = "/catalog/" + item.category + "/" + item.id + "/";
+  if (!includeState || !state.op) return path;
+  const params = new URLSearchParams();
+  const answers = answerMap();
+  if (answers.material) params.set("material", answers.material);
+  if (answers.thickness) params.set("thickness", answers.thickness);
+  if (answers.format) params.set("format", answers.format);
+  if (answers.automation) params.set("automation", answers.automation);
+  if (answers.size) params.set("size", answers.size);
+  if (answers.length) params.set("length", answers.length);
+  if (answers.blank) params.set("blank", answers.blank);
+  if (answers.part) params.set("part", answers.part);
+  if (answers.batch) params.set("batch", answers.batch);
+  if (answers.axes) params.set("axes", answers.axes);
+  if (answers.task) params.set("task", answers.task);
+  if (answers.mode) params.set("mode", answers.mode);
+  if (answers.control) params.set("control", answers.control);
+  if (answers.kind) params.set("kind", answers.kind);
+  if (answers.machine) params.set("machine", answers.machine);
+  if (answers.budget) params.set("budget", answers.budget);
+  if (answers.start) params.set("start", answers.start);
+  if (answers.payment) params.set("payment", answers.payment);
+  if (answers.site) params.set("site", answers.site);
+  const query = params.toString();
+  return query ? path + "?" + query : path;
 }
 
 function modelHref([code, operation, seriesId]) {
@@ -84,7 +109,6 @@ const operationTerms = {
 
 let state = { op: "", answers: [], skipped: false };
 let compare = [];
-let motion;
 let returnFocus;
 let lastTrackedRoute;
 let lastSyncedDraft;
@@ -154,6 +178,22 @@ function parseRoute() {
   const parsed = readTaskRoute(path);
   if (parsed) {
     state = parsed;
+    // Read all selector parameters from query (both ladder answers and conditions)
+    const query = new URLSearchParams(location.search);
+    const stages = stepsFor(state.op);
+    const allKeys = [...new Set(stages.map(s => s.key))];
+    for (const key of allKeys) {
+      const value = query.get(key);
+      if (value) {
+        const index = stages.findIndex(s => s.key === key);
+        if (index >= 0) {
+          while (state.answers.length <= index) {
+            state.answers.push("");
+          }
+          state.answers[index] = value;
+        }
+      }
+    }
     if (path !== routeFromState() || location.hash.startsWith("#podbor/")) {
       history.replaceState(null, "", routeFromState() + location.search);
     }
@@ -233,13 +273,7 @@ function makeChoice(label, action) {
   return card;
 }
 
-function animate(items) {
-  if (!motion || !items.length) return;
-  gsap.killTweensOf(items);
-  gsap.fromTo(items, { y: 11, autoAlpha: 0.3 }, {
-    y: 0, autoAlpha: 1, duration: 0.32, stagger: 0.023, ease: "power2.out", clearProps: "transform,visibility,opacity"
-  });
-}
+function animate() {}
 
 function money(value) {
   if (value == null) return "цена по запросу";
@@ -329,7 +363,7 @@ function renderBasket(selection) {
     for (const item of items.slice(0, 3)) {
       const row = document.createElement("li");
       const link = document.createElement("a");
-      link.href = seriesHref(item);
+      link.href = seriesHref(item, true);
       link.textContent = item.name;
       const price = document.createElement("small");
       price.textContent = money(item.priceFrom);
@@ -356,7 +390,11 @@ function renderChips() {
     chip.title = "Вернуться к вопросу: " + step.title;
     chipsBox.append(chip);
   });
-  const reset = button("Начать заново", "chip chip-reset", () => go(""));
+  const reset = button("Начать заново", "chip chip-reset", () => {
+    try { localStorage.removeItem(storageKey); } catch {}
+    lastSyncedDraft = "";
+    go("");
+  });
   if (state.answers.length) chipsBox.append(reset);
 }
 
@@ -402,6 +440,7 @@ function renderOperations() {
     sceneActions.append(resume);
   }
   for (const [key, [title]] of Object.entries(operations)) {
+    if (key === "parts") continue;
     choices.append(makeChoice(title, () => go("/podbor/" + key)));
   }
 }
@@ -513,6 +552,14 @@ function renderResult({ total, items, over }) {
 function seriesCard(item, answers, badge = "") {
   const card = document.createElement("article");
   card.className = "series";
+  if (item.photo) {
+    const photo = document.createElement("img");
+    photo.className = "series-photo";
+    photo.src = item.photo;
+    photo.alt = item.name;
+    photo.loading = "lazy";
+    card.append(photo);
+  }
   const head = document.createElement("div");
   head.className = "series-head";
   const title = document.createElement("h3");
@@ -558,14 +605,14 @@ function seriesCard(item, answers, badge = "") {
   }
   actions.append(button("Скопировать паспорт", "outline", event => copyPassport(item.name, event.currentTarget)), compareToggle);
   if (privacyUrl) actions.prepend(leadButton("quote", "outline", item));
-  if (catalogPaths[state.op]) {
-    const link = document.createElement("a");
-    link.className = "plain";
-    link.href = seriesHref(item);
-    link.textContent = "О серии";
-    link.setAttribute("aria-label", "О серии «" + item.name + "»");
-    actions.append(link);
-  }
+    if (catalogPaths[state.op]) {
+      const link = document.createElement("a");
+      link.className = "plain";
+      link.href = seriesHref(item, true);
+      link.textContent = "О серии";
+      link.setAttribute("aria-label", "О серии «" + item.name + "»");
+      actions.append(link);
+    }
   card.append(actions);
   return card;
 }
@@ -916,6 +963,28 @@ function renderLeadForm(action, item) {
   const name = leadField(form, "Ваше имя", "name", 80, "name");
   name.minLength = 2;
   const contact = leadField(form, "Телефон, e-mail или @username в Telegram", "contact", 160, "off");
+  let quantity;
+  if (action === "order") {
+    const line = document.createElement("p");
+    line.className = "lead-order-line";
+    const price = item?.priceFrom != null
+      ? " · ориентир от " + new Intl.NumberFormat("ru-RU").format(item.priceFrom) + " ₽"
+      : "";
+    line.textContent = (item?.name || "Оборудование") + price;
+    const quantityLabel = document.createElement("label");
+    quantityLabel.textContent = "Количество, шт.";
+    quantity = document.createElement("input");
+    quantity.type = "number";
+    quantity.name = "quantity";
+    quantity.min = "1";
+    quantity.max = "50";
+    quantity.step = "1";
+    quantity.value = "1";
+    quantity.required = true;
+    quantityLabel.append(quantity);
+    form.insertBefore(line, name.parentElement);
+    form.insertBefore(quantityLabel, name.parentElement);
+  }
   let slot;
   let materialNote;
   if (action === "trial") {
@@ -942,7 +1011,12 @@ function renderLeadForm(action, item) {
   const trap = document.createElement("input");
   trap.name = "website";
   trap.autocomplete = "off";
-  trap.hidden = true;
+  trap.tabIndex = -1;
+  trap.setAttribute("aria-hidden", "true");
+  trap.style.position = "absolute";
+  trap.style.left = "-9999px";
+  trap.style.opacity = "0";
+  trap.style.height = "0";
   const consentLabel = document.createElement("label");
   consentLabel.className = "lead-consent";
   const consent = document.createElement("input");
@@ -965,10 +1039,38 @@ function renderLeadForm(action, item) {
   status.className = "lead-status";
   status.setAttribute("role", "status");
   form.append(trap, consentLabel, submit, status);
+  const leadDraftKey = "prime-lead-draft-" + action + "-" + state.op + "-" + (item?.id || "");
+  const saveLeadDraft = () => {
+    try {
+      localStorage.setItem(leadDraftKey, JSON.stringify({
+        name: name.value, contact: contact.value,
+        materialNote: materialNote ? materialNote.value : "",
+        quantity: quantity ? quantity.value : "",
+        slot: slot ? slot.value : ""
+      }));
+    } catch { /* storage may be unavailable */ }
+  };
+  const clearLeadDraft = () => { try { localStorage.removeItem(leadDraftKey); } catch {} };
+  try {
+    const saved = JSON.parse(localStorage.getItem(leadDraftKey) || "null");
+    if (saved && typeof saved === "object") {
+      if (typeof saved.name === "string") name.value = saved.name;
+      if (typeof saved.contact === "string") contact.value = saved.contact;
+      if (materialNote && typeof saved.materialNote === "string") materialNote.value = saved.materialNote;
+      if (quantity && typeof saved.quantity === "string" && saved.quantity) quantity.value = saved.quantity;
+      if (slot && typeof saved.slot === "string") slot.value = saved.slot;
+    }
+  } catch { /* ignore corrupt draft */ }
+  for (const field of [name, contact, materialNote, quantity, slot].filter(Boolean)) {
+    field.addEventListener("input", saveLeadDraft);
+    field.addEventListener("change", saveLeadDraft);
+  }
+
   panelContent.append(intro, details, form);
   name.focus();
 
   const task = { action, operation: state.op, answers: [...state.answers], series: item?.id || "", utm };
+  if (action === "order") task.quantity = 1;
   const requested = new URLSearchParams(location.search);
   if (action === "reserve") task.stockUnit = requested.get("stock") || "";
   if (action === "quote" && item && requested.get("config")) {
@@ -983,6 +1085,7 @@ function renderLeadForm(action, item) {
     const data = { ...task, name: name.value.trim(), contact: contact.value.trim(), consent: consent.checked, website: trap.value };
     if (slot) data.slot = slot.value;
     if (materialNote) data.materialNote = materialNote.value.trim();
+    if (quantity) data.quantity = Math.min(50, Math.max(1, Math.floor(Number(quantity.value) || 1)));
     const nextFingerprint = JSON.stringify(data);
     if (nextFingerprint !== fingerprint) {
       requestId = crypto.randomUUID();
@@ -1001,6 +1104,7 @@ function renderLeadForm(action, item) {
       if (!response.ok) throw new Error(result.error || "Не удалось отправить заявку.");
       if (!result.reference) throw new Error("Сервер не подтвердил получение заявки.");
       window.primeTrack?.("lead_sent", task.answers.length, task.operation);
+      clearLeadDraft();
       if (!form.isConnected) return;
       title.textContent = "Заявка принята";
       const confirmation = document.createElement("p");
@@ -1076,6 +1180,8 @@ function openPanel(mode, item) {
         go(savedRoute);
       }));
       panelContent.append(button("Начать заново", "plain", () => {
+        try { localStorage.removeItem(storageKey); } catch {}
+        lastSyncedDraft = "";
         closePanel(false);
         go("");
       }));
@@ -1103,6 +1209,15 @@ document.addEventListener("keydown", event => {
 });
 window.addEventListener("popstate", () => { parseRoute(); render(true); });
 parseRoute();
+// Restore an in-progress selector from localStorage when the URL has no route of its own.
+if (!state.op) {
+  const draftRoute = storedTaskRoute();
+  const draft = readTaskRoute(draftRoute);
+  if (draft) {
+    state = draft;
+    history.replaceState(null, "", routeFromState() + location.search);
+  }
+}
 render();
 if (privacyUrl && !state.op && !storedTaskRoute()) {
   fetch("/api/draft").then(response => response.json()).then(data => {
@@ -1123,13 +1238,3 @@ if (entryPanel === "help" || entryPanel === "tasks" || entryPanel === "model" ||
   openPanel(entryPanel, item);
 }
 
-if (window.gsap) {
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    motion = true;
-    const timeline = gsap.timeline({ defaults: { ease: "power2.out", duration: 0.34 } });
-    timeline.from([".passport", "#question", "#intro", ".task-label", ".search-row", ".task-guidance"], { y: 8, opacity: 0.76, stagger: 0.04, clearProps: "transform,opacity" }, 0)
-      .from(choices.children, { y: 7, opacity: 0.87, stagger: 0.02, clearProps: "transform,opacity" }, 0.04);
-    if (!basket.hidden) timeline.from(basket, { y: 8, opacity: 0.87, clearProps: "transform,opacity" }, 0.08);
-    return () => { motion = false; };
-  });
-}

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = Path(os.environ.get("SITE_CONTENT_FILE", ROOT / "data" / "site.json"))
 MATERIALS = {"steel", "stainless", "aluminum", "copper", "galvanized", "other"}
 STOCK_LABELS = {"available": "Свободен", "reserved": "В резерве", "shipped": "Отгружен"}
-SERIES_FIELDS = {"priceFrom", "leadDays", "limits", "included", "options", "documents", "video", "compatibleWith", "configurations"}
+SERIES_FIELDS = {"priceFrom", "leadDays", "limits", "included", "options", "documents", "video", "compatibleWith", "configurations", "photo"}
 SERIES_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 SCORE_DEFAULTS = {
     "confirmed_fit": 15, "budget_covers_price_from": 15, "site_ready": 5,
@@ -77,6 +77,8 @@ def validate_site_data(data, ids, selector=None):
                 raise ValueError(f"Invalid {field}: {key}")
         if "video" in fields and not public_url(fields["video"]):
             raise ValueError(f"Invalid video: {key}")
+        if "photo" in fields and not public_url(fields["photo"]):
+            raise ValueError(f"Invalid photo: {key}")
         documents = fields.get("documents", [])
         if (not isinstance(documents, list) or not all(isinstance(item, dict) and text(item.get("title"))
                                                        and public_url(item.get("url")) for item in documents)):

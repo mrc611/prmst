@@ -66,6 +66,9 @@ MATERIAL_LABELS = {
     "copper": "Медь и латунь", "galvanized": "Оцинковка", "other": "Другой материал",
 }
 FORMS_AVAILABLE = bool(os.environ.get("LEADS_DB") and os.environ.get("LEADS_PRIVACY_URL"))
+SERIES_SOURCES = json.loads((ROOT / "data" / "series-sources.json").read_text(encoding="utf-8"))
+SPECS_FILE = ROOT / "data" / "specs.json"
+SPECS = json.loads(SPECS_FILE.read_text(encoding="utf-8")) if SPECS_FILE.exists() else {}
 
 
 def case_id(item):
@@ -131,6 +134,7 @@ def site_header(active):
     )
     about_current = ' aria-current="page"' if active == "about" else ""
     utility += f'<a href="/about/"{about_current}>О нас</a>'
+    utility += '<button type="button" data-theme-toggle aria-label="Переключить тему" aria-pressed="false">Тема</button>'
     phone = PUBLISHED["company"].get("phone", "")
     digits = "".join(char for char in phone if char in "+0123456789")
     call = f'<a class="header-phone" href="tel:{escape(digits)}">{escape(phone)}</a>' if digits else ""
@@ -170,7 +174,13 @@ def page(title, description, path, body, structured_data=""):
   <link rel="canonical" href="{escape(SITE_ORIGIN + path)}">
   <link rel="icon" href="/Vector.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/assets/motion.css">
+  <script src="/assets/theme.js"></script>
+  <script defer src="/assets/motion.js"></script>
   <script defer src="/assets/navigation.js"></script>
+  <script defer src="/assets/vendor/gsap.min.js"></script>
+  <script defer src="/assets/ui-motion.js"></script>
+  <script defer src="/assets/gallery.js"></script>
   <script type="module" src="/assets/framer-nav/mount.mjs"></script>
   <!-- site-analytics -->
   {structured_data}
@@ -180,8 +190,9 @@ def page(title, description, path, body, structured_data=""):
   {site_header(active_section)}
   <main id="main" class="catalog-shell">{body}</main>
   <footer class="catalog-footer" aria-label="Разделы сайта">
-    <a href="/parts/">Расходники</a><a href="/cases/">Кейсы</a><a href="/service/">Сервис</a>
-    <a href="/leasing/">Лизинг</a><a href="/blog/">Руководства</a><a href="/about/">О нас</a><a href="/contacts/">Контакты</a>
+    <a href="/service/">Сервис</a>
+    <a href="/leasing/">Лизинг</a><a href="/blog/">Руководства</a><a href="/about/">О нас</a>
+    <a href="mailto:hello@primestanki.ru">hello@primestanki.ru</a>
     <!-- analytics-settings -->
   </footer>
 </body>
@@ -196,11 +207,143 @@ def price_label(item):
     return f"Ориентир от {formatted} ₽"
 
 
-def selector_link(op, item=None):
+def series_specs(item):
+    source = SERIES_SOURCES.get(item["id"])
+    return SPECS.get(source, []) if source else []
+
+
+def product_gallery(item):
+    photos = item.get("photos") or ([item["photo"]] if item.get("photo") else [])
+    name = escape(item["name"])
+    if not photos:
+        return '<span class="product-hero-blank" aria-hidden="true"></span>'
+    if len(photos) == 1:
+        return f'<img class="product-hero-photo" src="{escape(photos[0])}" alt="{name}" loading="lazy">'
+    thumbs = "".join(
+        f'<button class="gallery-thumb{" is-active" if index == 0 else ""}" type="button" '
+        f'data-gallery-thumb="{index}" aria-label="Фото {index + 1}" aria-pressed="{str(index == 0).lower()}">'
+        f'<img src="{escape(photo)}" alt="" loading="lazy"></button>'
+        for index, photo in enumerate(photos)
+    )
+    return f"""<div class="product-gallery" data-gallery>
+          <div class="product-gallery-stage">
+            <img class="product-hero-photo" data-gallery-image src="{escape(photos[0])}" alt="{name}">
+            <button class="gallery-arrow gallery-prev" type="button" data-gallery-prev aria-label="Предыдущее фото">←</button>
+            <button class="gallery-arrow gallery-next" type="button" data-gallery-next aria-label="Следующее фото">→</button>
+            <span class="gallery-count" data-gallery-count aria-live="polite">1 / {len(photos)}</span>
+          </div>
+          <div class="product-gallery-thumbs">{thumbs}</div>
+        </div>"""
+
+
+def differing_cells(models, title):
+    """Indexes of values that disagree with the row's most common value."""
+    values = [model["values"].get(title, "").strip() for model in models]
+    counts = {}
+    for value in values:
+        if value:
+            counts[value] = counts.get(value, 0) + 1
+    if len(counts) < 2:
+        return set()
+    mode = max(counts, key=counts.get)
+    if counts[mode] == 1:
+        return {index for index, value in enumerate(values) if value}
+    return {index for index, value in enumerate(values) if value and value != mode}
+
+
+def specs_html(item):
+    groups = series_specs(item)
+    if not groups:
+        return ""
+    models, titles = [], []
+    for group in groups:
+        models.extend(group["models"])
+        for title in group["titles"]:
+            if title not in titles:
+                titles.append(title)
+    if len(models) == 1 and not models[0]["name"]:
+        rows = "".join(f'<tr><th scope="row">{escape(title)}</th><td>{escape(value)}</td></tr>'
+                       for title, value in models[0]["values"].items())
+        table = f'<table class="spec-table spec-table--single"><tbody>{rows}</tbody></table>'
+        legend = ""
+    else:
+        used = [title for title in titles if any(model["values"].get(title) for model in models)]
+        head = "".join(f'<th scope="col">{escape(model["name"])}</th>' for model in models)
+        has_differences = False
+        rows = []
+        for title in used:
+            differ = differing_cells(models, title)
+            has_differences = has_differences or bool(differ)
+            cells = []
+            for index, model in enumerate(models):
+                cell_class = ' class="spec-diff"' if index in differ else ""
+                cells.append(f'<td{cell_class}>{escape(model["values"].get(title, "—"))}</td>')
+            cells = "".join(cells)
+            rows.append(f'<tr><th scope="row">{escape(title)}</th>{cells}</tr>')
+        table = ('<div class="spec-scroll"><table class="spec-table">'
+                 f'<thead><tr><th scope="col">Параметр</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        legend = ('<p class="spec-legend">Акцентом отмечены значения, которые отличаются '
+                  'от остальных моделей в этом параметре.</p>') if has_differences else ""
+    return f"""<section class="product-specs" id="specs">
+          <p class="product-kicker">Характеристики</p>
+          <h2 class="product-specs-title">Модели и параметры</h2>
+          {table}
+          {legend}
+        </section>"""
+
+
+def price_short(item):
+    value = item.get("priceFrom")
+    if value is None:
+        return None
+    return "от " + f"{value:,.0f}".replace(",", "\u00a0") + "\u00a0₽"
+
+
+def selector_link(op, item=None, selector_params=None, link_class="search-submit catalog-cta"):
     role = item.get("role") if item else None
     suffix = "/" + role if role in ROLE_LABELS else ""
+    
+    # Build the return URL with selector state
+    if selector_params:
+        # Ladder parameters that go in the path
+        ladder_keys = ["material", "thickness", "format", "automation", "size", "length", "blank",
+                       "part", "batch", "axes", "task", "mode", "control", "kind", "machine"]
+        ladder_values = [selector_params[k] for k in ladder_keys if k in selector_params]
+        
+        # Conditions that go as query params
+        condition_keys = ["budget", "start", "payment", "site"]
+        condition_params = {k: selector_params[k] for k in condition_keys if k in selector_params}
+        
+        # Build path
+        path = "/podbor/" + op + suffix
+        if ladder_values:
+            path += "/" + "/".join(ladder_values)
+        
+        # Build query string
+        query_parts = []
+        if item:
+            query_parts.append(f"series={item['id']}")
+        for k, v in condition_params.items():
+            query_parts.append(f"{k}={v}")
+        query = "?" + "&".join(query_parts) if query_parts else ""
+        
+        return f'<a class="{link_class}" href="{escape(path + query)}">Подобрать под мою задачу</a>'
+    
+    # Fallback: just series parameter
     query = f'?series={item["id"]}' if item else ""
-    return f'<a class="search-submit catalog-cta" href="/podbor/{op}{suffix}{query}">Подобрать под мою задачу</a>'
+    return f'<a class="{link_class}" href="/podbor/{op}{suffix}{query}">Подобрать под мою задачу</a>'
+
+
+def order_action(op, item, selector_params=None):
+    """Open the checkout panel with a single unit of this series."""
+    if not FORMS_AVAILABLE:
+        return selector_link(op, item)
+    suffix = "/" + item["role"] if item.get("role") in ROLE_LABELS else ""
+    href = f'/podbor/{op}{suffix}?series={item["id"]}&amp;panel=order&amp;qty=1'
+    return (f'<div class="product-actions"><a class="search-submit catalog-cta" href="{href}">'
+            'Оформить заказ · 1 шт.</a>'
+            + selector_link(op, item, selector_params, link_class="outline product-secondary")
+            + '</div>')
 
 
 def breadcrumb(items):
@@ -212,12 +355,23 @@ def heading(title, description):
     return f"<h1>{escape(title)}</h1><p class=\"intro\">{escape(description)}</p>"
 
 
-def card(path, name, description, price=None):
-    price_html = f'<p class="series-price">{escape(price)}</p>' if price else ""
-    return f"""<li class="catalog-card">
-      <h2><a href="{escape(path)}">{escape(name)}</a></h2>
-      <p>{escape(description)}</p>
-      {price_html}
+def card(path, name, description, price=None, photo=None):
+    price_html = f'<span class="catalog-tile-price">{escape(price)}</span>' if price else ""
+    photo_html = (f'<img src="{escape(photo)}" alt="" loading="lazy">'
+                  if photo else '<span class="catalog-tile-blank" aria-hidden="true"></span>')
+    meta_html = f'<span class="catalog-tile-meta">{escape(description)}</span>' if description else ""
+    return f"""<li class="catalog-tile">
+      <a class="catalog-tile-link" href="{escape(path)}">
+        <span class="catalog-tile-arrow" aria-hidden="true">↗</span>
+        <span class="catalog-tile-media">{photo_html}</span>
+        <span class="catalog-tile-foot">
+          <span class="catalog-tile-copy">
+            <h2 class="catalog-tile-title">{escape(name)}</h2>
+            {meta_html}
+          </span>
+          {price_html}
+        </span>
+      </a>
     </li>"""
 
 
@@ -242,7 +396,7 @@ def catalog_category(slug):
     if slug == "lazernaya-rezka-lista":
         linked_slugs.add("dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy")
     cards += [
-        card(series_path(item), item["name"], f'Моделей в серии: {item["models"]}' if item["models"] else "", price_label(item))
+        card(series_path(item), item["name"], f'Моделей в серии: {item["models"]}' if item["models"] else "", price_short(item), item.get("photo"))
         for item in (effective_series(base, prices) for base in SERIES_BY_ID.values() if base["category"] in linked_slugs)
     ]
     crumbs = [("/catalog/", "Каталог")]
@@ -252,13 +406,21 @@ def catalog_category(slug):
     description = "Серии, модели и ориентиры цен."
     body = (
         breadcrumb(crumbs) + heading(title, description)
-        + (selector_link(category["op"]) if category["op"] else "")
+        + (selector_link(category["op"], item=None, selector_params={}) if category["op"] else "")
         + f'<ul class="catalog-grid">{"".join(cards)}</ul>'
     )
     return page(title, description, path, body)
 
 
-def catalog_series(item):
+def catalog_series(item, query=""):
+    from urllib.parse import parse_qs
+    params = parse_qs(query) if query else {}
+    # Extract selector state from query params
+    selector_params = {k: v[0] for k, v in params.items() if k in {
+        "material", "thickness", "format", "automation", "size", "length", "blank",
+        "part", "batch", "axes", "task", "mode", "control", "kind", "machine",
+        "budget", "start", "payment", "site"
+    }}
     item = effective_series(item, public_prices())
     slug = item["category"]
     category = CATEGORIES[slug]
@@ -278,16 +440,47 @@ def catalog_series(item):
     stock = f'Свободно единиц: {item["available"]}' if item["available"] else "Уточняется перед расчётом"
     lead = f'<div><dt>Срок</dt><dd>{item["leadDays"]:g} дн.</dd></div>' if "leadDays" in item else ""
     limit_note = "" if specifications else "<p>Допустимые материалы и размеры нужно подтвердить для выбранной модели.</p>"
+    photo_html = product_gallery(item)
+    stats = [f'<li><span>Моделей в серии</span><strong>{item["models"]}</strong></li>']
+    if item.get("priceFrom") is not None:
+        money = f'{item["priceFrom"]:,.0f}'.replace(",", "\u00a0") + "\u00a0₽"
+        stats.append(f'<li><span>Цена, ориентир</span><strong>{money}</strong></li>')
+    availability = f'{item["available"]} ед.' if item["available"] else "Под заказ"
+    stats.append(f'<li><span>Наличие</span><strong>{availability}</strong></li>')
+    if "leadDays" in item:
+        stats.append(f'<li><span>Срок поставки</span><strong>{item["leadDays"]:g} дн.</strong></li>')
+    thickness_data = limits.get("materialThicknessMm") or {}
+    if thickness_data:
+        stats.append(f'<li><span>Макс. толщина</span><strong>до {max(thickness_data.values()):g} мм</strong></li>')
+    work_area = limits.get("workAreaMm")
+    if work_area:
+        stats.append(f'<li><span>Рабочая зона</span><strong>{work_area[0]:g} × {work_area[1]:g} мм</strong></li>')
     body = (
         breadcrumb([("/catalog/", "Каталог"), (category_path(slug), category["title"])])
-        + heading(item["name"], purpose)
-        + f"""<dl class="catalog-facts">
-          <div><dt>Цена</dt><dd>{escape(price_label(item))}</dd></div>
-          <div><dt>Наличие</dt><dd>{stock}</dd></div>
-          {lead}
-        </dl>
-        {selector_link(op, item)}
-        <details class="catalog-detail">
+        + f"""<section class="product-hero">
+          <div class="product-hero-media">{photo_html}</div>
+          <div class="product-hero-info">
+            <p class="product-kicker">{escape(table or category["title"])}</p>
+            <h1>{escape(item["name"])}</h1>
+            <p class="product-purpose">{escape(purpose)}</p>
+            <dl class="product-facts">
+              <div><dt>Цена</dt><dd>{escape(price_label(item))}</dd></div>
+              <div><dt>Наличие</dt><dd>{escape(stock)}</dd></div>
+              {lead}
+            </dl>
+            {order_action(op, item, selector_params)}
+          </div>
+        </section>
+        <section class="product-highlights" aria-label="Ключевые параметры">
+          <p class="product-highlights-kicker">Ключевые параметры</p>
+          <ul class="product-stats">{''.join(stats)}</ul>
+        </section>"""
+    )
+    specs = specs_html(item)
+    if specs:
+        body += specs
+    else:
+        body += f"""<details class="catalog-detail">
           <summary>Характеристики и комплектация</summary>
           <dl class="catalog-facts">
             <div><dt>Моделей в серии</dt><dd>{item["models"]}</dd></div>
@@ -295,7 +488,6 @@ def catalog_series(item):
           </dl>
           {limit_note}
         </details>"""
-    )
     for key, title in (("included", "Что входит в поставку"), ("options", "Опции")):
         if item.get(key):
             entries = "".join(f"<li>{escape(value)}</li>" for value in item[key])
@@ -365,7 +557,7 @@ def stock_page():
                 + (f'<ul class="catalog-grid">{"".join(cards)}</ul>' if cards else '<a class="outline" href="/catalog/">Посмотреть каталог</a>'))
 
 
-def resolve_catalog_page(path):
+def resolve_catalog_page(path, query=""):
     if path == "/catalog/":
         return catalog_index()
     if path == "/stock/":
@@ -379,7 +571,7 @@ def resolve_catalog_page(path):
     if len(parts) == 2:
         return catalog_category(slug)
     item = SERIES_BY_ID.get(parts[2])
-    return catalog_series(item) if item and item["category"] == slug else None
+    return catalog_series(item, query) if item and item["category"] == slug else None
 
 
 def catalog_redirect(path):

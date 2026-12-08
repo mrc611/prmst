@@ -127,6 +127,19 @@ def order_lines(data):
     return lines
 
 
+def series_order(data, series):
+    """One order line for a machine series; defaults to a single unit."""
+    if not series:
+        raise LeadError("Выберите оборудование для заказа.")
+    quantity = data.get("quantity", 1)
+    if type(quantity) is not int or not 1 <= quantity <= 50:
+        raise LeadError("Проверьте количество оборудования в заказе.")
+    return [{
+        "article": series["id"], "quantity": quantity, "name": series["name"],
+        "priceFrom": series.get("priceFrom"),
+    }]
+
+
 def configured_price(data, series):
     base = field(data, "config", 80)
     if not base:
@@ -182,8 +195,8 @@ def build_lead(data):
     except ValueError:
         raise LeadError("Обновите страницу и отправьте заявку ещё раз.") from None
     op, passport, selected, series = validate_passport(data)
-    if action == "order" and op != "parts":
-        raise LeadError("Корзина предназначена для расходников и запчастей.")
+    if action == "order" and op != "parts" and not series:
+        raise LeadError("Выберите оборудование для заказа.")
     utm_source = data.get("utm", {})
     if not isinstance(utm_source, dict):
         raise LeadError("Проверьте данные заявки.")
@@ -215,7 +228,7 @@ def build_lead(data):
         if unit:
             payload["stockUnit"] = {"id": unit_id, "serial": unit["serial"]}
     if action == "order":
-        payload["order"] = order_lines(data)
+        payload["order"] = order_lines(data) if op == "parts" else series_order(data, series)
     if action == "quote":
         configuration = configured_price(data, series)
         if configuration:

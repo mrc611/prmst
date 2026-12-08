@@ -286,7 +286,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Content-Length", "0")
                 self.end_headers()
                 return
-            html = resolve_catalog_page(canonical_path)
+            html = resolve_catalog_page(canonical_path, urlsplit(self.path).query)
             if html is not None:
                 if path != canonical_path:
                     self.send_response(308)
@@ -553,15 +553,27 @@ class Handler(BaseHTTPRequestHandler):
                 if price and not price[2] and management.price_action(user, int(price[1]), data):
                     self.send_body(303, b"", html_type, cache="no-store", headers={**headers, "Location": path})
                     return
+                if path == "/admin/crm" and data.get("action", [""])[0] == "create":
+                    try:
+                        reference = management.create_lead(user, data)
+                    except (PermissionError, ValueError):
+                        self.send_body(303, b"", html_type, cache="no-store", headers={**headers, "Location": "/admin/crm"})
+                        return
+                    self.send_body(303, b"", html_type, cache="no-store", headers={**headers, "Location": f"/admin/task/{reference}"})
+                    return
             elif path == "/admin/":
                 html = management.inbox(user)
             elif path == "/admin/crm":
                 query = parse_qs(urlsplit(self.path).query, max_num_fields=8)
-                html = management.inbox(user, query.get("status", [""])[0])
+                html = management.inbox(user, query.get("status", [""])[0], query.get("q", [""])[0])
             elif path == "/admin/content":
                 html = management.content_form(user)
             elif path == "/admin/prices":
-                html = management.price_index(user)
+                query = parse_qs(urlsplit(self.path).query, max_num_fields=8)
+                html = management.price_index(user, query.get("status", [""])[0], query.get("q", [""])[0])
+            elif path == "/admin/refunds":
+                query = parse_qs(urlsplit(self.path).query, max_num_fields=8)
+                html = management.refunds(user, query.get("tab", ["open"])[0], query.get("q", [""])[0])
             elif price:
                 if price[2]:
                     with closing(pricing.connect()) as db:

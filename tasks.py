@@ -164,7 +164,7 @@ def task_page(reference, record, operation, shared_url=None, revoked=False):
     if role == "owner":
         actions += (f'<form method="post" action="{path}share"><button class="outline">Создать ссылку для коллеги</button></form>'
                     f'<form method="post" action="{path}revoke"><button class="plain">Отозвать ссылки коллег</button></form>')
-        if payload.get("order"):
+        if payload.get("order") and payload.get("operation") == "parts":
             order = {item["article"]: item["quantity"] for item in payload["order"]}
             actions += (
                 f'<a class="outline" href="/parts/" data-repeat-order="{escape(json.dumps(order))}">Повторить заказ</a>'
@@ -202,9 +202,12 @@ def task_page(reference, record, operation, shared_url=None, revoked=False):
         )
     elif revoked:
         notice = "<p>Доступ по ссылкам коллег отозван.</p>"
+    action_label = ACTION_LABELS.get(payload["action"], "Заявка")
+    if payload["action"] == "order" and payload.get("operation") != "parts":
+        action_label = "Заказ оборудования"
     body = (
         heading("Паспорт задачи", f"№ {reference.upper()} · {summary}")
-        + f'<p>{escape(ACTION_LABELS.get(payload["action"], "Заявка"))}</p>{detail}'
+        + f'<p>{escape(action_label)}</p>{detail}'
         + f'<dl class="catalog-facts">{rows}</dl><div class="task-actions">{actions}</div>{notice}{checklist}'
     )
     return page("Паспорт задачи", "Состояние и параметры задачи", path, body)

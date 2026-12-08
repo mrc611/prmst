@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Прайм Станки — Design Tokens
+   This file re-exports the canonical runtime tokens so design tooling has a
+   single source of truth. Do not add values here: edit
+   /assets/design-system.css and /design-system/prime-stanki/tokens.json.
+   ========================================================================== */
+
+@import url('../../assets/design-system.css');

@@ -23,5 +23,7 @@ jobs:
           persist-credentials: false
       - name: Check public content
         run: python3 brand_guard.py
+      - name: Run HTTP smoke tests
+        run: python3 -m unittest tests.test_smoke
       - name: Deploy on Proxmox and check HTTP
         run: bash deploy/deploy.sh --local
