@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+<channel>
+  <title>Тендеры на станки</title>
+  <item>
+    <title>ООО «Ромашка»</title>
+    <link>https://zakupki.example/tender/1001</link>
+    <domain>romashka.ru</domain>
+    <email>zakaz@romashka.ru</email>
+    <phone>+7 495 111-22-33</phone>
+    <sum>1500000</sum>
+    <tenderId>T-1001</tenderId>
+  </item>
+  <item>
+    <title>АО «Вектор»</title>
+    <link>https://zakupki.example/tender/1002</link>
+    <domain>vector.ru</domain>
+    <email>info@vector.ru</email>
+    <phone>8 (812) 222-33-44</phone>
+    <sum>2300000</sum>
+    <tenderId>T-1002</tenderId>
+  </item>
+  <item>
+    <title>ООО «Ромашка»</title>
+    <link>https://zakupki.example/tender/1001</link>
+    <domain>romashka.ru</domain>
+    <email>zakaz@romashka.ru</email>
+    <phone>+7 495 111-22-33</phone>
+    <sum>1500000</sum>
+    <tenderId>T-1001</tenderId>
+  </item>
+  <item>
+    <title>ПАО «Гранит»</title>
+    <link>https://zakupki.example/tender/1003</link>
+    <domain>granit.ru</domain>
+    <email>sales@granit.ru</email>
+    <phone>+7 343 333-44-55</phone>
+    <sum>4700000</sum>
+    <tenderId>T-1003</tenderId>
+  </item>
+  <item>
+    <title>ИП Иванов</title>
+    <link>https://zakupki.example/tender/1004</link>
+    <domain>ivanov-stanki.ru</domain>
+    <email>ivanov@ivanov-stanki.ru</email>
+    <phone>+7 999 444-55-66</phone>
+    <sum>310000</sum>
+    <tenderId>T-1004</tenderId>
+  </item>
+</channel>
+</rss>

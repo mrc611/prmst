@@ -1,0 +1,11 @@
+name,inn,ogrn,status,okved,region,domain,email,phone,revenue
+ООО Ромашка,7701000001,1027700000001,active,28.49,77,romashka.ru,zakaz@romashka.ru,+74951112233,1000000
+ООО Закрывшийся,7701000002,1027700000002,liquidated,28.49,77,closed.ru,info@closed.ru,+74952223344,500000
+ООО Торговля,7701000003,1027700000003,active,47.19,77,shop.ru,info@shop.ru,+74953334455,800000
+АО Вектор,7801000004,1027800000004,active,46.90,78,vector.ru,info@vector.ru,+78122223344,2000000
+ООО Услуги,7701000005,1027700000005,active,62.01,77,serv.ru,info@serv.ru,+74954445566,300000
+ООО Гранит,6601000006,1026600000006,active,28.11,66,granit.ru,sales@granit.ru,+73433334455,4700000
+ИП Иванов,7701000007,3047700000007,active,49.41,77,ivanov.ru,ivanov@ivanov.ru,+79994445566,250000
+ООО Без статуса,7701000008,1027700000008,,28.49,77,nostatus.ru,info@nostatus.ru,+74955556677,100000
+ООО Станкозавод,5001000009,1025000000009,active,28.41,50,stankozavod.ru,info@stankozavod.ru,+74956667788,3500000
+ООО Кимры,6901000010,1026900000010,liquidated,33.14,69,kimry.ru,info@kimry.ru,+74827778899,1200000
