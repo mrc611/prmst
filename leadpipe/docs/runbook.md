@@ -7,3 +7,4 @@
 ## Распарковать вручную: update host_state set state='clean', until=null where host='kami-stanki.ru';
 ## Добавить прокси: дописать PROXY_LIST, перезапустить collector
 ## Отозвать контакт: update contact set unsubscribed=true where id=$1;
+## Входящие каналы без звонков (Avito, Telegram, chipmaker, hh, VK): docs/channels-inbound.md
