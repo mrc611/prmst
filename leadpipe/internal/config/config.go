@@ -39,6 +39,11 @@ type Config struct {
 	WEBHOOK_MIN        int
 	TELEGRAM_ALERT_TOKEN string
 	TELEGRAM_ALERT_CHAT  string
+	MINIO_ENDPOINT       string
+	MINIO_ACCESS_KEY     string
+	MINIO_SECRET_KEY     string
+	MINIO_BUCKET         string
+	MINIO_USE_SSL        bool
 }
 
 // FromEnv читает переменные окружения и применяет значения из 5.2 по умолчанию.
@@ -61,6 +66,11 @@ func FromEnv() (Config, error) {
 		WEBHOOK_URL:          os.Getenv("WEBHOOK_URL"),
 		TELEGRAM_ALERT_TOKEN: os.Getenv("TELEGRAM_ALERT_TOKEN"),
 		TELEGRAM_ALERT_CHAT:  os.Getenv("TELEGRAM_ALERT_CHAT"),
+		MINIO_ENDPOINT:       envOr("MINIO_ENDPOINT", "localhost:9000"),
+		MINIO_ACCESS_KEY:     os.Getenv("MINIO_ACCESS_KEY"),
+		MINIO_SECRET_KEY:     os.Getenv("MINIO_SECRET_KEY"),
+		MINIO_BUCKET:         envOr("MINIO_BUCKET", "leadpipe"),
+		MINIO_USE_SSL:        envBool("MINIO_USE_SSL", false),
 	}
 	var err error
 	if c.RETENTION_DAYS, err = envInt("RETENTION_DAYS", 365); err != nil {
