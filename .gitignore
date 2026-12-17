@@ -7,3 +7,10 @@ node_modules/
 .cloud-attachments/
 catalog-source/
 *.tar.gz
+.venv-import/
+site-client/dist/
+/api
+__pycache__/
+*.pyc
+site-client/public/store/
+cmd/api/web/store/

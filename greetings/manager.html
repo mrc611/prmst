@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Новогодние открытки · CRM Праймстанки</title><style>
+*{box-sizing:border-box}body{margin:0;background:#11251c;color:#faf3e3;font:16px/1.5 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:32px 18px}h1{font:clamp(36px,6vw,58px)/1 Georgia,serif;margin:26px 0}a{color:inherit}fieldset,article{background:#f6f1e4;color:#183125;border:0;border-radius:10px;padding:16px;margin:12px 0}label{display:grid;gap:4px}fieldset{display:grid;gap:12px;grid-template-columns:1fr 100px}fieldset strong{grid-column:1/-1}input,select,button{font:inherit;border:1px solid #8e9b90;border-radius:6px;padding:9px;min-width:0}button{cursor:pointer;background:#e6ca90;color:#192419}#history a{overflow-wrap:anywhere}#notice{color:#ffdc95}.result{overflow-wrap:anywhere}article p{margin:5px 0}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}@media(max-width:480px){fieldset{grid-template-columns:1fr}}
+</style></head><body><main><a href="/">← Рабочее место CRM</a><h1>Новогодние открытки</h1><p id="notice" role="status">Загружаем настройки…</p><form hidden><label>Имя получателя<input id="name" required maxlength="60" placeholder="Например, Анна"></label><div id="options"></div><button>Создать именную ссылку</button></form><section id="latest" aria-live="polite"></section><section id="history"></section></main>
+<script>
+const $ = s=>document.querySelector(s);
+const el = (tag, text) => {const node=document.createElement(tag); if(text) node.textContent=text; return node;};
+const form=$('form'), notice=$('#notice');
+let requestId=crypto.randomUUID();
+form.oninput=()=>{requestId=crypto.randomUUID();$('#latest').replaceChildren();};
+function summary(gift) {
+  const box=el('article'), link=el('a','Открыть открытку ↗');
+  link.href='https://primestanki.ru/2027/g/'+gift.token;link.target='_blank';link.rel='noopener';
+  box.append(el('strong',gift.name),el('p',gift.selected ? gift.selected.category+' · '+gift.selected.percent+'% · '+gift.selected.code : 'Клиент ещё выбирает'));
+  const actions=el('div');actions.className='tools';
+  const copy=el('button','Скопировать сообщение');
+  copy.onclick=async()=>{const text=gift.name+', с Новым годом! Команда Праймстанки подготовила для вас открытку. Внутри можно выбрать скидку на оборудование.\n'+link.href;
+    try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано';}catch{const field=el('textarea');field.value=text;box.append(field);field.select();}};
+  actions.append(link,copy);box.append(actions);return box;
+}
+async function load() {
+  const res=await fetch('/greetings/list');
+  if(!res.ok){notice.replaceChildren(el('span',res.status===401?'Для создания открытки войдите в CRM. ':'Не удалось загрузить открытки. '));const a=el('a','Перейти в CRM');a.href='/';notice.append(a);return;}
+  const data=await res.json();
+  if(form.hidden){
+    for(let i=0;i<3;i++){const field=el('fieldset'), category=el('select'), percent=el('input');
+      data.categories.forEach(c=>category.add(new Option(c,c)));category.selectedIndex=[0,2,3][i];
+      percent.type='number';percent.min=1;percent.max=100;percent.required=true;percent.placeholder='%';
+      const catLabel=el('label','Категория оборудования'),pctLabel=el('label','Скидка, %');catLabel.append(category);pctLabel.append(percent);
+      field.append(el('strong','Карточка '+(i+1)),catLabel,pctLabel);$('#options').append(field);}
+    form.hidden=false;
+  }
+  notice.textContent='Укажите три предложения. Клиент сможет выбрать одно.';
+  const history=$('#history');history.replaceChildren(el('h2','Мои открытки'));
+  if(!data.gifts.length)history.append(el('p','Созданные ссылки и выбранные промокоды появятся здесь.'));
+  data.gifts.forEach(g=>history.append(summary(g)));
+}
+form.onsubmit=async e=>{
+  e.preventDefault();const button=form.querySelector('button');button.disabled=true;
+  const cards=[...form.querySelectorAll('fieldset')].map(f=>({category:f.querySelector('select').value,percent:Number(f.querySelector('input').value)}));
+  try{const res=await fetch('/greetings/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('#name').value.trim(),cards,requestId})});
+    const gift=await res.json();if(!res.ok)throw Error(gift.error);$('#latest').replaceChildren(el('h2','Ссылка готова'),summary(gift));await load();
+  }catch(err){notice.textContent=err.message || 'Не удалось сохранить открытку';}finally{button.disabled=false;}
+};
+load().catch(()=>notice.textContent='Не удалось подключиться к CRM. Обновите страницу.');
+</script></body></html>

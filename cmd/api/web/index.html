@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101214">
+  <title>Продажи · Праймстанки</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/prime-logo.svg" type="image/svg+xml">
+</head>
+<body data-view="login">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="workspace">
+    <aside class="sidebar">
+      <strong class="brand"><img src="/prime-logo.svg" alt="Праймстанки" width="166" height="50"></strong>
+      <nav id="nav" aria-label="Рабочее пространство" hidden></nav>
+      <div class="identity"><span id="account"></span><div id="exit"></div></div>
+    </aside>
+    <div class="work-area">
+      <header class="topbar">
+        <form id="quick" role="search">
+          <input type="search" role="combobox" aria-label="Поиск по базе" aria-controls="matches" aria-expanded="false" aria-autocomplete="list" aria-describedby="quick-hint" placeholder="Клиент, телефон, ИНН или станок" autocomplete="off" spellcheck="false">
+          <span id="quick-hint" class="sr-only">Начните вводить имя, телефон или компанию. Стрелки выбирают результат, Enter открывает его.</span>
+          <kbd>⌘ K</kbd>
+          <div id="matches" role="listbox" aria-label="Результаты поиска" hidden></div>
+        </form>
+        <div id="actions"></div>
+      </header>
+      <main id="main" tabindex="-1">
+        <h1>Вход в CRM</h1>
+        <p class="login-intro">Введите рабочую почту и пароль, чтобы открыть рабочий день.</p>
+        <form class="auth-form" aria-label="Вход в CRM">
+          <label>Логин или рабочая почта<input name="email" autocomplete="username" disabled></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" disabled></label>
+          <p id="startup-status" role="status">Подключаем CRM…</p>
+          <button type="button" disabled>Войти</button>
+          <button type="button" id="startup-retry" hidden>Повторить загрузку</button>
+        </form>
+        <noscript>Для работы CRM включите JavaScript в браузере.</noscript>
+      </main>
+      <p id="message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+  <script type="module" src="/bootstrap.js"></script>
+</body>
+</html>

@@ -118,8 +118,8 @@
 
   /* === Typography ======================================================== */
 
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-sans: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --font-heading: var(--font-sans);
   --font-body: var(--font-sans);
   --font-code: var(--font-mono);
@@ -196,13 +196,27 @@
   --shadow-focus: 0 0 0 1px var(--color-card);
 
   /* === Motion ============================================================ */
+  /* iOS/SwiftUI-style scale. Guide: design-system/animation-guide.md      */
 
-  --duration-fast: 160ms;
-  --duration-base: 220ms;
-  --duration-slow: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --duration-micro: 120ms;
+  --duration-quick: 180ms;
+  --duration-base: 240ms;
+  --duration-spring: 340ms;
+  --duration-long: 440ms;
+
+  /* Compatibility aliases kept for older components. */
+  --duration-fast: var(--duration-quick);
+  --duration-slow: var(--duration-spring);
+
+  --ease-standard: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-ios-out: var(--ease-out);
+  --ease-ios-in: var(--ease-in);
+  --ease-ios-in-out: var(--ease-standard);
+  --ease-ios-sine: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-ios-spring: cubic-bezier(0.32, 1.18, 0.58, 1);
+  --ease-ios-spring-soft: cubic-bezier(0.34, 1.08, 0.64, 1);
 
   /* === Layout ============================================================ */
 

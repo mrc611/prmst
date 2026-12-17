@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import time
+import subprocess
 from urllib.parse import quote, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
@@ -86,7 +87,8 @@ def parse_page(html):
         if not fixed or not wrapper:
             continue
         titles = [title.text() for title in
-                  find_all(fixed, "tmp-detail__models-machine-row-title")]
+                  find_all(fixed, "tmp-detail__models-machine-row-title")
+                  if title.text() not in {"Цена", "Цена по акции"}]
         models = []
         for slide in wrapper.elements("swiper-slide"):
             anchor = next((child for child in slide.elements() if "tmp-detail__models-machine-val" in child.classes()), None)
@@ -98,8 +100,10 @@ def parse_page(html):
             for child in slide.elements():
                 if child is anchor:
                     continue
-                if "tmp-detail__models-machine-val" in child.classes():
+                if "tmp-detail__models-machine-val" in child.classes() and not any("price" in cls for cls in child.classes()):
                     values.append(child.text())
+            if len(titles) != len(values):
+                raise ValueError(f"Specification alignment mismatch: {name}: {len(titles)} titles, {len(values)} cells")
             row = {}
             for title, value in zip(titles, values):
                 if title in SKIP_TITLES or title in row or not value:
@@ -137,11 +141,10 @@ class Fetcher:
         for attempt in range(3):
             try:
                 time.sleep(0.2)
-                with urlopen(request, timeout=40) as response:
-                    text = response.read().decode("utf-8", errors="ignore")
+                text = subprocess.check_output(["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "40", safe]).decode("utf-8", errors="ignore")
                 key.write_text(text, encoding="utf-8")
                 return text
-            except OSError:
+            except (OSError, subprocess.SubprocessError):
                 if attempt == 2:
                     raise
         return ""
@@ -160,7 +163,7 @@ def main():
     def fetch(url):
         try:
             return url, parse_page(fetcher.page(url)), None
-        except OSError as error:
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
             return url, [], str(error)
 
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -173,6 +176,7 @@ def main():
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    args.output.with_suffix(".issues.json").write_text(json.dumps(issues, ensure_ascii=False, indent=2))
     empty = [url for url, groups in result.items() if not groups]
     print(json.dumps({"products": len(urls), "with_specs": len(urls) - len(empty),
                       "empty": len(empty), "issues": len(issues)}, ensure_ascii=False))

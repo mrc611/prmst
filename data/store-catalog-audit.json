@@ -1,0 +1,2459 @@
+{
+  "items": 360,
+  "specifications": 5528,
+  "photos": {
+    "/store/catalog/4b89fdb2c6db372b.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/01.png",
+    "/store/catalog/75497d9977858f38.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/02.png",
+    "/store/catalog/eda483570676d6b8.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/03.png",
+    "/store/catalog/5cb52298a7f8187f.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/02.png",
+    "/store/catalog/e608866fb27427ac.jpg": "catalog-source/photos-clean/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/03.jpg",
+    "/store/catalog/8efa1f654b1c6a44.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/01.png",
+    "/store/catalog/23f9f5da2fbf879c.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/01.png",
+    "/store/catalog/92cb4f036ca13fdf.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/02.png",
+    "/store/catalog/db87bdee6fb75270.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/03.png",
+    "/store/catalog/ea2d3ea53588f600.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/04.png",
+    "/store/catalog/b5a3224d38f3fb22.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/01.png",
+    "/store/catalog/28e62b88c1822906.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/02.png",
+    "/store/catalog/84da4bec268fd42c.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/03.png",
+    "/store/catalog/708b7eeae799bb0e.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/04.png",
+    "/store/catalog/3bf98e25c0c0eb74.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/05.png",
+    "/store/catalog/480023a965ceb450.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/06.png",
+    "/store/catalog/01b2eaa7086a0515.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/07.png",
+    "/store/catalog/836bbb3c5526eaa9.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-1160-e2a5fa7daf/01.png",
+    "/store/catalog/15a59be8c05267ba.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-1160-e2a5fa7daf/02.png",
+    "/store/catalog/7c9eff0e7f6d4c1c.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-1160-e2a5fa7daf/03.png",
+    "/store/catalog/4c62f2435b3797a0.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-1160-e2a5fa7daf/04.png",
+    "/store/catalog/abe35d3f1e06de7f.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-1160-e2a5fa7daf/05.png",
+    "/store/catalog/8908d944a8a123b9.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/models/VMC-855-ea3af98901/01.png",
+    "/store/catalog/b23b3858b15569c1.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/01.png",
+    "/store/catalog/15f4ba4833828f3b.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/02.png",
+    "/store/catalog/0fb2ee4252850862.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/01.png",
+    "/store/catalog/66201d9c206cc2ce.png": "catalog-source/photos-clean/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-mynx-china/01.png",
+    "/store/catalog/72b0b241b2715bd4.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy-s-kontrollerom/listogibochnye-pressy-s-kontrollerom-serii-wf67y/01.png",
+    "/store/catalog/e2db6aa134f5ca99.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/01.png",
+    "/store/catalog/41184d9d1c68a6ad.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/02.png",
+    "/store/catalog/d25eeeb4dc6da9cc.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/03.png",
+    "/store/catalog/8746a3e241cc7ccc.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-100-2500-5d4b4d3a7a/01.png",
+    "/store/catalog/5d70271bd69dbb67.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-100-3200-b2d1cfe91b/01.png",
+    "/store/catalog/af5cc614d51413e8.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-125-2500-053f02c47a/01.png",
+    "/store/catalog/861c688712d96df7.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-125-3200-ce5c149105/01.png",
+    "/store/catalog/8de4bde3e9a217a1.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-125-4000-056959e83d/01.png",
+    "/store/catalog/af071371b3e2ed80.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-160-2500-e54f93e106/01.png",
+    "/store/catalog/bb25be3085c4db13.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-160-3200-79d22954bd/01.png",
+    "/store/catalog/62a9f17ac1b4e61f.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-160-4000-2a3a85d1dc/01.png",
+    "/store/catalog/4336c517fd40171a.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-200-2500-461245e31e/01.png",
+    "/store/catalog/a4e09e6e9f7f03f5.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-200-3200-8a5170edb7/01.png",
+    "/store/catalog/10741f5681ea1148.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-200-4000-e34f245080/01.png",
+    "/store/catalog/8e55e79274970b0a.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-250-3200-a95a824090/01.png",
+    "/store/catalog/db810728c87becf3.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-250-4000-4a9d146469/01.png",
+    "/store/catalog/d0bc0f9f23c9a816.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-300-3200-68ac2c7059/01.png",
+    "/store/catalog/ce5eae8cecd2c44b.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-30-1600-694ebf81e1/01.png",
+    "/store/catalog/92d86dd31172217c.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-40-1600-a69148c125/01.png",
+    "/store/catalog/be4af4ff30cfc429.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-63-1600-672de4290b/01.png",
+    "/store/catalog/f5b2100bcf8bb548.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/models/DA-53T-63-2500-f248324dc2/01.png",
+    "/store/catalog/5599c8c9352dc1e7.png": "catalog-source/photos-clean/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/01.png",
+    "/store/catalog/c3b1488c5881ecb6.png": "catalog-source/photos-clean/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/01.png",
+    "/store/catalog/2a946af92028c677.png": "catalog-source/photos-clean/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/02.png",
+    "/store/catalog/00a6787288619053.png": "catalog-source/photos-clean/gibochnye-stanki/trubogiby/trubogiby-s-chpu/01.png",
+    "/store/catalog/f29cbfde0e54ed23.png": "catalog-source/photos-clean/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/02.png",
+    "/store/catalog/ba7a70d28fc389cf.png": "catalog-source/photos-clean/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/03.png",
+    "/store/catalog/02bffc0d9013b183.png": "catalog-source/photos-clean/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/04.png",
+    "/store/catalog/952d08edffeccce4.png": "catalog-source/photos-clean/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/01.png",
+    "/store/catalog/c76acc8e6109d25c.png": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/01.png",
+    "/store/catalog/a884a27447eacd9d.png": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/02.png",
+    "/store/catalog/e526cd66e7d5cad7.png": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/03.png",
+    "/store/catalog/84fb9a8aaad2c9b0.jpg": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/04.jpg",
+    "/store/catalog/fba2c69e9171f7ee.png": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/05.png",
+    "/store/catalog/4d24733487b3b69e.jpg": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/06.jpg",
+    "/store/catalog/60ea6d9d307f2020.jpg": "catalog-source/photos-clean/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/07.jpg",
+    "/store/catalog/66db8cf10ef073ca.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/01.png",
+    "/store/catalog/ab29e4874a6074e9.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/02.png",
+    "/store/catalog/13040dc99155550e.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/03.png",
+    "/store/catalog/8c18ecacdc743d49.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/04.png",
+    "/store/catalog/bcdd32f3fa881690.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/05.png",
+    "/store/catalog/f7436b6a80bffe57.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/06.png",
+    "/store/catalog/5f7c4a888b36a93e.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/07.png",
+    "/store/catalog/34e73090c9ca7a4f.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/08.png",
+    "/store/catalog/86516ce9149ecf10.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/09.png",
+    "/store/catalog/7341e3ac01e1d756.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/10.png",
+    "/store/catalog/3bea0eea73b4927f.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/11.png",
+    "/store/catalog/522291b9995cd850.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/12.png",
+    "/store/catalog/b5f029bd22cdcd55.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/13.png",
+    "/store/catalog/4d900187efc5cca4.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/14.png",
+    "/store/catalog/9feebc044470f07e.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/15.png",
+    "/store/catalog/fc07e3bd8a5fe2e0.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/01.png",
+    "/store/catalog/32f6c2b208d7c54d.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/02.png",
+    "/store/catalog/d4c27db1238cb997.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-otkrytym-stolom-serii-mlrx/02.webp",
+    "/store/catalog/3cc0f92b77356d22.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/04.webp",
+    "/store/catalog/0d6cf997b3b91259.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/models/ML6060AXL-496a08070b/01.png",
+    "/store/catalog/1ff00bfc29d5757e.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/01.png",
+    "/store/catalog/4fcfd1337672b0c5.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/02.png",
+    "/store/catalog/35a1ee73e0173a07.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/03.png",
+    "/store/catalog/7bb32076a853c749.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/04.png",
+    "/store/catalog/5b4de9eecb64a2d8.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/06.png",
+    "/store/catalog/6220f99bca84939d.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/05.webp",
+    "/store/catalog/f8491ed0138e74bd.jpg": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-mlgr/02.jpg",
+    "/store/catalog/ff7a36387c61c812.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/models/ML3015GP-57d7597649/01.png",
+    "/store/catalog/e2a359f4eaf8df04.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/01.png",
+    "/store/catalog/c9ec1b613a56ba43.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/02.png",
+    "/store/catalog/ca8f1c0bf3b5e1bd.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/03.png",
+    "/store/catalog/c802ae06ec7cc14b.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/04.png",
+    "/store/catalog/ab9679d0c84c3919.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/05.png",
+    "/store/catalog/afbf71422f346bdc.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/06.png",
+    "/store/catalog/64cdcfc86d3ad7f4.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/01.png",
+    "/store/catalog/978274d7f30aa2fe.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/04.png",
+    "/store/catalog/ac478089bdbe580b.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhl/01.png",
+    "/store/catalog/6d9cae2d4bfea2e5.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-mlgr/04.webp",
+    "/store/catalog/e256b56c65dba726.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/09.png",
+    "/store/catalog/4c01f5c5604efc32.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/01.png",
+    "/store/catalog/5684fea1ec06c400.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/04.png",
+    "/store/catalog/afd25045323be487.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/01.png",
+    "/store/catalog/db7e48026e4f1e2b.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/02.png",
+    "/store/catalog/d4b63156b190acf3.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/03.png",
+    "/store/catalog/3fad3634b0edccb9.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/04.png",
+    "/store/catalog/53188c3c7edea428.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/07.png",
+    "/store/catalog/1448e8619f993c0b.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/08.png",
+    "/store/catalog/222a0a008a7719b7.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/models/ML13032XF-e3e45ad6ab/01.png",
+    "/store/catalog/df66b384b9af2392.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/01.png",
+    "/store/catalog/d676a32191504214.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/03.webp",
+    "/store/catalog/6d89087bea6899d8.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/01.png",
+    "/store/catalog/018b240f4292b5cd.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/03.png",
+    "/store/catalog/51da2e3c48519251.webp": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/04.webp",
+    "/store/catalog/53489946ddafdfb6.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/01.png",
+    "/store/catalog/bce122dffc65a20f.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-mlqt/02.png",
+    "/store/catalog/cc63992be460104d.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/03.png",
+    "/store/catalog/2c112e90111bf929.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/04.png",
+    "/store/catalog/3d2d16de0c148bf5.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/01.png",
+    "/store/catalog/89ba19e5a21182c5.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-mlql/01.png",
+    "/store/catalog/3066af75450a4826.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-mlql/02.png",
+    "/store/catalog/45588cb7bc297ced.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-mlql/03.png",
+    "/store/catalog/8815eae97e8cff1a.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-mlqt/04.png",
+    "/store/catalog/ff675f906f944768.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-mlqt/01.png",
+    "/store/catalog/c4c86045c4871d85.png": "catalog-source/photos-clean/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-mlqt/03.png",
+    "/store/catalog/068ad7dc8f0a6352.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki/ceriya-mlm-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/01.png",
+    "/store/catalog/457514bdd84e1e18.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki/ceriya-mlm-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/02.png",
+    "/store/catalog/0e4f07d6b39ac427.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki/ceriya-mlm-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/03.png",
+    "/store/catalog/39565788f8e793f0.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki/ceriya-mlm-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/04.png",
+    "/store/catalog/5b703b4c57d853ef.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-kabinetnoy-zashchitoy-i-4-mya-portalami-serii-mlr4/01.png",
+    "/store/catalog/e63e27ddf15e6ca0.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-kabinetnoy-zashchitoy-serii-mlrg/01.png",
+    "/store/catalog/95312793a6288626.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-otkrytym-stolom-serii-mlrx/03.png",
+    "/store/catalog/84bc3d42f7e2bc8d.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-otkrytym-stolom-serii-mlrx/01.png",
+    "/store/catalog/d648728c6dd6c2dc.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-slozhnoy-5-ti-osevoy-obrabotki/lazernye-stanki-dlya-obrabotki-3d-zagotovok-serii-multiaxis-5ax/01.png",
+    "/store/catalog/86c801893aa13fc5.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-slozhnoy-5-ti-osevoy-obrabotki/lazernye-stanki-dlya-obrabotki-3d-zagotovok-serii-multiaxis-5ax/02.png",
+    "/store/catalog/8d5bd328863e0eac.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-slozhnoy-5-ti-osevoy-obrabotki/lazernye-stanki-dlya-obrabotki-3d-zagotovok-serii-multiaxis-5ax/03.png",
+    "/store/catalog/487ff9671ecf9bb6.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/01.png",
+    "/store/catalog/069e965ae16e76b3.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/02.png",
+    "/store/catalog/5798c3fc20fcba7d.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/03.png",
+    "/store/catalog/c227f734f31cc751.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-mlgr/01.png",
+    "/store/catalog/024ec4115a581fc9.png": "catalog-source/photos-clean/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-mlgr/03.png",
+    "/store/catalog/d5d4730cc4963bed.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/02.png",
+    "/store/catalog/a8bcca856fca05b2.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/01.png",
+    "/store/catalog/3522c02bdd1e4054.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/03.png",
+    "/store/catalog/d99ae4603d8727be.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/07.png",
+    "/store/catalog/6dcb9d88ab22eb3a.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/01.png",
+    "/store/catalog/247aeb4c6b4438e1.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/02.png",
+    "/store/catalog/91af51efd8d13597.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/03.png",
+    "/store/catalog/fbb79e98ef2e07dc.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/04.png",
+    "/store/catalog/10ba60df985e6199.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/05.png",
+    "/store/catalog/f76edf3ed78c46b9.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/06.png",
+    "/store/catalog/9d13c97e755294b2.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/models/MLLWC-6-4в1-5048c6e047/01.png",
+    "/store/catalog/fe15eafd98dada70.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/models/MLLWC-6-4в1-5048c6e047/02.png",
+    "/store/catalog/2a3f21add3230f35.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/models/MLLWC-6-4в1-5048c6e047/03.png",
+    "/store/catalog/a3538be8465aaf22.png": "catalog-source/photos-clean/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/models/MLLWC-6-4в1-5048c6e047/04.png",
+    "/store/catalog/ac7428df398b2697.png": "catalog-source/photos-clean/other/zapchasti/kvazinepreryvnye-volokonnye-lazery-ipg-photonics-yls-20000/01.png",
+    "/store/catalog/302ee7ab74423dd6.png": "catalog-source/photos-clean/other/zapchasti/lazernyy-istochnik-raycus/01.png",
+    "/store/catalog/3f48a4c87e147153.png": "catalog-source/photos-clean/other/zapchasti/lazery-serii-amb-povyshayut-skorost-i-kachestvo-lazernoy-svarki-ipg-photonics-yls-u-6000/01.png",
+    "/store/catalog/f58f5b70179e8b64.png": "catalog-source/photos-clean/other/zapchasti/nepreryvnye-cw-continuous-wave-volokonnye-lazery-maloy-moshchnosti-ipg-ylr-1500-u-k/01.png",
+    "/store/catalog/0e90e9b73ac4e0ad.png": "catalog-source/photos-clean/other/zapchasti/volokonnye-lazery-nepreryvnogo-izlucheniya-vysokoy-moshchnosti-ipg-photonics-yls-30000/01.png",
+    "/store/catalog/b537525d85e48466.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/01.png",
+    "/store/catalog/172d7ccc3c0e775a.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/02.jpg",
+    "/store/catalog/d4f8ff1f318a1f1e.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/03.jpg",
+    "/store/catalog/a429d902c1a1061c.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/04.jpg",
+    "/store/catalog/c3abc8c8962a0107.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/05.png",
+    "/store/catalog/939d1b89d600e111.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/06.jpg",
+    "/store/catalog/77fb07dc54f183c0.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/07.jpg",
+    "/store/catalog/6dcfa3c06fd3f2ea.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/08.jpg",
+    "/store/catalog/57553ad1336ee5df.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmf-180/01.png",
+    "/store/catalog/97ad7c002304218a.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmf-180/02.jpg",
+    "/store/catalog/db268a0c33699220.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmf-180/03.jpg",
+    "/store/catalog/7076e2fac13dfa29.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmf-180/04.jpg",
+    "/store/catalog/05d6c53ba5e07745.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/01.png",
+    "/store/catalog/96134918d2dc6fe7.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/02.jpg",
+    "/store/catalog/142d74647aafc1bb.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/03.jpg",
+    "/store/catalog/969067b13f136e9c.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/04.jpg",
+    "/store/catalog/ad6014acac84201b.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/05.jpg",
+    "/store/catalog/10af00feddbd7533.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/06.jpg",
+    "/store/catalog/b29bc7ab28de0eee.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/07.png",
+    "/store/catalog/502d212df4558931.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/01.png",
+    "/store/catalog/ca3f097d7f849589.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/02.png",
+    "/store/catalog/5457c383937d7969.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/03.png",
+    "/store/catalog/16c4f45de087d817.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/04.jpg",
+    "/store/catalog/fe21f2ac7cd34da4.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/05.jpg",
+    "/store/catalog/422b025d60e2c644.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/06.png",
+    "/store/catalog/db28075727ef6953.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/01.png",
+    "/store/catalog/3c2472515f37b6db.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/02.jpg",
+    "/store/catalog/334b9dea0d42f3c6.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/03.jpg",
+    "/store/catalog/b2dfbfc0b43faf20.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/04.jpg",
+    "/store/catalog/40c5d1dd7fb0b0a1.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/05.png",
+    "/store/catalog/2c5420c705796b49.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/06.jpg",
+    "/store/catalog/e3775f3024ad18ef.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/07.jpg",
+    "/store/catalog/fae9f20ec03c8b13.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/08.jpg",
+    "/store/catalog/1d40be7f5ceb80d4.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu50a-paket-a/01.png",
+    "/store/catalog/9ffd2b5c48813b5c.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu50a-paket-a/02.jpg",
+    "/store/catalog/82ea8880d8a6391b.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu50a-paket-a/03.png",
+    "/store/catalog/58116d9cb51a8864.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu50a-paket-a/04.jpg",
+    "/store/catalog/0807d85c0757d448.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/01.png",
+    "/store/catalog/b4fa2f7e85f2f85d.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/02.png",
+    "/store/catalog/fd3712971ab5fd67.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/03.png",
+    "/store/catalog/9aa219d750b63820.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/04.png",
+    "/store/catalog/2b84e76cd06d8749.jpg": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/05.jpg",
+    "/store/catalog/ee6069476d50a471.png": "catalog-source/photos-clean/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/06.png",
+    "/store/catalog/43d3da98a5173dba.png": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/01.png",
+    "/store/catalog/1e014e9156514c42.png": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/02.png",
+    "/store/catalog/15523e817579b5b3.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/03.jpg",
+    "/store/catalog/26bc0d8724c5b312.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/04.jpg",
+    "/store/catalog/9a44f3bf0d8e4d38.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/05.jpg",
+    "/store/catalog/369067e91bb99fde.png": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/01.png",
+    "/store/catalog/5354fd3302211c84.png": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/02.png",
+    "/store/catalog/d2de6d984eda3e7b.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/03.jpg",
+    "/store/catalog/49c296b3e7a1c6ce.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/04.jpg",
+    "/store/catalog/48f4a1cdb2a18a66.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/05.jpg",
+    "/store/catalog/19beb6e2edd90455.jpg": "catalog-source/photos-clean/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/06.jpg",
+    "/store/catalog/574704e856cf1788.png": "catalog-source/photos-clean/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-er/01.png",
+    "/store/catalog/486e3cbe52a4d523.png": "catalog-source/photos-clean/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es/02.png",
+    "/store/catalog/5c9228c599b2e31c.png": "catalog-source/photos-clean/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es/03.png",
+    "/store/catalog/45b5430568cc04be.png": "catalog-source/photos-clean/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es/04.png",
+    "/store/catalog/f0605f2a48958f1d.png": "catalog-source/photos-clean/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es/01.png",
+    "/store/catalog/e7ad5b16777f2523.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/chetyryekhkontaktnyy-kabel-bcs100-15-m/01.png",
+    "/store/catalog/6ae4e11bcb8d9066.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/emkostnoy-kontroller-vysoty-bcs100/01.png",
+    "/store/catalog/e6870b11aff9298a.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/pult-distantsionnogo-upravleniya-cypcut-dlya-bcs100/01.png",
+    "/store/catalog/12251c021b8152d5.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/kabel-programmirovaniya-servodvigateley-zelenyy-dlya-lazernykh-rezhushchikh-golovok-bm110-bm111-20m/01.png",
+    "/store/catalog/f3b278dabf43fbeb.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/koaksialnyy-kabel-smb-sma/01.png",
+    "/store/catalog/b294fde2462d7603.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/silovoy-kabel-servodvigatelya-20-m-oranzhevyy-bm06k/01.png",
+    "/store/catalog/17ef17a3deb246ab.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d28-m11/01.png",
+    "/store/catalog/09681089d14bc92e.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d32-m14/01.png",
+    "/store/catalog/ca199a4b2acc4047.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d41-h34-m11x0-75/01.png",
+    "/store/catalog/9c316ce50728dee6.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/derzhatel-zashchitnogo-stekla-linzy-lazernoy-golovki-bm109-bm110-bm111-verkhniy/01.png",
+    "/store/catalog/30f56a615c5f6a66.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/derzhatel-zashchitnogo-stekla-linzy-lazernoy-golovki-bm109-bm111-bm110-nizhniy/01.png",
+    "/store/catalog/b3b99dd0a58df1b7.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/soplovaya-chast-bm109/01.png",
+    "/store/catalog/1fb233f4c5cb535f.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/vint-dlya-predotvrashcheniya-stolknoveniy-blt421/01.png",
+    "/store/catalog/7ed43dd8dafbdbeb.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/lazernye-golovki/lazernaya-rezhushchaya-golovka-raytools-bs06k-komplekt/01.png",
+    "/store/catalog/48dbb770e940dc50.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-dvoyakovypuklye-linzy-d37-f100/01.png",
+    "/store/catalog/f8ff05395958a99c.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-meniskovye-linzy-d30-dlya-raytools-bm110-bm111/01.png",
+    "/store/catalog/20fb950789cb2783.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/meniskovaya-linza-d28-f125-dlya-raytools-bt210-bt210s-bm109/01.png",
+    "/store/catalog/d083949eafda1701.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-iz-opticheskogo-kvartsa-37-7-mms1-15000w/01.png",
+    "/store/catalog/cb0cbaad610db3e3.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/dvoynye-sopla-d32-m14-dlya-lazernoy-rezki/01.png",
+    "/store/catalog/506772690bfe15a8.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/odinarnye-sopla-d32-m14-dlya-lazernoy-rezki/01.png",
+    "/store/catalog/fe9ddeeb75bd758e.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/uplotnitelnye-koltsa/uplotnitelnoe-koltso-dlya-zashchitnogo-stekla-38-5x30-5x3-7-mm/01.png",
+    "/store/catalog/ca485f75b87a2f1d.png": "catalog-source/photos-clean/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/uplotnitelnye-koltsa/uplotnitelnoe-koltso-dlya-zashchitnogo-stekla-verkhnee-29-2x21x3-55-mm/01.png",
+    "/store/catalog/d217e430b315c75f.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-ctx-tc/01.png",
+    "/store/catalog/19029c57eea19b16.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-ctx-tc/02.png",
+    "/store/catalog/4192a7baa6bbfc21.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-ctx-tc/03.png",
+    "/store/catalog/88c583222a4bb851.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/01.png",
+    "/store/catalog/b1abbdaa88e5b189.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/02.png",
+    "/store/catalog/c4afe54df0b3374a.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/03.png",
+    "/store/catalog/7758462171dac187.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/01.png",
+    "/store/catalog/cf48952928c2ef75.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/02.png",
+    "/store/catalog/8c149b8ea6b2f34b.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/03.png",
+    "/store/catalog/ca5c4a31def64589.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/04.png",
+    "/store/catalog/89e83d5ee52b70d5.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/01.png",
+    "/store/catalog/619c380f71ee73a2.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/02.png",
+    "/store/catalog/5bafd5b964f1db41.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/03.png",
+    "/store/catalog/0e636f6fa48dafd8.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/04.png",
+    "/store/catalog/7fe07a4c9ce74732.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/05.png",
+    "/store/catalog/40a7e27d3b78b6a8.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105-china/01.png",
+    "/store/catalog/41b6705a66803d0f.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/01.png",
+    "/store/catalog/5398287f7b2699ab.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/02.png",
+    "/store/catalog/d70e8894397358eb.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/03.png",
+    "/store/catalog/f90316f465fb819f.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/04.png",
+    "/store/catalog/f1996e94c867b98f.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/05.png",
+    "/store/catalog/aee4413c4dbea659.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/06.png",
+    "/store/catalog/60348895c305c39d.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/01.png",
+    "/store/catalog/3dc9660c2ecc1c93.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/01.png",
+    "/store/catalog/7c98da7fd32c2aa2.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/02.png",
+    "/store/catalog/3c7df85792a83a71.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/03.png",
+    "/store/catalog/043104ceb693c8b9.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/04.png",
+    "/store/catalog/5d5d0e429412d9a4.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/05.png",
+    "/store/catalog/3d258dbd421082ea.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/models/PUMA-3550-72a5922cd4/01.png",
+    "/store/catalog/68f2aa227b2f61cf.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/models/PUMA-4005XL-0e73fed729/01.png",
+    "/store/catalog/785687d00c7d306a.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/01.png",
+    "/store/catalog/968aa506781b5deb.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/02.png",
+    "/store/catalog/776203a410abdeb0.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/03.png",
+    "/store/catalog/be9758c551c0f336.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/04.png",
+    "/store/catalog/baf511ccb863af3e.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/01.png",
+    "/store/catalog/dd31cfdb03bb0829.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/02.png",
+    "/store/catalog/e021b7d9dc5e9025.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/03.png",
+    "/store/catalog/85329b66438e5a3e.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/01.png",
+    "/store/catalog/55e2a272740f96f8.jpg": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/02.jpg",
+    "/store/catalog/083e8e62f52463e4.jpg": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/03.jpg",
+    "/store/catalog/1927c00dc5a8c3fe.jpg": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/04.jpg",
+    "/store/catalog/402bfab68859bcda.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/05.png",
+    "/store/catalog/b999c00370b2af5f.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/06.png",
+    "/store/catalog/9f992d7e37d4d2d2.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/models/TCK50A-800-760b2df449/01.png",
+    "/store/catalog/17b58a1e3b319e75.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/01.png",
+    "/store/catalog/185861bf257f5d99.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/02.png",
+    "/store/catalog/c8ffd990d622fe08.png": "catalog-source/photos-clean/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/03.png"
+  },
+  "coverage": [
+    {
+      "id": "ps-001-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-smc125-mt/",
+      "specCount": 21,
+      "photos": 5
+    },
+    {
+      "id": "ps-001-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-smg65-mt/",
+      "specCount": 21,
+      "photos": 5
+    },
+    {
+      "id": "ps-001-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-smg80-mt/",
+      "specCount": 21,
+      "photos": 5
+    },
+    {
+      "id": "ps-001-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/5-osevye-obrabatyvayushchie-tsentry/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-sm/5-osevye-frezernye-obrabatyvayushchie-tsentry-serii-smu50/",
+      "specCount": 21,
+      "photos": 5
+    },
+    {
+      "id": "ps-002-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/gorizontalno-frezernye-stanki-serii-hmc1000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-002-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/gorizontalno-frezernye-stanki-serii-hmc1400s/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-002-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/gorizontalno-frezernye-stanki-serii-hmc630/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-002-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/gorizontalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/gorizontalno-frezernye-stanki-serii-hmc/gorizontalno-frezernye-stanki-serii-hmc800/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-003-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc1216/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc1825/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc2230/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc2530/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-05",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc2540/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-06",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc3232/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-003-07",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/portalnye-frezernye-stanki/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc/portalno-frezernye-obrabatyvayushchie-tsentry-serii-btmc3260/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-004-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-1160/",
+      "specCount": 15,
+      "photos": 5
+    },
+    {
+      "id": "ps-004-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-1370/",
+      "specCount": 15,
+      "photos": 7
+    },
+    {
+      "id": "ps-004-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-1580/",
+      "specCount": 15,
+      "photos": 7
+    },
+    {
+      "id": "ps-004-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-1890/",
+      "specCount": 15,
+      "photos": 7
+    },
+    {
+      "id": "ps-004-05",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-640/",
+      "specCount": 15,
+      "photos": 7
+    },
+    {
+      "id": "ps-004-06",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-/vertikalnye-obrabatyvayushchie-tsentry-serii-vmc-855/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-005-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-4505-china/",
+      "specCount": 12,
+      "photos": 2
+    },
+    {
+      "id": "ps-005-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-5705-china/",
+      "specCount": 12,
+      "photos": 2
+    },
+    {
+      "id": "ps-005-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-605w-china/",
+      "specCount": 12,
+      "photos": 2
+    },
+    {
+      "id": "ps-005-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dnm-6705-china/",
+      "specCount": 12,
+      "photos": 2
+    },
+    {
+      "id": "ps-006-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-4000/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-5000-2-e-pokolenie/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-03",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-5000/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-04",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-6500/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-05",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-6500t/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-06",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-8000/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-07",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-8000t-50/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-006-08",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-dvf-8000t/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-007-01",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-mynx-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-mynx-5450-china/",
+      "specCount": 13,
+      "photos": 1
+    },
+    {
+      "id": "ps-007-02",
+      "source": "https://maihong.ru/catalog/frezernye-stanki-po-metallu/vertikalno-frezernye-obrabatyvayushchie-tsentry-s-chpu/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-mynx-china/vertikalnyy-obrabatyvayushchiy-tsentr-dn-solutions-mynx-6550-china/",
+      "specCount": 13,
+      "photos": 1
+    },
+    {
+      "id": "ps-008-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy-s-kontrollerom/listogibochnye-pressy-s-kontrollerom-serii-wf67y/listogibochnye-pressy-s-kontrollerom-serii-wf67y-30-1600/",
+      "specCount": 13,
+      "photos": 1
+    },
+    {
+      "id": "ps-008-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy-s-kontrollerom/listogibochnye-pressy-s-kontrollerom-serii-wf67y/listogibochnye-pressy-s-kontrollerom-serii-wf67y-40-1600/",
+      "specCount": 13,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-110-2500-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-110-3200-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-135-3200-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-170-3200-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-50-1600-4-1/",
+      "specCount": 15,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-70-1600-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-70-2500-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-08",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy-press-s-chpu-delem-da-53t-80-2500-4-1/",
+      "specCount": 14,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-09",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_100_2500_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-10",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_100_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-11",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_125_2500_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-12",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_125_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-13",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_125_4000_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-14",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_160_2500_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-15",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_160_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-16",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_160_4000_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-17",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_200_2500_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-18",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_200_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-19",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_200_4000_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-20",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_250_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-21",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_250_4000_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-22",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_300_3200_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-23",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_30_1600_4_1/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-24",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_40_1600_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-25",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_40_2500_4_1/",
+      "specCount": 15,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-26",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_63_1600_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-27",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_63_2500_4_1/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-009-28",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_63_3200_4_1/",
+      "specCount": 15,
+      "photos": 3
+    },
+    {
+      "id": "ps-009-29",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/delem_da_53t_listogibochnyy_press_s_chpu/listogibochnyy_press_s_chpu_delem_da_53t_80_3200_4_1/",
+      "specCount": 15,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-100-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-100-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-100-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-125-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-125-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-125-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-160-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-08",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-160-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-09",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-160-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-10",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-200-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-11",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-200-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-12",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-200-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-13",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-220-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-14",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-220-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-15",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-250-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-16",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-250-4000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-17",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-30-1600/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-18",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-300-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-19",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-40-1600/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-20",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-40-2000/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-21",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-63-1600/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-22",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-63-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-23",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-63-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-24",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-80-2500/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-010-25",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/listogibochnye-pressy/listogibochnyy-press-s-chpu-esa/listogibochnyy-press-s-chpu-esa-80-3200/",
+      "specCount": 12,
+      "photos": 3
+    },
+    {
+      "id": "ps-011-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-1400/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-1400r/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-2000/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-2000r/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-2500/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-2500r/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-3000/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-011-08",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/panelegiby/panelegiby-serii-mhpb/panelegiby-serii-mhpb-3000r/",
+      "specCount": 10,
+      "photos": 2
+    },
+    {
+      "id": "ps-012-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-115cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-25cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-38cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-50cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-63cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-75cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-012-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-chpu/trubogiby-s-chpu-89cnc-2a-1s/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-114nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-130nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-168nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-38nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-50nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-63nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-75nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-013-08",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/trubogiby/trubogiby-s-kontrollerom-serii-dw-nc/trubogiby-s-kontrollerom-serii-dw-89nc/",
+      "specCount": 10,
+      "photos": 4
+    },
+    {
+      "id": "ps-014-01",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-10-2000kh230/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-02",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-12-2000kh270/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-03",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-16-2000kh300/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-04",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-4-2000kh160/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-05",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-6-1500kh160/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-06",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-6-2000kh190/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-014-07",
+      "source": "https://maihong.ru/catalog/gibochnye-stanki/valtsy-dlya-listovogo-metalla/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12/valtsy-chetyrekhvalkovye-gidravlicheskie-serii-w12-8-2000kh210/",
+      "specCount": 11,
+      "photos": 7
+    },
+    {
+      "id": "ps-015-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhd-lazernyy-stanok-dlya-rezki-listovogo-metalla-/ml3015hd-3kw-lazernyy-stanok-dlya-rezki-listovogo-metalla/",
+      "specCount": 14,
+      "photos": 15
+    },
+    {
+      "id": "ps-015-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhd-lazernyy-stanok-dlya-rezki-listovogo-metalla-/ml3015hd-6kw-lazernyy-stanok-dlya-rezki-listovogo-metalla-/",
+      "specCount": 13,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/?oid=3475",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/?oid=3476",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/?oid=634",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/?oid=635",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/lazernyy-stanok-dlya-rezki-listovogo-metalla-serii-ml6015hl-6000w/",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/lazernyy-stanok-dlya-rezki-listovogo-metalla-serii-ml6020hl-6000w/",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-07",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/ml3015hl-3kw-lazernyy-stanok-dlya-rezki-listovogo-metalla/",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-016-08",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista-so-smennym-stolom-i-zashchitnoy-kabinoy/mlhl-lazernyy-stanok-dlya-rezki-listovogo-metalla-/ml3015hl-6kw-lazernyy-stanok-dlya-rezki-listovogo-metalla-/",
+      "specCount": 16,
+      "photos": 15
+    },
+    {
+      "id": "ps-017-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-ml1309akh/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-017-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-ml1510akh/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-017-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-ml1530ax/",
+      "specCount": 18,
+      "photos": 4
+    },
+    {
+      "id": "ps-017-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-ml6060akh/",
+      "specCount": 19,
+      "photos": 4
+    },
+    {
+      "id": "ps-017-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-mlakh/lazernye-stanki-s-kabinetom-i-odnim-stolom-serii-ml6060axl/",
+      "specCount": 18,
+      "photos": 1
+    },
+    {
+      "id": "ps-018-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml3015gp/",
+      "specCount": 23,
+      "photos": 1
+    },
+    {
+      "id": "ps-018-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml4020gp/",
+      "specCount": 22,
+      "photos": 7
+    },
+    {
+      "id": "ps-018-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6015gp/",
+      "specCount": 22,
+      "photos": 7
+    },
+    {
+      "id": "ps-018-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6020gp/",
+      "specCount": 22,
+      "photos": 7
+    },
+    {
+      "id": "ps-018-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6025gp/",
+      "specCount": 22,
+      "photos": 7
+    },
+    {
+      "id": "ps-018-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgp/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml8025gp/",
+      "specCount": 22,
+      "photos": 7
+    },
+    {
+      "id": "ps-019-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml13025gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml3015gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml4020gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6015gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6020gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml6025gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-019-07",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-mlgx/lazernye-stanki-so-smenoy-palet-i-kabinetnoy-zashchitoy-serii-ml8025gx/",
+      "specCount": 20,
+      "photos": 6
+    },
+    {
+      "id": "ps-020-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-ml3015ef/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-020-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-ml4020ef/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-020-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-ml6015ef/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-020-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-ml6020ef/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-020-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-mlef/lazernye-stanki-so-smenoy-palet-i-otkrytym-stolom-serii-ml6025ef/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-021-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhl/shirokoformatnye-lazernye-kompleksy-serii-ml12032hl/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-021-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhl/shirokoformatnye-lazernye-kompleksy-serii-ml16032hl/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-021-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhl/shirokoformatnye-lazernye-kompleksy-serii-ml6032hl/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-021-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhl/shirokoformatnye-lazernye-kompleksy-serii-ml8032hl/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-022-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/shirokoformatnye-lazernye-kompleksy-serii-ml12032hx/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-022-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/shirokoformatnye-lazernye-kompleksy-serii-ml24032hx/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-022-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/shirokoformatnye-lazernye-kompleksy-serii-ml6032hx/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-022-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/shirokoformatnye-lazernye-kompleksy-serii-mlhx/shirokoformatnye-lazernye-kompleksy-serii-ml8032hx/",
+      "specCount": 17,
+      "photos": 4
+    },
+    {
+      "id": "ps-023-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml12025xf/",
+      "specCount": 17,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml13032xf/",
+      "specCount": 17,
+      "photos": 1
+    },
+    {
+      "id": "ps-023-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml3015xf-6000w/",
+      "specCount": 19,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml3015xf/",
+      "specCount": 19,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml4020xf/",
+      "specCount": 18,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml6015xf/",
+      "specCount": 19,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-07",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml6020XF/",
+      "specCount": 18,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-08",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml6025xf/",
+      "specCount": 18,
+      "photos": 9
+    },
+    {
+      "id": "ps-023-09",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-lista/stanki-s-odnim-rabochim-stolom/stanki-s-odnim-rabochim-stolom-ml8025xf/",
+      "specCount": 18,
+      "photos": 9
+    },
+    {
+      "id": "ps-024-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6009xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-024-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6012xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-024-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6016xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-024-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6020xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-024-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6035xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-024-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-mlxr/lazernye-stanki-na-gorizontalnoy-stanine-dlya-rezki-trub-serii-ml6040xr/",
+      "specCount": 22,
+      "photos": 4
+    },
+    {
+      "id": "ps-025-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/lazernye-stanki-na-vertikalnoy-stanine-serii-ml6012tk/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-025-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/lazernye-stanki-na-vertikalnoy-stanine-serii-ml6016tk/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-025-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/lazernye-stanki-na-vertikalnoy-stanine-serii-ml6020tk/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-025-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/lazernye-stanki-na-vertikalnoy-stanine-s-sistemoy-at-ili-ats-serii-mltk/lazernye-stanki-na-vertikalnoy-stanine-serii-ml6090tk/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml240-120xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml240-60xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml240-90xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml350-120xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml350-60xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-026-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-mlxn/trekh-patronnye-truborezy-na-gorizontalnoy-stanine-serii-ml350-90xn/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml240-120xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml240-60xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml240-90xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml360-60xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml360-90xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml520-120xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-07",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml520-60xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-08",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml520-90xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-09",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml630-120xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-027-10",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-mlxm/trekh-patronnye-truborezy-na-vertikalnoy-stanine-serii-ml850-120xm/",
+      "specCount": 26,
+      "photos": 4
+    },
+    {
+      "id": "ps-028-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-mlql/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-ml40ql/",
+      "specCount": 15,
+      "photos": 4
+    },
+    {
+      "id": "ps-028-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-mlql/vysokoskorostnye-otreznye-stanki-s-sistemoy-ats-dlya-rezki-kruglykh-trub-serii-ml70ql/",
+      "specCount": 15,
+      "photos": 4
+    },
+    {
+      "id": "ps-029-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/dlya-rezki-trub-i-profilya/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-mlqt/vysokoskorostnye-stanki-dlya-proizvodstva-mebeli-s-sistemoy-atc-serii-ml6090qt/",
+      "specCount": 20,
+      "photos": 4
+    },
+    {
+      "id": "ps-030-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-dvutavrovoy-balki/ceriya-mlm-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/ceriya-ml130-32m-dlya-obrabotki-tyazhyeloy-dvutavrovoy-balki-i-lista/",
+      "specCount": 20,
+      "photos": 4
+    },
+    {
+      "id": "sheet-031",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-kabinetnoy-zashchitoy-i-4-mya-portalami-serii-mlr4/",
+      "specCount": 22,
+      "photos": 1
+    },
+    {
+      "id": "ps-032-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-kabinetnoy-zashchitoy-serii-mlrg/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-kabinetnoy-zashchitoy-serii-ml3015rg/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-033-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-rezki-rulonnoy-stali/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-otkrytym-stolom-serii-mlrx/lazernye-stanki-dlya-rezki-rulonnoy-stali-s-otkrytym-stolom-serii-ml3015rx/",
+      "specCount": 21,
+      "photos": 4
+    },
+    {
+      "id": "ps-034-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernoe-oborudovanie-dlya-slozhnoy-5-ti-osevoy-obrabotki/lazernye-stanki-dlya-obrabotki-3d-zagotovok-serii-multiaxis-5ax/lazernye-stanki-dlya-obrabotki-3d-zagotovok-serii-multiaxis-5ax-4025/",
+      "specCount": 16,
+      "photos": 4
+    },
+    {
+      "id": "ps-035-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/kombinirovannye-stanki-s-otkrytym-stolom-serii-ml3015fr/",
+      "specCount": 23,
+      "photos": 4
+    },
+    {
+      "id": "ps-035-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/kombinirovannye-stanki-s-otkrytym-stolom-serii-ml4020fr/",
+      "specCount": 23,
+      "photos": 4
+    },
+    {
+      "id": "ps-035-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/kombinirovannye-stanki-s-otkrytym-stolom-serii-ml6015fr/",
+      "specCount": 23,
+      "photos": 4
+    },
+    {
+      "id": "ps-035-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/kombinirovannye-stanki-s-otkrytym-stolom-serii-ml6020fr/",
+      "specCount": 23,
+      "photos": 4
+    },
+    {
+      "id": "ps-035-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-s-otkrytym-stolom-serii-mlfr/kombinirovannye-stanki-s-otkrytym-stolom-serii-ml6025fr/",
+      "specCount": 23,
+      "photos": 4
+    },
+    {
+      "id": "ps-036-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/lazernye-stanki-kombinirovannye/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-mlgr/kombinirovannye-stanki-so-smenoy-palet-i-kabinetom-serii-ml3015gr/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-037-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-lazernoy-chistki-mllc/apparat-lazernoy-chistki-mllc-1500/",
+      "specCount": 16,
+      "photos": 4
+    },
+    {
+      "id": "ps-037-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-lazernoy-chistki-mllc/apparat-lazernoy-chistki-mllc-2000/",
+      "specCount": 16,
+      "photos": 4
+    },
+    {
+      "id": "ps-037-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-lazernoy-chistki-mllc/apparat-lazernoy-chistki-mllc-3000/",
+      "specCount": 16,
+      "photos": 4
+    },
+    {
+      "id": "ps-037-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-lazernoy-chistki-mllc/apparat-lazernoy-chistki-mllc-6000/",
+      "specCount": 16,
+      "photos": 4
+    },
+    {
+      "id": "ps-038-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/?oid=3066",
+      "specCount": 25,
+      "photos": 7
+    },
+    {
+      "id": "ps-038-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/?oid=3069",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-038-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/?oid=3070",
+      "specCount": 25,
+      "photos": 7
+    },
+    {
+      "id": "ps-038-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/apparat-ruchnoy-lazernoy-svarki-4v1-mllwc-1500/",
+      "specCount": 25,
+      "photos": 7
+    },
+    {
+      "id": "ps-038-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/apparat-ruchnoy-lazernoy-svarki-4v1-mllwc-3000/",
+      "specCount": 25,
+      "photos": 7
+    },
+    {
+      "id": "ps-038-06",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/apparat-ruchnoy-lazernoy-svarki-4v1-mllwc-6000/",
+      "specCount": 25,
+      "photos": 4
+    },
+    {
+      "id": "ps-038-07",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/apparat-ruchnoy-lazernoy-svarki-serii-mllwc/apparat-ruchnoy-lazernoy-svarki-5v1-mllwc-3000/",
+      "specCount": 25,
+      "photos": 7
+    },
+    {
+      "id": "ps-039-01",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq-100/",
+      "specCount": 9,
+      "photos": 3
+    },
+    {
+      "id": "ps-039-02",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq-1000/",
+      "specCount": 5,
+      "photos": 3
+    },
+    {
+      "id": "ps-039-03",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq-200/",
+      "specCount": 9,
+      "photos": 3
+    },
+    {
+      "id": "ps-039-04",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq-300/",
+      "specCount": 9,
+      "photos": 3
+    },
+    {
+      "id": "ps-039-05",
+      "source": "https://maihong.ru/catalog/lasernoe-oborudovanie/ustanovki-lazernoy-svarki-i-ochistki/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq/ustanovki-impulsnoy-lazernoy-ochistki-serii-mllq-500/",
+      "specCount": 5,
+      "photos": 3
+    },
+    {
+      "id": "parts-040",
+      "source": "https://maihong.ru/catalog/other/zapchasti/kvazinepreryvnye-volokonnye-lazery-ipg-photonics-yls-20000/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-041",
+      "source": "https://maihong.ru/catalog/other/zapchasti/lazernyy-istochnik-raycus/",
+      "specCount": 0,
+      "photos": 1
+    },
+    {
+      "id": "parts-042",
+      "source": "https://maihong.ru/catalog/other/zapchasti/lazery-serii-amb-povyshayut-skorost-i-kachestvo-lazernoy-svarki-ipg-photonics-yls-u-6000/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-043",
+      "source": "https://maihong.ru/catalog/other/zapchasti/nepreryvnye-cw-continuous-wave-volokonnye-lazery-maloy-moshchnosti-ipg-ylr-1500-u-k/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-044",
+      "source": "https://maihong.ru/catalog/other/zapchasti/volokonnye-lazery-nepreryvnogo-izlucheniya-vysokoy-moshchnosti-ipg-photonics-yls-30000/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "mill-045",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-frezerno-tokarnyy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-160-p-duoblock/",
+      "specCount": 11,
+      "photos": 8
+    },
+    {
+      "id": "mill-046",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmf-180/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "mill-047",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-100-p-duoblock/",
+      "specCount": 12,
+      "photos": 7
+    },
+    {
+      "id": "mill-048",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-85-monoblock/",
+      "specCount": 11,
+      "photos": 6
+    },
+    {
+      "id": "mill-049",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu-95-monoblock/",
+      "specCount": 11,
+      "photos": 8
+    },
+    {
+      "id": "mill-050",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-dmg-mori-dmu50a-paket-a/",
+      "specCount": 14,
+      "photos": 4
+    },
+    {
+      "id": "mill-051",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/pyatiosevoy-obrabatyvayushchiy-tsentr-mazak-vortex-i-800v-8s/",
+      "specCount": 16,
+      "photos": 6
+    },
+    {
+      "id": "mill-052",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-dmg-mori-clx-350/",
+      "specCount": 14,
+      "photos": 5
+    },
+    {
+      "id": "mill-053",
+      "source": "https://maihong.ru/catalog/premialnye-stanki/tokarno-frezernyy-obrabatyvayushchiy-tsentr-mazak-integrex-i-200s/",
+      "specCount": 14,
+      "photos": 6
+    },
+    {
+      "id": "ps-054-01",
+      "source": "https://maihong.ru/catalog/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-er/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-er300/",
+      "specCount": 15,
+      "photos": 4
+    },
+    {
+      "id": "ps-054-02",
+      "source": "https://maihong.ru/catalog/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-er/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-er300l/",
+      "specCount": 15,
+      "photos": 4
+    },
+    {
+      "id": "ps-055-01",
+      "source": "https://maihong.ru/catalog/probivnye-pressy/koordinatno-probivnye-pressy/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es/kombinirovannye-stanki-dlya-probivki-otverstiy-i-lazernoy-rezki-serii-es300/",
+      "specCount": 12,
+      "photos": 4
+    },
+    {
+      "id": "parts-056",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/chetyryekhkontaktnyy-kabel-bcs100-15-m/",
+      "specCount": 6,
+      "photos": 1
+    },
+    {
+      "id": "parts-057",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/emkostnoy-datchik-rasstoyaniya-bcl-amp-dlya-bcs100/",
+      "specCount": 5,
+      "photos": 1
+    },
+    {
+      "id": "parts-058",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/emkostnoy-kontroller-vysoty-bcs100/",
+      "specCount": 11,
+      "photos": 1
+    },
+    {
+      "id": "parts-059",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/elektronika-i-sistemy-upravleniya/pult-distantsionnogo-upravleniya-cypcut-dlya-bcs100/",
+      "specCount": 7,
+      "photos": 1
+    },
+    {
+      "id": "parts-060",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/kabel-programmirovaniya-servodvigateley-zelenyy-dlya-lazernykh-rezhushchikh-golovok-bm110-bm111-20m/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-061",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/koaksialnyy-kabel-smb-sma/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-062",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/kabeli/silovoy-kabel-servodvigatelya-20-m-oranzhevyy-bm06k/",
+      "specCount": 2,
+      "photos": 1
+    },
+    {
+      "id": "parts-063",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d28-m11/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-064",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d32-m14/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-065",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/keramika/keramicheskiy-derzhatel-sopla-d41-h34-m11x0-75/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-066",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/derzhatel-zashchitnogo-stekla-linzy-lazernoy-golovki-bm109-bm110-bm111-verkhniy/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-067",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/derzhatel-zashchitnogo-stekla-linzy-lazernoy-golovki-bm109-bm111-bm110-nizhniy/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-068",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/soplovaya-chast-bm109/",
+      "specCount": 5,
+      "photos": 1
+    },
+    {
+      "id": "parts-069",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/komplektuyushchie-lazernoy-golovy/vint-dlya-predotvrashcheniya-stolknoveniy-blt421/",
+      "specCount": 6,
+      "photos": 1
+    },
+    {
+      "id": "parts-070",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/lazernye-golovki/lazernaya-rezhushchaya-golovka-raytools-bs06k-komplekt/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-071",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/dvoyakovypuklaya-linza-d28-f125-dlya-raytools-bt210-bt210s-bm109/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-072",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/dvoyakovypuklye-linzy-d30-dlya-raytools-bm110-bm111/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-073",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornaya-meniskovaya-linza-d37-f100/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-074",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-dvoyakovypuklye-linzy-d37-f100/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-075",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-linzy-d37-f100-dlya-blt642/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-076",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-linzy-d37-f100-dlya-bm06k/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-077",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/kollimatornye-meniskovye-linzy-d30-dlya-raytools-bm110-bm111/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-078",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/meniskovaya-linza-d28-f125-dlya-raytools-bt210-bt210s-bm109/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-079",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-moshchnykh-lazerov-37-1-6-mm/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-080",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-moshchnykh-lazerov-iz-opticheskogo-kvartsa-18-2-mm/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-081",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-moshchnykh-lazerov-iz-opticheskogo-kvartsa-24-9-1-5-mm/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-082",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-moshchnykh-lazerov-iz-opticheskogo-kvartsa-27-9-4-1-mm/",
+      "specCount": 9,
+      "photos": 1
+    },
+    {
+      "id": "parts-083",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-24-9-1-5-mm-bs06k/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-084",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-25-4-4-mm-blt421/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-085",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-27-9-4-1-mm-bm-110-111/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-086",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-37-7-mm-bm06k/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-087",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-iz-opticheskogo-kvartsa-37-7-mm-10000w/",
+      "specCount": 10,
+      "photos": 1
+    },
+    {
+      "id": "parts-088",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/optika/zashchitnaya-linza-dlya-vysokomoshchnykh-lazerov-iz-opticheskogo-kvartsa-37-7-mms1-15000w/",
+      "specCount": 10,
+      "photos": 1
+    },
+    {
+      "id": "parts-089",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/dvoynoe-soplo-d15-m8/",
+      "specCount": 10,
+      "photos": 1
+    },
+    {
+      "id": "parts-090",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/dvoynye-sopla-d28-m11-dlya-lazernoy-rezki/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-091",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/dvoynye-sopla-d32-m14-dlya-lazernoy-rezki/",
+      "specCount": 6,
+      "photos": 1
+    },
+    {
+      "id": "parts-092",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/odinarnye-sopla-d15-m8-dlya-lazernoy-rezki/",
+      "specCount": 10,
+      "photos": 1
+    },
+    {
+      "id": "parts-093",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/odinarnye-sopla-d28-m11-dlya-lazernoy-rezki/",
+      "specCount": 10,
+      "photos": 1
+    },
+    {
+      "id": "parts-094",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/sopla-dlya-lazernoy-rezki/odinarnye-sopla-d32-m14-dlya-lazernoy-rezki/",
+      "specCount": 8,
+      "photos": 1
+    },
+    {
+      "id": "parts-095",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/uplotnitelnye-koltsa/uplotnitelnoe-koltso-dlya-zashchitnogo-stekla-20-5x16x2-3-mm/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-096",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/uplotnitelnye-koltsa/uplotnitelnoe-koltso-dlya-zashchitnogo-stekla-38-5x30-5x3-7-mm/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "parts-097",
+      "source": "https://maihong.ru/catalog/raskhodnye-materialy-dlya-metalloobrabatyvayushchikh-stankov/uplotnitelnye-koltsa/uplotnitelnoe-koltso-dlya-zashchitnogo-stekla-verkhnee-29-2x21x3-55-mm/",
+      "specCount": 1,
+      "photos": 1
+    },
+    {
+      "id": "ps-098-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-ctx-tc/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-ctx-beta-1250-tc/",
+      "specCount": 22,
+      "photos": 3
+    },
+    {
+      "id": "ps-099-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx1000/",
+      "specCount": 23,
+      "photos": 3
+    },
+    {
+      "id": "ps-099-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx500/",
+      "specCount": 23,
+      "photos": 3
+    },
+    {
+      "id": "ps-099-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx/tokarno-frezernye-obrabatyvayushchie-tsentry-serii-cx700/",
+      "specCount": 23,
+      "photos": 3
+    },
+    {
+      "id": "ps-100-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100b/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "ps-100-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100la/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "ps-100-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100lb/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "ps-100-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100lc/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "ps-100-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2100-2600/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-lynx-2600/",
+      "specCount": 13,
+      "photos": 4
+    },
+    {
+      "id": "ps-101-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-2450/",
+      "specCount": 12,
+      "photos": 5
+    },
+    {
+      "id": "ps-101-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-2450m/",
+      "specCount": 13,
+      "photos": 5
+    },
+    {
+      "id": "ps-101-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-3050/",
+      "specCount": 13,
+      "photos": 5
+    },
+    {
+      "id": "ps-101-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-3050l/",
+      "specCount": 12,
+      "photos": 5
+    },
+    {
+      "id": "ps-101-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-3050lm/",
+      "specCount": 12,
+      "photos": 5
+    },
+    {
+      "id": "ps-101-06",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma/tokarnye-obrabatyvayushchie-tsentry-dn-solutions-puma-3050m/",
+      "specCount": 12,
+      "photos": 5
+    },
+    {
+      "id": "ps-102-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105-china/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105lsya-china/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-102-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105-china/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105lsyb-china/",
+      "specCount": 15,
+      "photos": 1
+    },
+    {
+      "id": "ps-102-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105-china/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105lya-china/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-102-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105-china/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2105lyb-china/",
+      "specCount": 14,
+      "photos": 1
+    },
+    {
+      "id": "ps-103-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-2205g/",
+      "specCount": 12,
+      "photos": 6
+    },
+    {
+      "id": "ps-103-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-225mii/",
+      "specCount": 12,
+      "photos": 6
+    },
+    {
+      "id": "ps-103-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-235ii/",
+      "specCount": 12,
+      "photos": 6
+    },
+    {
+      "id": "ps-103-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-235mii/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-103-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-lynx-305/",
+      "specCount": 12,
+      "photos": 6
+    },
+    {
+      "id": "ps-104-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-2600syb-ii/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-3100/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-3100l/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-3100ul/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-3100xl/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-06",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-07",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100l/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-08",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600-500/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-09",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-10",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600b/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-11",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600l/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-12",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600lb/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-13",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600m-500/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-104-14",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2100-2600-3100/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-2600m/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-105-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550/",
+      "specCount": 12,
+      "photos": 2
+    },
+    {
+      "id": "ps-105-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-4005/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-105-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-4005l/",
+      "specCount": 13,
+      "photos": 5
+    },
+    {
+      "id": "ps-105-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-frezernye-obrabatyvayushchie-tsentry/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-3550-4005/tokarnyy-obrabatyvayushchiy-tsentr-s-chpu-dn-solutions-puma-4005xl/",
+      "specCount": 12,
+      "photos": 1
+    },
+    {
+      "id": "ps-106-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/tokarno-karuselnyy-stanok-serii-lv1000/",
+      "specCount": 36,
+      "photos": 4
+    },
+    {
+      "id": "ps-106-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/tokarno-karuselnyy-stanok-serii-lv1250/",
+      "specCount": 36,
+      "photos": 4
+    },
+    {
+      "id": "ps-106-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/tokarno-karuselnyy-stanok-serii-lv1600/",
+      "specCount": 36,
+      "photos": 4
+    },
+    {
+      "id": "ps-106-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/tokarno-karuselnyy-stanok-serii-lv2000/",
+      "specCount": 36,
+      "photos": 4
+    },
+    {
+      "id": "ps-106-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarno-karuselnye-stanki/tokarno-karuselnyy-stanok-serii-lv/tokarno-karuselnyy-stanok-serii-lv2500/",
+      "specCount": 36,
+      "photos": 4
+    },
+    {
+      "id": "ps-107-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck61100/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck61170/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck6140/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck6150/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck6152/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-06",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck6165e/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-07",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-ck6180/",
+      "specCount": 19,
+      "photos": 3
+    },
+    {
+      "id": "ps-107-08",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-gorizontalnoy-staninoy/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-sk/tokarnye-stanki-s-chpu-s-gorizontalnoy-staninoy-serii-cka6136/",
+      "specCount": 18,
+      "photos": 3
+    },
+    {
+      "id": "ps-108-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck50a-500/",
+      "specCount": 16,
+      "photos": 1
+    },
+    {
+      "id": "ps-108-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck50a-800/",
+      "specCount": 17,
+      "photos": 1
+    },
+    {
+      "id": "ps-108-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck50ad-1300/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-108-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck52-500/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-108-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck52d-500/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-108-06",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck52d-800/",
+      "specCount": 16,
+      "photos": 6
+    },
+    {
+      "id": "ps-108-07",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck52dy-800/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-108-08",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck/tokarnye-stanki-s-chpu-i-naklonnoy-staninoy-serii-tck600-800/",
+      "specCount": 17,
+      "photos": 6
+    },
+    {
+      "id": "ps-109-01",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc1050/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-02",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc1100/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-03",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc450/",
+      "specCount": 28,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-04",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc500b/",
+      "specCount": 28,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-05",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc500bv/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-06",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc500pt/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-07",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc600g/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-08",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc600gv/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-09",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc800g/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-10",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc800gt/",
+      "specCount": 27,
+      "photos": 3
+    },
+    {
+      "id": "ps-109-11",
+      "source": "https://maihong.ru/catalog/tokarnoe-oborudovanie/vertikalnye-tokarnye-stanki/vertikalnye-tokarnye-stanki-s-chpu-serii-lc/vertikalnye-tokarnye-stanki-s-chpu-serii-lc800gv/",
+      "specCount": 27,
+      "photos": 3
+    }
+  ]
+}
