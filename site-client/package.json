@@ -9,8 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@gsap/react": "^2.1.2",
     "@types/three": "^0.187.0",
     "clsx": "2.1.1",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.88.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",

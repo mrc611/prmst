@@ -1,35 +1,3 @@
-export type LaserPartId = 'enclosure' | 'gantry' | 'head' | 'bed' | 'table' | null;
-
-export interface ScrollChapter {
-  id: string;
-  index: string;
-  shortLabel: string;
-  anchor: number;
-}
-
-export const SCROLL_CHAPTERS: ScrollChapter[] = [
-  { id: 'body', index: '01', shortLabel: 'Корпус', anchor: 0.0 },
-  { id: 'anatomy', index: '02', shortLabel: 'Конструкция', anchor: 0.28 },
-  { id: 'exchange', index: '03', shortLabel: 'Сменный стол', anchor: 0.47 },
-  { id: 'cut', index: '04', shortLabel: 'Резка', anchor: 0.7 },
-  { id: 'ready', index: '05', shortLabel: 'Готов', anchor: 0.96 },
-];
-
-export interface PartCallout {
-  id: Exclude<LaserPartId, null>;
-  code: string;
-  name: string;
-  note: string;
-}
-
-export const PART_CALLOUTS: PartCallout[] = [
-  { id: 'enclosure', code: '01', name: 'Защитный корпус', note: 'Класс защиты 1' },
-  { id: 'gantry', code: '02', name: 'Портал из авиа-алюминия', note: '2.0 G' },
-  { id: 'head', code: '03', name: 'Режущая голова', note: 'Автофокус' },
-  { id: 'bed', code: '04', name: 'Сварная станина', note: 'Отжиг 600 °C' },
-  { id: 'table', code: '05', name: 'Сменный стол', note: '15 сек' },
-];
-
 export interface MachineModel {
   id: string;
   name: string;
