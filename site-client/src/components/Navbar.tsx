@@ -1,8 +1,8 @@
 import { groupSeries } from '../data/catalog';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, LayoutGrid, Search, X } from 'lucide-react';
 import { type CatalogData, productURL } from '../data/catalog';
-import { searchMachines } from '../data/searchMachines';
+import { examples, searchMachines, searchURL } from '../data/searchMachines';
 import { formatRate, formatRateDate, useCbrRates, type CurrencyCode } from '../hooks/useCbrRates';
 
 export type NavTarget = 'home' | 'catalog' | 'product' | 'select' | 'contact';
@@ -10,6 +10,7 @@ export type NavTarget = 'home' | 'catalog' | 'product' | 'select' | 'contact';
 export interface Props {
   onNavigate: (target: NavTarget) => void;
   catalog?: CatalogData | null;
+  home: boolean;
 }
 
 export const Logo: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -24,13 +25,14 @@ const LINKS: Array<{ label: string; target: NavTarget }> = [
 
 const CODES: CurrencyCode[] = ['USD', 'CNY'];
 
-export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
+export const Navbar: React.FC<Props> = ({ onNavigate, catalog, home }) => {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchRef = useRef<HTMLInputElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
-  const matches = useMemo(() => catalog ? groupSeries(searchMachines(catalog, query)).map(group => group[0]) : [], [catalog, query]);
+  const search = useMemo(() => catalog && query.trim() ? searchMachines(catalog, query) : null, [catalog, query]);
+  const matches = useMemo(() => search ? groupSeries(search.items).map(group => group[0]) : [], [search]);
   const rates = useCbrRates();
   const dateLabel = formatRateDate(rates.date);
 
@@ -49,16 +51,31 @@ export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
     onNavigate(t);
   };
 
-  const openSearch = () => {
-    setOpen(false);
-    setSearchOpen(true);
-    requestAnimationFrame(() => searchRef.current?.focus());
-  };
-
   const closeSearch = () => {
     setSearchOpen(false);
     setQuery('');
+    searchRef.current?.blur();
   };
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const dock = dockRef.current!;
+    if (!viewport || !searchOpen) return;
+    const followKeyboard = () => {
+      const covered = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      dock.style.setProperty('--keyboard', covered + 'px');
+      dock.style.setProperty('--visible-height', viewport.height + 'px');
+    };
+    followKeyboard();
+    viewport.addEventListener('resize', followKeyboard);
+    viewport.addEventListener('scroll', followKeyboard);
+    return () => {
+      viewport.removeEventListener('resize', followKeyboard);
+      viewport.removeEventListener('scroll', followKeyboard);
+      dock.style.removeProperty('--keyboard');
+      dock.style.removeProperty('--visible-height');
+    };
+  }, [searchOpen]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -67,12 +84,12 @@ export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
         if (searchOpen) closeSearch();
         return;
       }
-      if (event.key === '/' && !searchOpen) {
+      if (event.key === '/' && !searchOpen && !document.getElementById('root')?.inert) {
         const target = event.target as HTMLElement | null;
         const tag = target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
         event.preventDefault();
-        openSearch();
+        searchRef.current?.focus({ preventScroll: true });
       }
     };
     window.addEventListener('keydown', onKey);
@@ -84,6 +101,7 @@ export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
     const onPointerDown = (event: PointerEvent) => {
       if (dockRef.current && !dockRef.current.contains(event.target as Node)) {
         setOpen(false);
+        setSearchOpen(false);
       }
     };
     window.addEventListener('pointerdown', onPointerDown);
@@ -97,30 +115,35 @@ export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
           <Logo />
         </button>
       </div>
-      <div ref={dockRef} className="pointer-events-auto fixed bottom-[max(14px,env(safe-area-inset-bottom))] left-1/2 z-[80] w-[calc(100%-24px)] max-w-[780px] -translate-x-1/2 sm:w-[calc(100%-48px)]">
-        {searchOpen && query.trim() && <div role="region" aria-label="Результаты поиска станков" className="nav-results animate-panel-in">
-          <div className="flex items-center justify-between gap-3 px-3 py-2 text-xs text-ps-muted"><span>{matches.length ? `Найдено: ${matches.length}` : 'Подходящих станков пока нет'}</span><span className="hidden sm:inline">Поиск по моделям и характеристикам</span></div>
-          {matches.slice(0, 7).map(item => <a key={item.id} href={productURL(item.id)} onClick={() => { setSearchOpen(false); setQuery(''); }} className="nav-result">
-            {item.photos[0] && <img src={item.photos[0]} alt="" className="h-14 w-16 shrink-0 rounded-[14px] bg-white object-contain" />}
-            <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{item.name}</span><span className="block truncate text-xs text-ps-muted">{item.series} · {item.code}</span></span><ArrowUpRight size={17} className="shrink-0 text-ps-ink/45" />
-          </a>)}
-          {matches.length > 7 && <a href="#catalog" onClick={() => setSearchOpen(false)} className="block rounded-[16px] px-3 py-3 text-center text-sm font-medium text-ps-ink transition-colors duration-[var(--dur-quick)] hover:bg-white">Открыть каталог</a>}
-          {!matches.length && <p className="px-3 pb-3 text-sm text-ps-muted">Попробуйте указать тип обработки, материал, размер или модель.</p>}
+      <div ref={dockRef} className="nav-dock pointer-events-auto fixed left-1/2 z-[80] w-[calc(100%-24px)] max-w-[780px] -translate-x-1/2 sm:w-[calc(100%-48px)]">
+        {searchOpen && <div data-lenis-prevent role="region" aria-label="Подбор станков" className="nav-results animate-panel-in">
+          {!query.trim() ? <>
+            <p className="nav-prompt">Что вы планируете делать на станке?</p>
+            <div className="task-examples">{examples.map(task =>
+              <button key={task} type="button" onClick={() => { setQuery(task); searchRef.current?.focus({ preventScroll: true }); }}>
+                {task} <ArrowUpRight size={15} aria-hidden="true"/>
+              </button>)}</div>
+          </> : !catalog ? <a href={searchURL(query)} className="nav-search-all" onClick={closeSearch}>Перейти к подбору <ArrowRight size={16}/></a> : <>
+            <p className="nav-prompt" role="status">{search?.category?.name || 'Поиск по каталогу'} · Серий найдено — {matches.length}</p>
+            {matches.slice(0, 3).map(item => <a key={item.id} href={productURL(item.id)} onClick={closeSearch} className="nav-result">
+              {item.photos[0] && <img src={item.photos[0]} alt="" className="h-14 w-16 shrink-0 rounded-[14px] bg-white object-contain" />}
+              <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{item.name}</span><span className="block truncate text-xs text-ps-muted">{item.series} · {item.code}</span></span><ArrowUpRight size={17} className="shrink-0 text-ps-ink/45" />
+            </a>)}
+            {!matches.length && <p className="px-3 pb-2 text-sm text-ps-muted">Уточните вид обработки или выберите раздел каталога.</p>}
+            <a href={matches.length ? searchURL(query) : '#catalog'} onClick={closeSearch} className="nav-search-all">
+              {matches.length ? 'Показать все серии' : 'Открыть каталог'} <ArrowRight size={16}/>
+            </a>
+          </>}
         </div>}
         <div className="relative">
           <div className="nav-dock-shell">
             <div className="nav-dock-core">
-              {searchOpen ? (
-                <form role="search" className="nav-search-form" onSubmit={event => { event.preventDefault(); if (matches[0]) { window.location.hash = productURL(matches[0].id); closeSearch(); } }}>
-                  <Search size={17} className="shrink-0 text-ps-ink/55" aria-hidden="true" />
-                  <input ref={searchRef} type="text" inputMode="search" enterKeyHint="search" value={query} onChange={event => setQuery(event.target.value)} aria-label="Поиск станков по задаче и характеристикам" placeholder="Например: резать трубы 6 метров" autoFocus />
-                  <button type="button" onClick={closeSearch} aria-label="Закрыть поиск" className="nav-search-close"><X size={17} /></button>
-                </form>
-              ) : <>
+              {!searchOpen && <>
                 <button onClick={() => setOpen(v => !v)} className="nav-menu-btn" aria-label="Меню" aria-expanded={open}>
                   <span className={`burger ${open ? 'burger-open' : ''}`} aria-hidden="true"><span /><span /></span>
                   <span className="hidden md:inline">Меню</span>
                 </button>
+                {!home && <>
                 <span className="hidden h-6 w-px shrink-0 bg-white/12 md:block" aria-hidden="true" />
                 <div className="hidden min-w-0 items-center gap-3.5 md:flex lg:gap-4">
                   {CODES.map((code) => {
@@ -139,15 +162,24 @@ export const Navbar: React.FC<Props> = ({ onNavigate, catalog }) => {
                   })}
                 </div>
                 <span className="hidden h-6 w-px shrink-0 bg-white/12 md:block" aria-hidden="true" />
-                <button onClick={openSearch} aria-label="Открыть поиск станков" className="nav-search-trigger">
-                  <Search size={17} className="shrink-0 text-ps-ink/65" aria-hidden="true" />
-                  <span className="truncate text-ps-ink/60">Поиск станка</span>
-                  <span className="search-hint" aria-hidden="true">/</span>
-                </button>
-                <button onClick={() => go('select')} className="nav-cta">
-                  <span className="sm:hidden">Подбор</span><span className="hidden sm:inline">Подобрать станок</span>
-                </button>
+                </>}
               </>}
+              <form role="search" className="nav-search-form" onSubmit={event => {
+                event.preventDefault();
+                if (!query.trim()) return;
+                window.location.hash = searchURL(query);
+                closeSearch();
+              }}>
+                <Search size={18} className="shrink-0 text-ps-ink/65" aria-hidden="true" />
+                <input ref={searchRef} id="task-search" type="text" inputMode="search" enterKeyHint="search" maxLength={200}
+                  value={query} onChange={event => setQuery(event.target.value)} onFocus={() => { setOpen(false); setSearchOpen(true); }}
+                  aria-label="Опишите производственную задачу или укажите модель" placeholder={searchOpen ? 'Материал, операция, размер' : 'Опишите задачу или укажите модель'} />
+                {query.trim() && <button type="submit" className="nav-submit" aria-label="Показать результаты"><ArrowRight size={18}/></button>}
+                {searchOpen && <button type="button" onClick={closeSearch} aria-label="Закрыть поиск" className="nav-search-close"><X size={17}/></button>}
+              </form>
+              {!searchOpen && (home
+                ? <a className="nav-cta nav-catalog" href="#catalog" onClick={() => setOpen(false)}><LayoutGrid size={16} aria-hidden="true"/>Каталог</a>
+                : <button onClick={() => go('select')} className="nav-cta"><span className="sm:hidden">Подбор</span><span className="hidden sm:inline">Подобрать станок</span></button>)}
             </div>
           </div>
           {open && (

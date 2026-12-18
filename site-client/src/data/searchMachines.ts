@@ -1,40 +1,70 @@
 import { type CatalogData, type CatalogItem, normalize } from './catalog';
 
-const intents: Record<string, string[]> = {
-  sheet: ['лист', 'раскрой', 'резка металла', 'лазерная резка'],
-  tube: ['труб', 'профил', 'труборез'],
-  bend: ['гиб', 'листогиб', 'пресс гиб'],
-  turn: ['токар', 'вал', 'втулк', 'точени'],
-  mill: ['фрез', 'обрабатывающ', 'сверлени'],
-  punch: ['пробив', 'перфорац'],
-  weld: ['свар', 'очистк'],
-  parts: ['запчаст', 'расходник', 'сопл', 'линз'],
-};
-const stop = new Set(['мне','нужен','нужна','нужно','ищу','для','под','хочу','станок','оборудование','чтобы','можно','по','на','и','из','с','в','до','от','мм','квт']);
-const words = (value: string) => normalize(value).match(/[a-zа-я0-9]+/g) || [];
+export const searchURL = (query: string) => '#catalog?q=' + encodeURIComponent(query.trim());
+export const examples = ['Резать трубы 6 метров', 'Гнуть листовую сталь', 'Точить валы'];
 
-export function searchMachines(data: CatalogData, query: string): CatalogItem[] {
-  const terms = words(query).filter(term => term.length > 1 && !stop.has(term));
-  if (!terms.length) return [];
-  const specificCategory = terms.find(term=>/труб|профил|гиб|токар|фрез|пробив|свар|очист|сопл|линз/.test(term));
-  const preferred = specificCategory && Object.keys(intents).find(key=>intents[key].some(hint=>hint.includes(specificCategory.slice(0,5)) || specificCategory.includes(hint.slice(0,5))));
-  const scored = data.items.map(item => {
-    const category = data.categories.find(c => c.id === item.category)?.name || '';
-    const title = normalize([item.name,item.code,item.sourceName,item.series,category].join(' '));
-    const specs = normalize(Object.entries(item.specs).flat().join(' '));
-    const intent = (intents[item.category] || []).join(' ');
-    let score = 0;
-    for (const term of terms) {
-      const root = term.length > 5 ? term.slice(0,-2) : term;
-      if (title.includes(term)) score += 5;
-      else if (title.includes(root)) score += 3;
-      else if (intent.includes(root)) score += 3;
-      else if (specs.includes(term) || specs.includes(root)) score += 1;
-      else return { item, score: 0 };
+type Task = {
+  category: string;
+  series?: RegExp;
+  length?: number;
+};
+
+function readTask(text: string): Task | undefined {
+  const tube = /труб|профил/.test(text);
+  // An operation takes precedence over the workpiece, e.g. bending a tube.
+  if (/запчаст|расходник|комплектующ|сопл|линз|кабел|оптик/.test(text)) return { category: 'parts' };
+  if (/свар|варить/.test(text)) return { category: 'weld', series: /свар/ };
+  if (/чист[ик]|ржавчин|удалить краск/.test(text)) return { category: 'weld', series: /очист/ };
+  if (/пробив|пробить|перфор/.test(text)) return { category: 'punch' };
+  if (/гиб|гну[тщ]|вальц/.test(text)) {
+    const series = tube ? /трубогиб/ : /вальц/.test(text) ? /вальц/ : /панел/.test(text) ? /панелегиб/ : /лист/.test(text) ? /листогиб|панелегиб/ : undefined;
+    return { category: 'bend', series };
+  }
+  if (/токар|точить|точени|втулк|(?:^| )вал(?:ы|ов|а|у|ом)?(?: |$)/.test(text)) return { category: 'turn' };
+  if (/фрез|сверл|обрабатывающ|пятиосев/.test(text)) return { category: 'mill' };
+  if (tube) {
+    // Only lengths in metres, or explicit millimetre lengths, can be compared
+    // with the feed capacity. A bare mm value can be the diameter or wall.
+    const metres = text.match(/(\d+(?:[.,]\d+)?)\s*(?:метр[а-я]*|м)(?=\s|$|[.,])/);
+    const mm = text.match(/длин[а-я]*\s*(\d+)\s*мм/);
+    const length = metres ? Number(metres[1].replace(',', '.')) * 1000 : mm ? Number(mm[1]) : undefined;
+    return { category: 'tube', series: /труборез/, length };
+  }
+  if (/лист|раскро|резать|резк|рулон/.test(text)) return { category: 'sheet', series: /рулон/.test(text) ? /рулон/ : undefined };
+}
+
+const stop = new Set(['мне','нужен','нужна','нужно','ищу','для','под','хочу','станок','оборудование','чтобы','можно','по','на','и','из','с','в','до','от']);
+const words = (value: string) => normalize(value).replace(/квт/g, 'kw').match(/[a-zа-я0-9]+/g) || [];
+
+export function searchMachines(data: CatalogData, query: string) {
+  const text = normalize(query);
+  const terms = words(text).filter(term => !stop.has(term));
+  const task = readTask(text);
+  const category = data.categories.find(c => c.id === task?.category);
+  const ranked: { item: CatalogItem; score: number }[] = [];
+  if (!terms.length) return { items: [], category: undefined, length: undefined };
+
+  for (const item of data.items) {
+    const name = normalize(item.name);
+    const code = normalize(item.code);
+    const model = name.startsWith(text) || code.startsWith(text);
+    if (task && !model) {
+      if (item.category !== task.category || (task.series && !task.series.test(normalize(item.series)))) continue;
+      if (task.length) {
+        const feed = Object.entries(item.specs).find(([key]) => key.startsWith('Длина обработки труб'));
+        if (!feed || !(Number(feed[1]) >= task.length)) continue;
+      }
     }
-    if (preferred) score += item.category === preferred ? 25 : -10;
-    if (normalize(item.name).startsWith(normalize(query))) score += 8;
-    return {item,score};
-  });
-  return scored.filter(row=>row.score>0).sort((a,b)=>b.score-a.score || a.item.name.localeCompare(b.item.name,'ru',{numeric:true})).map(row=>row.item);
+    const title = words([name, code, item.sourceName, item.series, data.categories.find(c => c.id === item.category)?.name].join(' ')).join(' ');
+    const specs = words(Object.entries(item.specs).flat().join(' ')).join(' ');
+    const scores = terms.map(term => title.includes(term) ? 5 : specs.includes(term) ? 1 : 0);
+    if (!task && !model && scores.includes(0)) continue;
+    const score = (model ? 100 : 0) + scores.reduce<number>((sum, n) => sum + n, 0);
+    ranked.push({ item, score });
+  }
+
+  return {
+    items: ranked.sort((a, b) => b.score - a.score).map(row => row.item),
+    category, length: task?.length,
+  };
 }

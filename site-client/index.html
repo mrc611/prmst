@@ -3,17 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Праймстанки — металлообрабатывающее оборудование</title>
+    <title>Праймстанки — станки с ЧПУ для металлообработки</title>
     <meta name="description" content="Каталог металлообрабатывающего оборудования: лазерные, токарные и фрезерные станки, прессы и сварочные комплексы." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <link rel="preload" href="/store/prime-logo.svg" as="image" />
     <link rel="icon" href="/store/prime-logo.svg" type="image/svg+xml">
+    <style>
+      /* Visible before the application bundle and the 3D model have loaded. */
+      html:has(#prime-loader:not([hidden])) { overflow: hidden; }
+      #prime-loader:not([hidden]) {
+        position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
+        background: #eeede8; touch-action: none;
+      }
+      .prime-sign { width: clamp(172px, 18vw, 242px); }
+      .prime-sign img { display: block; width: 100%; height: auto; }
+      .prime-track {
+        position: relative; overflow: hidden; height: 2px; margin-top: 24px;
+        background: #d7d6cf;
+      }
+      .prime-track::before, .prime-track span {
+        content: ""; position: absolute; inset: 0; background: #e2513a;
+        transform: scaleX(0); transform-origin: left;
+      }
+      .prime-track::before { width: 38%; animation: prime-pass 1.24s ease-in-out infinite alternate; }
+      @keyframes prime-pass { from { transform: translateX(0); } to { transform: translateX(164%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .prime-track::before { animation: none; transform: none; }
+      }
+    </style>
   </head>
   <body>
+    <div id="prime-loader" role="status" aria-label="Загружаем витрину Праймстанки" data-lenis-prevent hidden>
+      <div class="prime-sign">
+        <img src="/store/prime-logo.svg" width="332" height="100" alt="Праймстанки" />
+        <div class="prime-track"><span></span></div>
+      </div>
+    </div>
+    <script>
+      if (!location.hash || location.hash === '#home') document.getElementById('prime-loader').hidden = false;
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
