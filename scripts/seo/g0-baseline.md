@@ -17,4 +17,10 @@ No new render-blocking requests. The G0 no-regression gate passed; existing abso
 
 Local visual gate: 42/42 passed, 41 exact matches, maximum difference 0.0024%. Both builds used the same software-rasterization setting in the screenshot browser, with WebGL enabled. Media: 360 cards, 2,626 references, 582 unique WebP files, 23,065,648 bytes on both sides. Per-slot bytes are identical. All alias endpoints served WebP with ETags in the local Go fixture. Chrome smoke test verified upgrading the worker, loading a new alias offline, and restoring the legacy catalog after rollback.
 
-Pending before release: lab interaction measurements (do not substitute TBT for INP), manual WebPageTest, and acceptance of the deployable candidate on staging. No change to production was made by either workflow.
+Full loopback stage: recompiled the frozen production Go sources, added only the G0 media handler and artifacts, and tested against a new PostgreSQL database with the release migrations. Both builds passed `/readyz`; the candidate matched the HTML checksum and served all 582 images with the correct bytes and ETags (including `304` revalidation). The legacy path and the revised service-worker scope also passed. No production database was copied.
+
+First paired Event Timing check on the full Go stage (five mobile sessions per case, 4G/CPU ×4): catalog 336 → 192 ms; product 168 → 184 ms. Both candidate values are within 200 ms, but the product **fails the agreed G0 no-regression check**. A follow-up instrumented reverse-order run is diagnostic; do not waive or replace the failed result without explaining the discrepancy. This is lab interaction latency, not field INP.
+
+Manual WebPageTest (Asia / Mobile / Regular4G, public baseline): [home](https://public.catchpoint.com/UI/Entry/WPTITP/ARSF-D-E-B2AEoSejfXWMGYAAA-N), [product PS-001-01](https://public.catchpoint.com/UI/Entry/WPTITP/ARSF-D-E-B2AEoSdjfXWMGYAAA-N). The Europe node returned an invalid-node error. Asia returned report IDs; data has not yet been verified.
+
+No change to production was made by either workflow. Do not deploy until the remaining gates and owner staging acceptance are complete.
