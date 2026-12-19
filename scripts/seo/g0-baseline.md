@@ -23,4 +23,4 @@ Paired Event Timing on the full Go stage (five mobile sessions per case, 4G/CPU 
 
 Manual WebPageTest baseline: Singapore, iPhone 15 profile, Chrome 152, 4G (9 Mbps / 170 ms RTT). [Home](https://public.catchpoint.com/UI/Entry/WPTITP/ARSF-D-E-B2AEoSejfXWMGYAAA-N): LCP 10.094 s / CLS 0 / TBT 192 ms / TTFB 1.816 s. [Product PS-001-01](https://public.catchpoint.com/UI/Entry/WPTITP/ARSF-D-E-B2AEoSdjfXWMGYAAA-N): LCP 13.432 s / CLS 0.175 / TBT 0 / TTFB 2.643 s. Both reports displayed the intended URLs, including the product fragment. These are external baseline measurements, not candidate measurements; the G0 stage is loopback-only.
 
-No change to production was made by either workflow. Do not deploy until the remaining gates and owner staging acceptance are complete.
+The owner accepted G0 on the local staging build on 20 December 2026. This is stage acceptance only. The tested artifact still needs a release PR isolated from unrelated repository changes before any production deployment. No change to production was made by either workflow.
