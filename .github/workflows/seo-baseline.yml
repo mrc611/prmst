@@ -1,0 +1,70 @@
+name: Storefront SEO baseline
+
+on:
+  push:
+    branches: [seo/baseline-runner]
+    paths:
+      - .github/workflows/seo-baseline.yml
+      - scripts/seo/lighthouserc.cjs
+      - scripts/seo/compare-lighthouse.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: primestanki-seo-baseline
+  cancel-in-progress: false
+
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/seo/baseline-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      STORE_SEO_ORIGIN: https://primestanki.ru
+      LHCI_VERSION: 0.15.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record direct HTTP access and release checksum
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/seo-baseline"
+          cd "$RUNNER_TEMP/seo-baseline"
+          curl --noproxy '*' -fsS --max-time 20 --retry 2 "$STORE_SEO_ORIGIN/" -o before.html
+          sha256sum before.html | cut -d ' ' -f 1 > html.sha256
+          {
+            node --version
+            google-chrome --version
+            printf 'Runner image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+          } > environment.txt
+      - name: Collect five direct Lighthouse runs for each route
+        run: |
+          cd "$RUNNER_TEMP/seo-baseline"
+          export CHROME_PATH
+          CHROME_PATH=$(command -v google-chrome)
+          env -u STORE_SEO_PROXY -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u all_proxy \
+            npm exec --yes --package="@lhci/cli@$LHCI_VERSION" -- lhci collect --config="$GITHUB_WORKSPACE/scripts/seo/lighthouserc.cjs"
+      - name: Validate route results without applying candidate thresholds to the baseline
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/seo-baseline"
+          curl --noproxy '*' -fsS --max-time 20 --retry 2 "$STORE_SEO_ORIGIN/" -o after.html
+          test "$(sha256sum after.html | cut -d ' ' -f 1)" = "$(cat html.sha256)"
+          python3 "$GITHUB_WORKSPACE/scripts/seo/compare-lighthouse.py" .lighthouseci .lighthouseci --stage G0 > baseline-metrics.json
+          cat baseline-metrics.json
+          mkdir -p reports
+          cp .lighthouseci/lhr-*.json reports/
+      - name: Save baseline measurements
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storefront-seo-baseline
+          path: |
+            ${{ runner.temp }}/seo-baseline/html.sha256
+            ${{ runner.temp }}/seo-baseline/environment.txt
+            ${{ runner.temp }}/seo-baseline/baseline-metrics.json
+            ${{ runner.temp }}/seo-baseline/reports/
+          if-no-files-found: error
+          retention-days: 30
