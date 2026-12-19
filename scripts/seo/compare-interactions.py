@@ -9,13 +9,13 @@ from statistics import median
 import sys
 
 
-def load(path):
+def load(path, expected_runs):
     data = json.loads(path.read_text(encoding="utf-8"))
     result = {}
     for scenario, taps in (("catalog", 5), ("product", 3)):
         values = data[scenario]
-        if len(values) != 5:
-            raise ValueError(f"Expected five {scenario} runs")
+        if len(values) != expected_runs:
+            raise ValueError(f"Expected {expected_runs} {scenario} runs in {path}")
         for value in values:
             if value["observed_interactions"] < taps or not math.isfinite(value["lab_inp_ms"]) or value["lab_inp_ms"] < 16:
                 raise ValueError(f"Invalid measurement of {scenario} in {path}")
@@ -28,8 +28,9 @@ def main():
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument("--stage", choices=["G0"])
+    parser.add_argument("--runs", type=int, choices=(5, 15), default=5)
     args = parser.parse_args()
-    before, after = load(args.before), load(args.after)
+    before, after = load(args.before, args.runs), load(args.after, args.runs)
     report = {}
     for scenario in before:
         relative = after[scenario] <= before[scenario]

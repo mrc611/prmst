@@ -1,0 +1,93 @@
+name: Storefront G0 interaction stability
+
+on:
+  push:
+    branches: [seo/baseline-runner]
+    paths: [.github/workflows/seo-g0-interactions.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interactions:
+    if: github.ref == 'refs/heads/seo/baseline-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STORE_SEO_ORIGIN: http://127.0.0.1:54313
+      BASELINE_HTML_SHA256: d64b4fc3d0cd61031a2b5d9459d253172480c4f16e48959049b0a953f0ae0cca
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare same-origin baseline and media candidate
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-inp"
+          mkdir -p "$run/driver"
+          python3 scripts/seo/snapshot-public-store.py "$run/base" --sha256 "$BASELINE_HTML_SHA256"
+          python3 scripts/seo/prepare-g0-media.py "$run/base" "$run/g0" --worker-template site-client/store/pwa/sw.js
+          python3 scripts/check-store-media.py "$run/base" "$run/g0" > "$run/media.json"
+          test -s "$run/g0/store/pwa/sw.js"
+          cp scripts/seo/g0-loopback.go cmd/api/store_media.go "$run/driver/"
+          go build -o "$run/server" "$run/driver/g0-loopback.go" "$run/driver/store_media.go"
+          npm install --prefix "$run/tools" --no-audit --no-fund --no-package-lock --ignore-scripts puppeteer-core@24.31.0
+      - name: Measure interleaved fixed blocks of real taps
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-inp"
+          export STORE_SEO_PPTR_ROOT="$run/tools" CHROME_PATH
+          CHROME_PATH=$(command -v google-chrome)
+          google-chrome --version > "$run/browser.txt"
+          unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          pid=''
+          trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
+          block=0
+          # Predetermined order. Every block has five fresh contexts per scenario.
+          for label in before after after before before after; do
+            block=$((block + 1))
+            args=(-base "$run/base")
+            if [[ "$label" == after ]]; then args+=(-candidate "$run/g0"); fi
+            "$run/server" "${args[@]}" > "$run/block-$block.log" 2>&1 &
+            pid=$!
+            curl -fsS --retry 5 --retry-connrefused --max-time 10 "$STORE_SEO_ORIGIN/" -o "$run/check.html"
+            test "$(sha256sum "$run/check.html" | cut -d ' ' -f 1)" = "$BASELINE_HTML_SHA256"
+            node scripts/seo/measure-interactions.mjs > "$run/block-$block-$label.json"
+            kill "$pid"
+            wait "$pid" || true
+            pid=''
+          done
+      - name: Apply unchanged G0 no-regression criterion across all 15 runs per case
+        run: |
+          run="$RUNNER_TEMP/seo-inp"
+          python3 - "$run" <<'PY' || exit 1
+          import json
+          import pathlib
+          import sys
+          root = pathlib.Path(sys.argv[1])
+          for label in ('before', 'after'):
+              samples = {'catalog': [], 'product': []}
+              for path in sorted(root.glob(f'block-*-{label}.json')):
+                  case = json.loads(path.read_text())
+                  for key in samples:
+                      assert len(case[key]) == 5, path
+                      samples[key].extend(case[key])
+              (root / f'{label}.json').write_text(json.dumps(samples))
+          PY
+          python3 scripts/seo/compare-interactions.py "$run/before.json" "$run/after.json" --stage G0 --runs 15 > "$run/interaction-report.json"
+          code=$?
+          cat "$run/interaction-report.json"
+          exit "$code"
+        shell: bash {0}
+      - name: Save samples and gate report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storefront-g0-interactions
+          path: |
+            ${{ runner.temp }}/seo-inp/*.json
+            ${{ runner.temp }}/seo-inp/*.log
+            ${{ runner.temp }}/seo-inp/browser.txt
+          if-no-files-found: warn
+          retention-days: 30

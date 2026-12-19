@@ -25,6 +25,15 @@ async function measure(hash, actions) {
       observer.observe({type: 'event', buffered: true, durationThreshold: 16});
       window.__storeSeoTiming = () => ({
         count: performance.interactionCount,
+        media: performance.getEntriesByType('resource').filter(entry => {
+          const url = new URL(entry.name);
+          return url.origin === location.origin && url.pathname.endsWith('.webp');
+        }).map(entry => ({
+          url: new URL(entry.name).pathname, initiator: entry.initiatorType,
+          start_ms: entry.startTime, response_end_ms: entry.responseEnd,
+          status: entry.responseStatus, transfer_bytes: entry.transferSize,
+          service_worker: entry.workerStart > 0,
+        })),
         events: events.filter(e => e.interactionId).map(e => ({
           id: e.interactionId, start: e.startTime, duration: e.duration,
           input_delay_ms: e.processingStart - e.startTime,
@@ -54,7 +63,13 @@ async function measure(hash, actions) {
     // the observer's 16 ms minimum is represented by the conservative bound.
     const worst = result.events.reduce((max, event) => !max || event.duration > max.duration ? event : max, null);
     const action = worst ? actionsTaken.findLast(item => item.mark <= worst.start)?.selector || null : null;
-    return {observed_interactions: result.count, lab_inp_ms: Math.max(16, worst?.duration || 0), worst_action: action, timing: worst};
+    const mediaDuringWorst = worst ? result.media.filter(item => item.start_ms <= worst.start + worst.duration && item.response_end_ms >= worst.start) : [];
+    return {
+      observed_interactions: result.count,
+      lab_inp_ms: Math.max(16, worst?.duration || 0),
+      worst_action: action, timing: worst,
+      media_during_worst: mediaDuringWorst,
+    };
   } finally {
     await context.close();
   }
