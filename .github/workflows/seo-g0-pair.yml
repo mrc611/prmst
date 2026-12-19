@@ -1,0 +1,91 @@
+name: Storefront G0 paired perf
+
+on:
+  push:
+    branches: [seo/baseline-runner]
+    paths:
+      - .github/workflows/seo-g0-pair.yml
+      - cmd/api/store_media.go
+      - scripts/check-store-media.py
+      - scripts/seo/prepare-g0-media.py
+      - scripts/seo/snapshot-public-store.py
+      - scripts/seo/g0-loopback.go
+      - site-client/store/pwa/sw.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: primestanki-seo-g0-pair
+  cancel-in-progress: false
+
+jobs:
+  paired:
+    if: github.ref == 'refs/heads/seo/baseline-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STORE_SEO_ORIGIN: http://127.0.0.1:54313
+      BASELINE_HTML_SHA256: d64b4fc3d0cd61031a2b5d9459d253172480c4f16e48959049b0a953f0ae0cca
+      LHCI_VERSION: 0.15.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Freeze current public release and prepare G0 artifacts
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-g0"
+          mkdir -p "$run/driver"
+          python3 scripts/seo/snapshot-public-store.py "$run/base" --sha256 "$BASELINE_HTML_SHA256"
+          python3 scripts/seo/prepare-g0-media.py "$run/base" "$run/g0" --worker-template site-client/store/pwa/sw.js
+          python3 scripts/check-store-media.py "$run/base" "$run/g0" > "$run/media-report.json"
+          test -s "$run/g0/store/pwa/sw.js"
+          cp scripts/seo/g0-loopback.go cmd/api/store_media.go "$run/driver/"
+          go build -o "$run/server" "$run/driver/g0-loopback.go" "$run/driver/store_media.go"
+      - name: Collect baseline and candidate on the same Chrome and origin
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-g0"
+          export CHROME_PATH
+          CHROME_PATH=$(command -v google-chrome)
+          google-chrome --version > "$run/browser.txt"
+          unset STORE_SEO_PROXY HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          pid=''
+          trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
+          for label in before after; do
+            args=(-base "$run/base")
+            if [[ "$label" == after ]]; then args+=(-candidate "$run/g0"); fi
+            "$run/server" "${args[@]}" > "$run/$label-server.log" 2>&1 &
+            pid=$!
+            curl --noproxy '*' -fsS --retry 5 --retry-connrefused --max-time 10 "$STORE_SEO_ORIGIN/" -o "$run/$label.html"
+            test "$(sha256sum "$run/$label.html" | cut -d ' ' -f 1)" = "$BASELINE_HTML_SHA256"
+            mkdir -p "$run/$label"
+            (cd "$run/$label" && npm exec --yes --package="@lhci/cli@$LHCI_VERSION" -- lhci collect --config="$GITHUB_WORKSPACE/scripts/seo/lighthouserc.cjs")
+            cp "$run/$label/.lighthouseci/"lhr-*.json "$run/$label/"
+            kill "$pid"
+            wait "$pid" || true
+            pid=''
+          done
+      - name: Apply agreed G0 no-regression gate
+        run: |
+          run="$RUNNER_TEMP/seo-g0"
+          python3 scripts/seo/compare-lighthouse.py "$run/before" "$run/after" --stage G0 > "$run/perf-report.json"
+          code=$?
+          cat "$run/perf-report.json"
+          exit "$code"
+        shell: bash {0}
+      - name: Save raw and summarized measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storefront-g0-pair
+          path: |
+            ${{ runner.temp }}/seo-g0/browser.txt
+            ${{ runner.temp }}/seo-g0/*-server.log
+            ${{ runner.temp }}/seo-g0/*-report.json
+            ${{ runner.temp }}/seo-g0/before/lhr-*.json
+            ${{ runner.temp }}/seo-g0/after/lhr-*.json
+          if-no-files-found: warn
+          retention-days: 30
