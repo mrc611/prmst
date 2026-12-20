@@ -1,0 +1,92 @@
+name: Storefront A paired performance
+
+on:
+  push:
+    branches: [seo/a-perf-runner]
+    paths: [.github/workflows/seo-a-pair.yml, scripts/seo/a-artifact/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pair:
+    if: github.ref == 'refs/heads/seo/a-perf-runner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PORT: 54308
+      STORE_SEO_ORIGIN: http://127.0.0.1:54308
+      BASELINE_SHA: d64b4fc3d0cd61031a2b5d9459d253172480c4f16e48959049b0a953f0ae0cca
+      CANDIDATE_SHA: b59efc198a71b6ef47b7a635f844b4047fb7ab75aa579283afd6f54cc3fd26f4
+      CANDIDATE_WORKER_SHA: 0e049b18220e326c1bcbfd52681090175a5af02a08b737debfb145618c7c8f56
+      LHCI_VERSION: 0.15.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Freeze the public G0 build and verify the A candidate
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-a"
+          mkdir -p "$run/driver" "$run/after"
+          python3 scripts/seo/snapshot-g0-public.py "$run/before" --sha256 "$BASELINE_SHA"
+          gzip -dc scripts/seo/a-artifact/index.html.gz > "$run/after/index.html"
+          cp scripts/seo/a-artifact/sw.js "$run/after/sw.js"
+          test "$(sha256sum "$run/after/index.html" | cut -d ' ' -f 1)" = "$CANDIDATE_SHA"
+          test "$(sha256sum "$run/after/sw.js" | cut -d ' ' -f 1)" = "$CANDIDATE_WORKER_SHA"
+          cp scripts/seo/a-loopback.go scripts/seo/a-route-handler.go cmd/api/store_media.go "$run/driver/"
+          go build -o "$run/server" "$run/driver/a-loopback.go" "$run/driver/a-route-handler.go" "$run/driver/store_media.go"
+      - name: Run five mobile Lighthouse measurements for each route and version
+        run: |
+          set -euo pipefail
+          run="$RUNNER_TEMP/seo-a"
+          export CHROME_PATH
+          CHROME_PATH=$(command -v google-chrome)
+          google-chrome --version > "$run/browser.txt"
+          unset STORE_SEO_PROXY HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          pid=''
+          trap 'if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi' EXIT
+          for label in before after; do
+            args=(-port "$PORT" -assets "$run/before/store" -content "$run/before/store/content.json" -html "$run/$label/index.html")
+            if [[ $label == before ]]; then
+              args+=(-routes=false -worker "$run/before/store/pwa/sw.js")
+              export STORE_SEO_PRODUCT='/#product/ps-001-01'
+              expected=$BASELINE_SHA
+            else
+              args+=(-routes=true -worker "$run/after/sw.js")
+              export STORE_SEO_PRODUCT='/catalog/mill/ps-001-01'
+              expected=$CANDIDATE_SHA
+            fi
+            "$run/server" "${args[@]}" > "$run/$label-server.log" 2>&1 &
+            pid=$!
+            curl --noproxy '*' -fsS --retry 5 --retry-connrefused --max-time 10 "$STORE_SEO_ORIGIN$STORE_SEO_PRODUCT" -o "$run/check.html"
+            test "$(sha256sum "$run/check.html" | cut -d ' ' -f 1)" = "$expected"
+            mkdir -p "$run/lh-$label"
+            (cd "$run/lh-$label" && npm exec --yes --package="@lhci/cli@$LHCI_VERSION" -- lhci collect --config="$GITHUB_WORKSPACE/scripts/seo/lighthouserc.cjs")
+            cp "$run/lh-$label/.lighthouseci/"lhr-*.json "$run/lh-$label/"
+            kill "$pid"
+            wait "$pid" || true
+            pid=''
+          done
+      - name: Apply the standard performance gate without the G0 exception
+        run: |
+          run="$RUNNER_TEMP/seo-a"
+          python3 scripts/seo/compare-lighthouse.py "$run/lh-before" "$run/lh-after" --after-product /catalog/mill/ps-001-01 > "$run/perf-report.json"
+          code=$?
+          cat "$run/perf-report.json"
+          exit "$code"
+        shell: bash {0}
+      - name: Save both versions of the report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storefront-a-perf
+          path: |
+            ${{ runner.temp }}/seo-a/browser.txt
+            ${{ runner.temp }}/seo-a/*-server.log
+            ${{ runner.temp }}/seo-a/perf-report.json
+            ${{ runner.temp }}/seo-a/lh-before/lhr-*.json
+            ${{ runner.temp }}/seo-a/lh-after/lhr-*.json
+          if-no-files-found: warn
+          retention-days: 30
