@@ -1,0 +1,50 @@
+package main
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"testing/fstest"
+)
+
+func TestStoreDocumentRoutes(t *testing.T) {
+	const shell = "<!doctype html><div id=\"root\"></div>"
+	handler, err := newStoreDocumentHandler(fstest.MapFS{
+		"index.html": {Data: []byte(shell)},
+		"catalog.json": {Data: []byte(`{"categories":[{"id":"mill"},{"id":"turn"}],"items":[{"id":"ps-001-01","category":"mill"}]}`)},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		method, path, redirect string
+		status                 int
+	}{
+		{"GET", "/catalog?q=PS-001", "", 200},
+		{"GET", "/catalog/mill", "", 200},
+		{"GET", "/catalog/mill/ps-001-01", "", 200},
+		{"HEAD", "/catalog/mill/ps-001-01", "", 200},
+		{"GET", "/legal/offer", "", 200},
+		{"GET", "/about", "", 200},
+		{"GET", "/catalog/mill/ps-001-01/?utm_source=test", "/catalog/mill/ps-001-01?utm_source=test", 301},
+		{"GET", "/catalog/%6dill", "/catalog/mill", 301},
+		{"GET", "/catalog/turn/ps-001-01", "", 404},
+		{"GET", "/catalog/mill/missing", "", 404},
+		{"GET", "/legal/missing", "", 404},
+		{"GET", "/store/account", "", 404},
+	} {
+		t.Run(tc.method+" "+tc.path, func(t *testing.T) {
+			res := httptest.NewRecorder()
+			handler.ServeHTTP(res, httptest.NewRequest(tc.method, tc.path, nil))
+			if res.Code != tc.status || res.Header().Get("Location") != tc.redirect {
+				t.Fatalf("got HTTP %d, redirect %q; want %d, %q", res.Code, res.Header().Get("Location"), tc.status, tc.redirect)
+			}
+			if tc.status == http.StatusOK && tc.method == http.MethodGet && (res.Body.String() != shell || res.Header().Get("Cache-Control") != "no-cache") {
+				t.Fatal("wrong storefront shell or cache policy")
+			}
+			if tc.method == http.MethodHead && res.Body.Len() > 0 {
+				t.Fatal("HEAD must not include a body")
+			}
+		})
+	}
+}
