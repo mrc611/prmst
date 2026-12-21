@@ -1,0 +1,509 @@
+diff --git a/site-client/index.html b/site-client/index.html
+--- a/site-client/index.html
++++ b/site-client/index.html
+@@ -22,2 +22,2 @@
+-    <link rel="preload" href="/store/prime-logo.svg" as="image" />
+-    <link rel="icon" href="/store/prime-logo.svg" type="image/svg+xml">
++    <link vite-ignore rel="preload" href="/store/prime-logo.svg" as="image" />
++    <link vite-ignore rel="icon" href="/store/prime-logo.svg" type="image/svg+xml">
+@@ -51 +51 @@
+-        <img src="/store/prime-logo.svg" width="332" height="100" alt="Праймстанки" />
++        <img vite-ignore src="/store/prime-logo.svg" width="332" height="100" alt="Праймстанки" />
+@@ -58 +58 @@
+-      if (!page || page === 'home') {
++      if ((location.pathname === '/' || location.pathname === '/store/') && (!page || page === 'home')) {
+diff --git a/site-client/src/App.tsx b/site-client/src/App.tsx
+--- a/site-client/src/App.tsx
++++ b/site-client/src/App.tsx
+@@ -1 +0,0 @@
+-import { capturePageLink, rememberPageAnchor, takePageAnchor, transition } from './motion';
+@@ -2,0 +2 @@
++import { useStoreRoute } from './useStoreRoute';
+@@ -8 +8 @@
+-import { StoreCatalog, StoreProduct, type ProductPanel } from './components/StoreCatalog';
++import { StoreCatalog, StoreProduct } from './components/StoreCatalog';
+@@ -12 +12 @@
+-import { type CatalogData } from './data/catalog';
++import { productURL, type CatalogData } from './data/catalog';
+@@ -19,8 +18,0 @@
+-function route() {
+-  const [path, params] = window.location.hash.slice(1).split('?');
+-  const [page, id = 'all'] = path.split('/');
+-  const picker = page === 'select';
+-  const destination = picker ? (id === 'all' ? 'catalog' : 'product') : page;
+-  const search = new URLSearchParams(params);
+-  return { page: destination || 'home', id: decodeURIComponent(id), picker, query: search.get('q') || '', accountSection: resolveAccountSection(search.get('section'), id) };
+-}
+@@ -28,3 +20 @@
+-  const [location, setLocation] = useState(route);
+-  const [productPanel, setProductPanel] = useState<ProductPanel>('overview');
+-  const [filters, setFilters] = useState(() => ({series:'all', sort:preference('sort') === 'name' ? 'name' : 'default'}));
++  const { route: location, filters, page, panel: productPanel, returnTo, navigate, replaceURL, setFilters, setPage, setPanel: setProductPanel } = useStoreRoute();
+@@ -37 +26,0 @@
+-  const returnTo = useRef('#catalog');
+@@ -52,0 +42,5 @@
++  const navigateMenu = (target: NavTarget, trigger: Element) => {
++    if (target === 'select') openSelection();
++    else navigate(target === 'home' ? '/' : '/' + target, trigger);
++  };
++  const selected = data?.items.find(i => i.id === location.id && (!location.category || i.category === location.category));
+@@ -54,25 +48,6 @@
+-    const update = (event: HashChangeEvent) => {
+-      const next = route();
+-      const previousHash = new URL(event.oldURL).hash || '#home';
+-      const wasAccount = /^#account(?:[/?]|$)/.test(previousHash);
+-      const entersAccount = next.page === 'account';
+-      if (entersAccount && !wasAccount) returnTo.current = previousHash;
+-      transition(() => {
+-        setLocation(next);
+-        setProductPanel('overview');
+-        setFilters(f => ({...f, series:'all'}));
+-        window.scrollTo({top:0, behavior:'instant'});
+-      }, !document.getElementById('prime-loader')?.hidden || (wasAccount && entersAccount) ? 'instant' : wasAccount !== entersAccount ? 'account' : 'page', takePageAnchor(event));
+-    };
+-    document.addEventListener('click', capturePageLink, true);
+-    window.addEventListener('hashchange', update);
+-    return () => {
+-      document.removeEventListener('click', capturePageLink, true);
+-      window.removeEventListener('hashchange', update);
+-    };
+-  }, []);
+-  const navigate = (target: NavTarget, trigger: Element) => {
+-    if (target === 'select') openSelection();
+-    else {
+-      rememberPageAnchor(`#${target}`, trigger);
+-      window.location.hash = target;
++    const fragment = window.location.hash.split('?')[0];
++    if (location.picker && (data || loadError) && fragment === (location.id === 'all' ? '#select' : '#select/' + location.id)) {
++      replaceURL(selected ? productURL(selected) : '/catalog');
++      openSelection({ product: selected, task: location.query });
++    } else if (selected && location.page === 'product' && fragment === '#product/' + location.id) {
++      replaceURL(productURL(selected) + window.location.search);
+@@ -80,7 +55 @@
+-  };
+-  const selected = data?.items.find(i=>i.id===location.id);
+-  useEffect(() => {
+-    if (!location.picker || (!data && !loadError) || !window.location.hash.startsWith('#select')) return;
+-    history.replaceState(history.state, '', selected ? '#product/' + encodeURIComponent(selected.id) : '#catalog');
+-    openSelection({ product: selected, task: location.query });
+-  }, [location, data, loadError, selected]);
++  }, [location, data, loadError, selected, replaceURL]);
+@@ -96 +65 @@
+-      <a href={returnTo.current} className="customer-back"><ArrowLeft size={18} aria-hidden="true"/><span>Назад к витрине</span></a>
++      <a href={returnTo} className="customer-back"><ArrowLeft size={18} aria-hidden="true"/><span>Назад к витрине</span></a>
+@@ -101 +70 @@
+-      <CustomerAccount catalog={data} catalogError={loadError} retryCatalog={loadCatalog} model={location.id} section={location.accountSection} session={session} onSession={setSession} onExit={exitAccount} retry={retrySession}/>
++      <CustomerAccount catalog={data} catalogError={loadError} retryCatalog={loadCatalog} model={location.id} section={resolveAccountSection(location.section, location.id)} session={session} onSession={setSession} onExit={exitAccount} retry={retrySession}/>
+@@ -106 +75 @@
+-    <Navbar routeKey={location} onNavigate={navigate} catalog={data} home={home} documentSlug={legal?.slug}
++    <Navbar routeKey={location} onNavigate={navigateMenu} catalog={data} home={home} documentSlug={legal?.slug}
+@@ -124,3 +93,3 @@
+-      {data&&location.page==='catalog'&&<div key={[location.id, location.query, filters.series, filters.sort].join('/')} className="animate-page-in"><StoreCatalog data={data} category={location.id} initialQuery={location.query} {...filters}
+-          resetSeries={()=>setFilters(f=>({...f,series:'all'}))}/></div>}
+-      {data&&location.page==='product'&&(selected?<div key={selected.id} className="animate-page-in"><StoreProduct item={selected} data={data} panel={productPanel} onPanel={setProductPanel}/></div>:<div className="store-shell empty-results"><h1>Модель не найдена</h1><a href="#catalog" className="store-button">Перейти в каталог</a></div>)}
++      {data&&location.page==='catalog'&&<div key={[location.id, location.query, filters.series, filters.sort].join('/')} className="animate-page-in"><StoreCatalog data={data} category={location.id} initialQuery={location.query} {...filters} page={page} onPage={setPage}
++          resetSeries={trigger => location.query ? navigate('/catalog', trigger) : setFilters({...filters,series:'all'})}/></div>}
++      {data&&location.page==='product'&&(selected?<div key={selected.id} className="animate-page-in"><StoreProduct item={selected} data={data} panel={productPanel} onPanel={setProductPanel}/></div>:<div className="store-shell empty-results"><h1>Модель не найдена</h1><a href="/catalog" className="store-button">Перейти в каталог</a></div>)}
+@@ -138 +107 @@
+-          <nav aria-label="Навигация в подвале"><a href="#home">Главная</a><a href="#catalog">Каталог</a><button type="button" onClick={() => openSelection()}>Подбор станка</button><a href="#about">О нас</a></nav>
++          <nav aria-label="Навигация в подвале"><a href="/">Главная</a><a href="/catalog">Каталог</a><button type="button" onClick={() => openSelection()}>Подбор станка</button><a href="/about">О нас</a></nav>
+@@ -152,7 +121,7 @@
+-            <a href="#legal/offer">Не является офертой</a>
+-            <a href="#legal/privacy">Политика обработки данных</a>
+-            <a href="#legal/consent">Согласие на обработку</a>
+-            <a href="#legal/cookie">Файлы cookie</a>
+-            <a href="#legal/terms">Пользовательское соглашение</a>
+-            <a href="#legal/marketing">Рассылки</a>
+-            <a href="#legal/requisites">Реквизиты</a>
++            <a href="/legal/offer">Не является офертой</a>
++            <a href="/legal/privacy">Политика обработки данных</a>
++            <a href="/legal/consent">Согласие на обработку</a>
++            <a href="/legal/cookie">Файлы cookie</a>
++            <a href="/legal/terms">Пользовательское соглашение</a>
++            <a href="/legal/marketing">Рассылки</a>
++            <a href="/legal/requisites">Реквизиты</a>
+diff --git a/site-client/src/components/AboutPage.tsx b/site-client/src/components/AboutPage.tsx
+--- a/site-client/src/components/AboutPage.tsx
++++ b/site-client/src/components/AboutPage.tsx
+@@ -55 +55 @@
+-    <nav className="breadcrumbs" aria-label="Навигация"><a href="#home">Главная</a><span>/</span><span>О нас</span></nav>
++    <nav className="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><span>О нас</span></nav>
+@@ -83 +83 @@
+-      <a href="#catalog">Каталог оборудования <ArrowUpRight size={14} aria-hidden="true" /></a>
++      <a href="/catalog">Каталог оборудования <ArrowUpRight size={14} aria-hidden="true" /></a>
+@@ -85 +85 @@
+-      <a href="#home"><ArrowLeft size={14} aria-hidden="true" /> На главную</a>
++      <a href="/"><ArrowLeft size={14} aria-hidden="true" /> На главную</a>
+diff --git a/site-client/src/components/CookieNotice.tsx b/site-client/src/components/CookieNotice.tsx
+--- a/site-client/src/components/CookieNotice.tsx
++++ b/site-client/src/components/CookieNotice.tsx
+@@ -26 +26 @@
+-    <p>Мы используем cookie для входа в кабинет и запоминания настроек каталога. <a href="#legal/cookie">Подробнее о cookie</a></p>
++    <p>Мы используем cookie для входа в кабинет и запоминания настроек каталога. <a href="/legal/cookie">Подробнее о cookie</a></p>
+diff --git a/site-client/src/components/CustomerAccount.tsx b/site-client/src/components/CustomerAccount.tsx
+--- a/site-client/src/components/CustomerAccount.tsx
++++ b/site-client/src/components/CustomerAccount.tsx
+@@ -92 +92 @@
+-        <p className="customer-consent" id="customer-phone-consent">Нажимая кнопку, вы даёте <a href="#legal/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. См. <a href="#legal/privacy" target="_blank" rel="noopener">политику конфиденциальности</a>.</p>
++        <p className="customer-consent" id="customer-phone-consent">Нажимая кнопку, вы даёте <a href="/legal/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. См. <a href="/legal/privacy" target="_blank" rel="noopener">политику конфиденциальности</a>.</p>
+@@ -259 +259 @@
+-              <div><a href={productURL(item.id)}><b>{item.name}</b> <ArrowUpRight size={13}/></a><small>{item.code}</small></div>
++              <div><a href={productURL(item)}><b>{item.name}</b> <ArrowUpRight size={13}/></a><small>{item.code}</small></div>
+@@ -280,2 +280,2 @@
+-      {inventory ? (reservations.length ? <ul className="customer-request-list">{reservations.map(request => <li key={request.id}>
+-        <div><p className="customer-kicker">Заявка № {request.id}</p><a href={productURL(request.product)}>{catalog?.items.find(item => item.id === request.product)?.name ?? request.product}</a></div>
++      {inventory ? (reservations.length ? <ul className="customer-request-list">{reservations.map(request => { const item = catalog?.items.find(item => item.id === request.product); return <li key={request.id}>
++        <div><p className="customer-kicker">Заявка № {request.id}</p><a href={productURL(item ?? request.product)}>{item?.name ?? request.product}</a></div>
+@@ -284 +284 @@
+-      </li>)}</ul> : <div className="customer-empty"><CalendarCheck size={23} aria-hidden="true"/><h3>Заявок пока нет</h3><a className="customer-link" href={accountURL(undefined, 'equipment')}>Выбрать оборудование <ArrowRight size={15} aria-hidden="true"/></a></div>)
++      </li>; })}</ul> : <div className="customer-empty"><CalendarCheck size={23} aria-hidden="true"/><h3>Заявок пока нет</h3><a className="customer-link" href={accountURL(undefined, 'equipment')}>Выбрать оборудование <ArrowRight size={15} aria-hidden="true"/></a></div>)
+diff --git a/site-client/src/components/CustomerCompare.tsx b/site-client/src/components/CustomerCompare.tsx
+--- a/site-client/src/components/CustomerCompare.tsx
++++ b/site-client/src/components/CustomerCompare.tsx
+@@ -165 +165 @@
+-      <p id={`${uid}-scroll`} className="customer-compare-muted customer-compare-scroll-note">Если таблица не помещается, прокрутите её вправо.</p>
++      <p id={`${uid}-scroll`} className="customer-compare-muted customer-compare-scroll-note">Прокрутите таблицу вправо, чтобы увидеть все модели.</p>
+@@ -195 +195 @@
+-    <a href={productURL(id)}>{item.name} <ArrowUpRight size={14} aria-hidden="true"/></a>
++    <a href={productURL(item)}>{item.name} <ArrowUpRight size={14} aria-hidden="true"/></a>
+diff --git a/site-client/src/components/CustomerRequisites.tsx b/site-client/src/components/CustomerRequisites.tsx
+--- a/site-client/src/components/CustomerRequisites.tsx
++++ b/site-client/src/components/CustomerRequisites.tsx
+@@ -87 +87 @@
+-          <p id="customer-requisite-hint" className="customer-muted customer-consent">{manual ? 'Запишем данные в профиль без проверки в реестре.' : 'Для поиска передадим ИНН в DaData.'} <a href="#legal/privacy" target="_blank" rel="noopener">О данных</a></p>
++          <p id="customer-requisite-hint" className="customer-muted customer-consent">{manual ? 'Запишем данные в профиль без проверки в реестре.' : 'Для поиска передадим ИНН в DaData.'} <a href="/legal/privacy" target="_blank" rel="noopener">О данных</a></p>
+diff --git a/site-client/src/components/HomeStory.tsx b/site-client/src/components/HomeStory.tsx
+--- a/site-client/src/components/HomeStory.tsx
++++ b/site-client/src/components/HomeStory.tsx
+@@ -65 +65 @@
+-          <a className="home-about-link" href="#about">О нас <ArrowUpRight size={15} aria-hidden="true"/></a>
++          <a className="home-about-link" href="/about">О нас <ArrowUpRight size={15} aria-hidden="true"/></a>
+diff --git a/site-client/src/components/LegalPage.tsx b/site-client/src/components/LegalPage.tsx
+--- a/site-client/src/components/LegalPage.tsx
++++ b/site-client/src/components/LegalPage.tsx
+@@ -7 +7 @@
+-    return <div className="store-shell empty-results"><h1>Документ не найден</h1><a href="#home" className="store-button">На главную</a></div>;
++    return <div className="store-shell empty-results"><h1>Документ не найден</h1><a href="/" className="store-button">На главную</a></div>;
+@@ -10 +10 @@
+-    <nav className="breadcrumbs" aria-label="Навигация"><a href="#home">Главная</a><span>/</span><span>Документы</span><span>/</span><span>{doc.short}</span></nav>
++    <nav className="breadcrumbs" aria-label="Навигация"><a href="/">Главная</a><span>/</span><span>Документы</span><span>/</span><span>{doc.short}</span></nav>
+@@ -22,2 +22,2 @@
+-        <a key={item.slug} href={`#legal/${item.slug}`}>{item.short} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
+-      <a href="#home"><ArrowLeft size={14} aria-hidden="true" /> На главную</a>
++        <a key={item.slug} href={`/legal/${item.slug}`}>{item.short} <ArrowUpRight size={14} aria-hidden="true" /></a>)}
++      <a href="/"><ArrowLeft size={14} aria-hidden="true" /> На главную</a>
+diff --git a/site-client/src/components/Navbar.tsx b/site-client/src/components/Navbar.tsx
+--- a/site-client/src/components/Navbar.tsx
++++ b/site-client/src/components/Navbar.tsx
+@@ -102 +102 @@
+-    if (location.hash === `#${t}`) transition(() => {setOpen(false); setRequest(null); setFilterOpen(false);});
++    if (location.pathname === (t === 'home' ? '/' : '/' + t) && !location.search && !location.hash) transition(() => {setOpen(false); setRequest(null); setFilterOpen(false);});
+@@ -216 +216 @@
+-              {LEGAL_DOCS.map(doc => <a key={doc.slug} href={`#legal/${doc.slug}`} aria-current={documentSlug === doc.slug ? 'page' : undefined}>{doc.short}</a>)}
++              {LEGAL_DOCS.map(doc => <a key={doc.slug} href={`/legal/${doc.slug}`} aria-current={documentSlug === doc.slug ? 'page' : undefined}>{doc.short}</a>)}
+@@ -218,2 +218,2 @@
+-              <a href="#catalog" aria-current={category === 'all' ? 'page' : undefined}>Все</a>
+-              {catalog.categories.map(c => <a key={c.id} href={`#catalog/${c.id}`} aria-label={c.name}
++              <a href="/catalog" aria-current={category === 'all' ? 'page' : undefined}>Все</a>
++              {catalog.categories.map(c => <a key={c.id} href={`/catalog/${c.id}`} aria-label={c.name}
+@@ -242 +242 @@
+-                ? <a className="nav-cta nav-catalog" href="#catalog"><LayoutGrid size={16} aria-hidden="true"/>Каталог</a>
++                ? <a className="nav-cta nav-catalog" href="/catalog"><LayoutGrid size={16} aria-hidden="true"/>Каталог</a>
+diff --git a/site-client/src/components/ProductSeriesSwitcher.tsx b/site-client/src/components/ProductSeriesSwitcher.tsx
+--- a/site-client/src/components/ProductSeriesSwitcher.tsx
++++ b/site-client/src/components/ProductSeriesSwitcher.tsx
+@@ -40 +40 @@
+-    return model ? <a className="product-series-arrow" href={productURL(model.id)}
++    return model ? <a className="product-series-arrow" href={productURL(model)}
+@@ -48 +48 @@
+-      {models.map((model, index) => <a key={model.id} href={productURL(model.id)} title={model.name}
++      {models.map((model, index) => <a key={model.id} href={productURL(model)} title={model.name}
+diff --git a/site-client/src/components/SelectionDock.tsx b/site-client/src/components/SelectionDock.tsx
+--- a/site-client/src/components/SelectionDock.tsx
++++ b/site-client/src/components/SelectionDock.tsx
+@@ -225 +225 @@
+-          <a href={productURL(model.id)} onPointerEnter={() => anticipate([model.photos[0]],true)} onClick={close} className="nav-result">
++          <a href={productURL(model)} onPointerEnter={() => anticipate([model.photos[0]],true)} onClick={close} className="nav-result">
+@@ -233 +233 @@
+-        {groups.length > 0 && <a className="dock-more" onClick={close} href={answer && !draft || /@|(?:\d[ ().-]*){7}/.test(text) ? '#catalog/' + groups[0][0].category : searchURL(text)}>Смотреть в каталоге <ArrowUpRight size={14}/></a>}
++        {groups.length > 0 && <a className="dock-more" onClick={close} href={answer && !draft || /@|(?:\d[ ().-]*){7}/.test(text) ? '/catalog/' + groups[0][0].category : searchURL(text)}>Смотреть в каталоге <ArrowUpRight size={14}/></a>}
+@@ -250 +250 @@
+-          <label className="dock-consent"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)}/><span>Даю <a href="#legal/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="#legal/privacy" target="_blank" rel="noopener">политику конфиденциальности</a>.</span></label>
++          <label className="dock-consent"><input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)}/><span>Даю <a href="/legal/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и принимаю <a href="/legal/privacy" target="_blank" rel="noopener">политику конфиденциальности</a>.</span></label>
+diff --git a/site-client/src/components/StoreCatalog.tsx b/site-client/src/components/StoreCatalog.tsx
+--- a/site-client/src/components/StoreCatalog.tsx
++++ b/site-client/src/components/StoreCatalog.tsx
+@@ -2 +1,0 @@
+-import { rememberPageAnchor } from '../motion';
+@@ -28,2 +27,2 @@
+-    <a href={productURL(item.id)} className="product-card-photo"><ProductImage item={item}/><span className="product-code">Моделей · {variants.length}</span><span className="product-arrow"><ArrowUpRight size={19}/></span></a>
+-    <div className="product-card-body"><h2><a href={productURL(item.id)}>{item.series || item.name}</a></h2>
++    <a href={productURL(item)} className="product-card-photo"><ProductImage item={item}/><span className="product-code">Моделей · {variants.length}</span><span className="product-arrow"><ArrowUpRight size={19}/></span></a>
++    <div className="product-card-body"><h2><a href={productURL(item)}>{item.series || item.name}</a></h2>
+@@ -31 +30 @@
+-      <div className="product-card-bottom"><button className="card-request" onClick={() => openSelection({product:item})}>Запросить цену</button><a href={productURL(item.id)} aria-label={`Подробнее о ${item.name}`}><ArrowRight size={20}/></a></div>
++      <div className="product-card-bottom"><button className="card-request" onClick={() => openSelection({product:item})}>Запросить цену</button><a href={productURL(item)} aria-label={`Подробнее о ${item.name}`}><ArrowRight size={20}/></a></div>
+@@ -36,2 +35,3 @@
+-export function StoreCatalog({data, category, initialQuery:query, series, sort, resetSeries}: {
+-  data: CatalogData; category: string; initialQuery: string; series: string; sort: string; resetSeries: () => void;
++export function StoreCatalog({data, category, initialQuery:query, series, sort, page, onPage, resetSeries}: {
++  data: CatalogData; category: string; initialQuery: string; series: string; sort: string;
++  page: number; onPage: (page: number) => void; resetSeries: (trigger: Element) => void;
+@@ -41 +40,0 @@
+-  const [page, setPage] = useState(1);
+@@ -54,8 +53,2 @@
+-  const reset = (event: React.MouseEvent<HTMLButtonElement>) => {
+-    resetSeries();
+-    if (query) {
+-      rememberPageAnchor('#catalog', event.currentTarget);
+-      window.location.hash = '#catalog';
+-    }
+-  };
+-  const turn = (next: number) => { setPage(next); document.getElementById('catalog-results')?.scrollIntoView({ block: 'start' }); };
++  const reset = (event: React.MouseEvent<HTMLButtonElement>) => resetSeries(event.currentTarget);
++  const turn = (next: number) => { onPage(next); document.getElementById('catalog-results')?.scrollIntoView({ block: 'start' }); };
+@@ -110 +103 @@
+-      <a href={`#catalog/${item.category}`}><ChevronLeft size={17} aria-hidden="true"/>{category?.name || 'Каталог'}</a>
++      <a href={`/catalog/${item.category}`}><ChevronLeft size={17} aria-hidden="true"/>{category?.name || 'Каталог'}</a>
+diff --git a/site-client/src/data/catalog.ts b/site-client/src/data/catalog.ts
+--- a/site-client/src/data/catalog.ts
++++ b/site-client/src/data/catalog.ts
+@@ -20 +20,3 @@
+-export const productURL = (id: string) => `#product/${encodeURIComponent(id)}`;
++export const productURL = (item: Pick<CatalogItem, 'id' | 'category'> | string) => typeof item === 'string'
++  ? `/#product/${encodeURIComponent(item)}`
++  : `/catalog/${encodeURIComponent(item.category)}/${encodeURIComponent(item.id)}`;
+diff --git a/site-client/src/data/customer.ts b/site-client/src/data/customer.ts
+--- a/site-client/src/data/customer.ts
++++ b/site-client/src/data/customer.ts
+@@ -87 +87 @@
+-  return (model ? '#account/' + encodeURIComponent(model) : '#account') + (section ? '?section=' + section : '');
++  return (model ? '/#account/' + encodeURIComponent(model) : '/#account') + (section ? '?section=' + section : '');
+diff --git a/site-client/src/data/searchMachines.ts b/site-client/src/data/searchMachines.ts
+--- a/site-client/src/data/searchMachines.ts
++++ b/site-client/src/data/searchMachines.ts
+@@ -3 +3 @@
+-export const searchURL = (query: string) => '#catalog?q=' + encodeURIComponent(query.trim());
++export const searchURL = (query: string) => '/catalog?q=' + encodeURIComponent(query.trim());
+diff --git a/site-client/src/data/storeCache.ts b/site-client/src/data/storeCache.ts
+--- a/site-client/src/data/storeCache.ts
++++ b/site-client/src/data/storeCache.ts
+@@ -68 +68 @@
+-  const shell = window.location.pathname === '/store/' ? '/store/' : '/';
++  const shell = window.location.pathname;
+diff --git a/site-client/src/data/storeRoutes.ts b/site-client/src/data/storeRoutes.ts
+new file mode 100644
+--- /dev/null
++++ b/site-client/src/data/storeRoutes.ts
+@@ -0,0 +1,55 @@
++const catalogPath = /^\/catalog(?:\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?)?\/?$/;
++const legalPath = /^\/legal\/([a-z0-9-]+)\/?$/;
++const publicPath = /^\/(?:about|store)?\/?$/;
++const oldPath = /^(home|about|catalog|legal|product|select|account)(?:\/([a-z0-9-]+))?$/;
++
++type Page = 'home' | 'catalog' | 'product' | 'legal' | 'about' | 'account' | 'missing';
++export type StoreRoute = {
++  page: Page;
++  id: string;
++  category?: string;
++  query: string;
++  section: string | null;
++  picker?: boolean;
++  replace?: string;
++};
++
++export function parseStoreRoute(url: URL): StoreRoute {
++  const base = { id: 'all', query: '', section: null };
++  const path = url.pathname;
++  const query = url.searchParams.get('q') || '';
++  const shell = path === '/' || path === '/store/';
++  if (shell && url.hash) {
++    const [fragment, raw = ''] = url.hash.slice(1).split('?');
++    const old = oldPath.exec(fragment);
++    if (old) {
++      const [, page, id = 'all'] = old;
++      const params = new URLSearchParams(raw);
++      const oldQuery = params.get('q') || '';
++      if (page === 'account') return { ...base, page, id, section: params.get('section') };
++      if (page === 'select') return { ...base, page: id === 'all' ? 'catalog' : 'product', id, query: oldQuery, picker: true };
++      if (page === 'product') return { ...base, page, id };
++      if (page === 'catalog' || page === 'home' || page === 'about' || (page === 'legal' && id !== 'all')) {
++        const search = new URLSearchParams(url.search);
++        if (oldQuery && page === 'catalog') search.set('q', oldQuery);
++        const destination = page === 'home' ? '/' : '/' + page + (id === 'all' ? '' : '/' + id);
++        return { ...base, page, id, query: search.get('q') || '', replace: destination + (search.size ? '?' + search : '') };
++      }
++    }
++  }
++  const catalog = catalogPath.exec(path);
++  if (catalog) {
++    const [, category = 'all', model] = catalog;
++    return model ? { ...base, page: 'product', category, id: model }
++      : { ...base, page: 'catalog', id: category, query };
++  }
++  const legal = legalPath.exec(path);
++  if (legal) return { ...base, page: 'legal', id: legal[1] };
++  if (path === '/about' || path === '/about/') return { ...base, page: 'about' };
++  return { ...base, page: shell ? 'home' : 'missing' };
++}
++
++export function isStoreLink(url: URL) {
++  if (url.hash) return (url.pathname === '/' || url.pathname === '/store/') && oldPath.test(url.hash.slice(1).split('?')[0]);
++  return publicPath.test(url.pathname) || catalogPath.test(url.pathname) || legalPath.test(url.pathname);
++}
+diff --git a/site-client/src/motion.ts b/site-client/src/motion.ts
+--- a/site-client/src/motion.ts
++++ b/site-client/src/motion.ts
+@@ -5,2 +4,0 @@
+-let navigation: { from: string; to: string; time: number; point: Point } | undefined;
+-
+@@ -10,3 +8,2 @@
+-export function rememberPageAnchor(destination: string, trigger: Element) {
+-  const to = new URL(destination, location.href);
+-  if (to.origin !== location.origin || to.pathname !== location.pathname || to.search !== location.search || to.hash === location.hash) return;
++export function pageAnchor(trigger?: Element): Point | undefined {
++  if (!trigger) return;
+@@ -18,13 +15 @@
+-  navigation = { from: location.href, to: to.href, time: performance.now(), point: { x: (x1 + x2) / 2 / width, y: (y1 + y2) / 2 / height } };
+-}
+-
+-export function capturePageLink(event: MouseEvent) {
+-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+-  const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+-  if (link && !link.hasAttribute('download') && (!link.target || link.target === '_self')) rememberPageAnchor(link.href, link);
+-}
+-
+-export function takePageAnchor(event: HashChangeEvent) {
+-  const intent = navigation;
+-  navigation = undefined;
+-  if (intent && intent.from === event.oldURL && intent.to === event.newURL && performance.now() - intent.time < 700) return intent.point;
++  return { x: (x1 + x2) / 2 / width, y: (y1 + y2) / 2 / height };
+diff --git a/site-client/src/useStoreRoute.ts b/site-client/src/useStoreRoute.ts
+new file mode 100644
+--- /dev/null
++++ b/site-client/src/useStoreRoute.ts
+@@ -0,0 +1,105 @@
++import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
++import { preference } from './data/storeCache';
++import { isStoreLink, parseStoreRoute } from './data/storeRoutes';
++import { pageAnchor, transition } from './motion';
++import type { ProductPanel } from './components/StoreCatalog';
++
++type Filters = { series: string; sort: string };
++type Snapshot = { filters: Filters; page: number; panel: ProductPanel; scroll: number };
++const key = 'primeStoreEntry';
++
++export function useStoreRoute() {
++  const [state, setState] = useState(() => ({
++    route: parseStoreRoute(new URL(window.location.href)),
++    filters: {series:'all', sort:preference('sort') === 'name' ? 'name' : 'default'},
++    page: 1,
++    panel: 'overview' as ProductPanel,
++  }));
++  const active = useRef({ href: window.location.href, id: '' });
++  const sequence = useRef(0);
++  const entries = useRef(new Map<string, Snapshot>());
++  const pendingScroll = useRef<number | undefined>(undefined);
++  const returnTo = useRef({ href: '/catalog', id: '' });
++
++  const replaceURL = useCallback((href: string) => {
++    history.replaceState(history.state, '', href);
++    active.current.href = window.location.href;
++  }, []);
++
++  useLayoutEffect(() => {
++    const previous = history.scrollRestoration;
++    history.scrollRestoration = 'manual';
++    if (!active.current.id) {
++      const id = (history.state?.[key] as string | undefined) || `${performance.timeOrigin}-0`;
++      active.current.id = id;
++      const url = parseStoreRoute(new URL(window.location.href));
++      history.replaceState({ ...history.state, [key]: id }, '', url.replace || window.location.href);
++      active.current.href = window.location.href;
++    }
++    return () => { history.scrollRestoration = previous; };
++  }, []);
++
++  useLayoutEffect(() => {
++    if (pendingScroll.current !== undefined) {
++      window.scrollTo({ top: pendingScroll.current, behavior: 'instant' });
++      pendingScroll.current = undefined;
++    }
++  }, [state.route]);
++
++  const change = (target: URL, fromHistory = false, trigger?: Element) => {
++    if (target.href === active.current.href) return;
++    const route = parseStoreRoute(target);
++    const href = route.replace ? new URL(route.replace, target).href : target.href;
++    const previous = active.current;
++    const wasAccount = state.route.page === 'account';
++    const entersAccount = route.page === 'account';
++    if (entersAccount && !wasAccount) returnTo.current = previous;
++    entries.current.set(previous.id, { filters: state.filters, page: state.page, panel: state.panel, scroll: window.scrollY });
++    const undo = wasAccount && href === returnTo.current.href ? returnTo.current.id : '';
++    const stored = fromHistory ? history.state?.[key] as string | undefined : undefined;
++    const id = stored || `${performance.timeOrigin}-${++sequence.current}`;
++    const saved = entries.current.get(stored || undo);
++    if (fromHistory) {
++      if (!stored || route.replace) history.replaceState({ ...history.state, [key]: id }, '', href);
++    } else {
++      history.pushState({ [key]: id }, '', href);
++    }
++    active.current = { href, id };
++    if (href === previous.href) return;
++    transition(() => {
++      if (active.current.id !== id) return;
++      pendingScroll.current = saved?.scroll ?? 0;
++      setState({ route, filters: saved?.filters ?? {series:'all', sort:state.filters.sort}, page: saved?.page ?? 1, panel: saved?.panel ?? 'overview' });
++    }, !document.getElementById('prime-loader')?.hidden || (wasAccount && entersAccount) ? 'instant' : wasAccount !== entersAccount ? 'account' : 'page', pageAnchor(trigger));
++  };
++
++  const onChange = useEffectEvent(() => change(new URL(window.location.href), true));
++  const onLink = useEffectEvent((event: MouseEvent) => {
++    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
++    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
++    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
++    const url = new URL(link.href);
++    if (url.origin !== window.location.origin || !isStoreLink(url)) return;
++    event.preventDefault();
++    change(url, false, link);
++  });
++  useEffect(() => {
++    const link = (event: MouseEvent) => onLink(event);
++    const update = () => onChange();
++    document.addEventListener('click', link);
++    window.addEventListener('popstate', update);
++    window.addEventListener('hashchange', update);
++    return () => {
++      document.removeEventListener('click', link);
++      window.removeEventListener('popstate', update);
++      window.removeEventListener('hashchange', update);
++    };
++  }, []);
++  return {
++    ...state, returnTo: returnTo.current.href, replaceURL,
++    navigate: (path: string, trigger?: Element) => change(new URL(path, window.location.href), false, trigger),
++    setFilters: (filters: Filters) => setState(previous => ({ ...previous, filters, page: 1 })),
++    setPage: (page: number) => setState(previous => ({ ...previous, page })),
++    setPanel: (panel: ProductPanel) => setState(previous => ({ ...previous, panel })),
++  };
++}
+diff --git a/site-client/store/pwa/sw.js b/site-client/store/pwa/sw.js
+--- a/site-client/store/pwa/sw.js
++++ b/site-client/store/pwa/sw.js
+@@ -2,0 +3,2 @@
++const routeCache = 'primestanki-store-routes-v1';
++const documentPath = /^\/(?:catalog(?:\/[a-z0-9-]+){0,2}|legal\/[a-z0-9-]+|about)$/;
+@@ -21,2 +23,2 @@
+-    await Promise.all((await caches.keys()).filter(name => name.startsWith(mediaCachePrefix) && name !== mediaCache)
+-      .map(name => caches.delete(name)));
++    await Promise.all((await caches.keys()).filter(name => (name.startsWith(mediaCachePrefix) && name !== mediaCache)
++      || (name.startsWith('primestanki-store-routes-') && name !== routeCache)).map(name => caches.delete(name)));
+@@ -33,0 +36 @@
++  const document = documentPath.test(url.pathname) && (request.mode === 'navigate' || request.cache === 'force-cache');
+@@ -36 +39 @@
+-  if (!shell && !immutable && !media && !publicAssets.has(url.pathname)) return;
++  if (!shell && !document && !immutable && !media && !publicAssets.has(url.pathname)) return;
+@@ -39 +42 @@
+-    const cache = await caches.open(immutable ? immutableCache : media ? mediaCache : publicCache).catch(() => null);
++    const cache = await caches.open(immutable ? immutableCache : media ? mediaCache : document ? routeCache : publicCache).catch(() => null);
