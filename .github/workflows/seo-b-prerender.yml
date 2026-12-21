@@ -1,0 +1,82 @@
+name: Storefront B prerender fixture
+
+on:
+  push:
+    branches: [seo/b-prerender-ci]
+    paths:
+      - .github/workflows/seo-b-prerender.yml
+      - scripts/seo/prerender-store.mjs
+      - scripts/seo/stage-b/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/seo/b-prerender-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STORE_SEO_ORIGIN: http://127.0.0.1:54308
+      STORE_SEO_HTML_SHA256: b59efc198a71b6ef47b7a635f844b4047fb7ab75aa579283afd6f54cc3fd26f4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Freeze the live Stage A public payload without changing production
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/seo-b"
+          mkdir -p "$work/a-driver" "$work/b-driver"
+          python3 scripts/seo/snapshot-g0-public.py "$work/live" --sha256 "$STORE_SEO_HTML_SHA256"
+          cp scripts/seo/a-loopback.go scripts/seo/a-route-handler.go cmd/api/store_media.go "$work/a-driver/"
+          go build -o "$work/live-stage" "$work/a-driver/a-loopback.go" "$work/a-driver/a-route-handler.go" "$work/a-driver/store_media.go"
+          cp scripts/seo/stage-b/store_prerender.go.txt "$work/b-driver/store_prerender.go"
+          cp scripts/seo/stage-b/store_prerender_test.go.txt "$work/b-driver/store_prerender_test.go"
+          cp scripts/seo/stage-b/preview.go.txt "$work/b-driver/preview.go"
+          go test "$work/b-driver/store_prerender.go" "$work/b-driver/store_prerender_test.go" -count=1
+          go build -o "$work/bot-stage" "$work/b-driver/preview.go" "$work/b-driver/store_prerender.go"
+          npm install --prefix "$work/tools" --no-audit --no-fund --no-package-lock --ignore-scripts puppeteer-core@24.31.0
+      - name: Generate and verify all public HTML snapshots
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/seo-b"
+          export CHROME_PATH STORE_SEO_PPTR_ROOT="$work/tools"
+          CHROME_PATH=$(command -v google-chrome)
+          google-chrome --version > "$work/browser.txt"
+          a=''
+          b=''
+          trap 'for pid in "$a" "$b"; do if [[ -n "$pid" ]]; then kill "$pid" 2>/dev/null || true; fi; done' EXIT
+          "$work/live-stage" -port 54308 -assets "$work/live/store" -html "$work/live/index.html" -worker "$work/live/store/pwa/sw.js" -content "$work/live/store/content.json" > "$work/live-stage.log" 2>&1 &
+          a=$!
+          curl -fsS --retry 5 --retry-connrefused --max-time 8 -o /dev/null "$STORE_SEO_ORIGIN/"
+          node scripts/seo/prerender-store.mjs "$work/prerender" > "$work/generator.log" 2>&1 || { tail -30 "$work/generator.log"; exit 1; }
+          tail -4 "$work/generator.log"
+          python3 scripts/seo/stage-b/audit-snapshots.py "$work/prerender" "$work/live/index.html" --count 378 | tee "$work/audit.json"
+          "$work/bot-stage" -snapshots "$work/prerender" -data "$work/live/store" > "$work/bot-stage.log" 2>&1 &
+          b=$!
+          curl -fsS --retry 5 --retry-connrefused --max-time 8 -o /dev/null http://127.0.0.1:54318/catalog
+          python3 scripts/seo/stage-b/verify-serve.py http://127.0.0.1:54318 "$work/prerender" | tee "$work/delivery.json"
+      - name: Pack disabled snapshots and save fixture evidence
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/seo-b"
+          test ! -e "$work/prerender/enabled"
+          tar -C "$work/prerender" -cf - . | zstd -5 --long=23 -T2 -o "$work/storefront-prerender.tar.zst"
+          cd "$work"
+          sha256sum storefront-prerender.tar.zst > archive.sha256
+      - name: Upload snapshot artifact and test results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storefront-b-prerender
+          path: |
+            ${{ runner.temp }}/seo-b/browser.txt
+            ${{ runner.temp }}/seo-b/*.json
+            ${{ runner.temp }}/seo-b/*.log
+            ${{ runner.temp }}/seo-b/archive.sha256
+            ${{ runner.temp }}/seo-b/storefront-prerender.tar.zst
+            ${{ runner.temp }}/seo-b/prerender/manifest.json
+          if-no-files-found: warn
+          retention-days: 30

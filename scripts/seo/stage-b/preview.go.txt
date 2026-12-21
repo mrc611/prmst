@@ -1,0 +1,43 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"net/http/httputil"
+	"net/url"
+	"os"
+	"path/filepath"
+	"time"
+)
+
+func main() {
+	root := flag.String("snapshots", "", "completed snapshot set")
+	data := flag.String("data", "", "frozen public fixture directory")
+	flag.Parse()
+	stage := &url.URL{Scheme: "http", Host: "127.0.0.1:54308"}
+	const spa = "b59efc198a71b6ef47b7a635f844b4047fb7ab75aa579283afd6f54cc3fd26f4"
+	verify := func(_ context.Context, expected string) bool {
+		catalog, err := os.ReadFile(filepath.Join(*data, "catalog.json"))
+		if err != nil {
+			return false
+		}
+		content, err := os.ReadFile(filepath.Join(*data, "content.json"))
+		if err != nil {
+			return false
+		}
+		h := sha256.New()
+		_, _ = h.Write(catalog)
+		_, _ = h.Write([]byte{0})
+		_, _ = h.Write(content)
+		return fmt.Sprintf("%x", h.Sum(nil)) == expected
+	}
+	handler, err := storePrerenderHandler(httputil.NewSingleHostReverseProxy(stage), *root, spa, verify)
+	if err != nil {
+		log.Fatal(err)
+	}
+	log.Fatal((&http.Server{Addr: "127.0.0.1:54318", Handler: handler, ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}).ListenAndServe())
+}

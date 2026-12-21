@@ -1,0 +1,109 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestStorePrerender(t *testing.T) {
+	root := t.TempDir()
+	spa := strings.Repeat("a", 64)
+	data := strings.Repeat("b", 64)
+	model := "/catalog/mill/ps-001-01"
+	snapshot := []byte(`<!doctype html><main><h1>MMC125 (MT)</h1></main>`)
+	write := func(path string, content []byte) {
+		t.Helper()
+		if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, content, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	asset := filepath.Join(root, strings.TrimPrefix(model, "/"), "index.html")
+	write(asset, snapshot)
+	manifest := func(file string) []byte {
+		body, err := json.Marshal(map[string]any{
+			"version": 1, "spaSHA256": spa, "dataSHA256": data,
+			"routes": map[string]any{model: map[string]string{"file": file, "sha256": fmt.Sprintf("%x", sha256.Sum256(snapshot))}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return body
+	}
+	manifestPath := filepath.Join(root, "manifest.json")
+	write(manifestPath, manifest("catalog/mill/ps-001-01/index.html"))
+	live := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		if r.Method != "HEAD" {
+			_, _ = w.Write([]byte("untouched SPA"))
+		}
+	})
+	checks := 0
+	current := data
+	verifyData := func(_ context.Context, expected string) bool { checks++; return expected == current }
+	handler, err := storePrerenderHandler(live, root, spa, verifyData)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := func(method, path, ua, auth string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(method, path, nil)
+		r.Header.Set("User-Agent", ua)
+		r.Header.Set("Authorization", auth)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+		return w
+	}
+	if result := req("GET", model, "Googlebot", ""); result.Body.String() != "untouched SPA" || checks != 0 {
+		t.Fatal("flag defaults to disabled")
+	}
+	flag := filepath.Join(root, "enabled")
+	write(flag, []byte("on"))
+	for _, tc := range []struct{ method, path, ua, auth string }{
+		{"GET", model, "Mozilla/5.0 Chrome/158", ""}, {"GET", model, "FakeGooglebotSuffix", ""},
+		{"GET", model + "?q=search", "Googlebot", ""}, {"GET", "/store/account", "Googlebot", ""},
+		{"GET", model, "Googlebot", "Bearer fixture"}, {"POST", model, "Googlebot", ""},
+	} {
+		if got := req(tc.method, tc.path, tc.ua, tc.auth); got.Body.String() != "untouched SPA" || checks != 0 {
+			t.Fatalf("must bypass: %+v", tc)
+		}
+	}
+	for _, ua := range []string{"Googlebot/2.1", "YandexBot/3.0", "TelegramBot (like TwitterBot)"} {
+		got := req("GET", model, ua, "")
+		if got.Body.String() != string(snapshot) || got.Header().Get("Vary") != "User-Agent" || got.Header().Get("Cache-Control") != "private, no-cache" {
+			t.Fatalf("incorrect bot response for %s", ua)
+		}
+	}
+	if got := req("HEAD", model, "Googlebot", ""); got.Body.Len() != 0 || got.Header().Get("ETag") == "" {
+		t.Fatal("incorrect snapshot HEAD")
+	}
+	current = spa
+	if got := req("GET", model, "Googlebot", ""); got.Body.String() != "untouched SPA" {
+		t.Fatal("stale catalog must fall back")
+	}
+	current = data
+	write(asset, []byte("corrupted"))
+	if got := req("GET", model, "Googlebot", ""); got.Body.String() != "untouched SPA" {
+		t.Fatal("bad checksum must fall back")
+	}
+	write(asset, snapshot)
+	if err := os.Remove(flag); err != nil {
+		t.Fatal(err)
+	}
+	if got := req("GET", model, "Googlebot", ""); got.Body.String() != "untouched SPA" {
+		t.Fatal("flag removal must fall back without restart")
+	}
+	write(manifestPath, manifest("../a-private-page.html"))
+	if _, err := storePrerenderHandler(live, root, spa, verifyData); err == nil {
+		t.Fatal("invalid path should be rejected")
+	}
+}

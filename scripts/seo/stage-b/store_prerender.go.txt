@@ -1,0 +1,120 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"io"
+	"io/fs"
+	"net/http"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"time"
+)
+
+var prerenderAgent = regexp.MustCompile(`(?i)(^|[^a-z0-9])(googlebot|yandex(bot|images|accessibilitybot)|bingbot|slurp|duckduckbot|baiduspider|facebookexternalhit|twitterbot|telegrambot)([^a-z0-9]|$)`)
+var prerenderRoute = regexp.MustCompile(`^/(about|catalog(/[a-z0-9-]+){0,2}|legal/[a-z0-9-]+)$`)
+var prerenderDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)
+
+const maxSnapshotBytes = 4 * 1024 * 1024
+
+// storePrerenderHandler is opt-in. Operators can atomically add or remove the
+// root's `enabled` file to toggle only the crawler response, without restarting.
+// The SPA handler remains authoritative for the URL space.
+func storePrerenderHandler(live http.Handler, root, spaHash string, validData func(context.Context, string) bool) (http.Handler, error) {
+	if root == "" {
+		return live, nil
+	}
+	if !filepath.IsAbs(root) || !prerenderDigest.MatchString(spaHash) || validData == nil {
+		return live, errors.New("invalid prerender configuration")
+	}
+	files := os.DirFS(root)
+	manifestFile, err := files.Open("manifest.json")
+	if err != nil {
+		return live, err
+	}
+	defer manifestFile.Close()
+	type snapshot struct{ File, SHA256 string }
+	var manifest struct {
+		Version    int
+		SpaSHA256  string
+		DataSHA256 string
+		Routes     map[string]snapshot
+	}
+	if err = json.NewDecoder(io.LimitReader(manifestFile, 512*1024)).Decode(&manifest); err != nil {
+		return live, err
+	}
+	if manifest.Version != 1 || manifest.SpaSHA256 != spaHash || !prerenderDigest.MatchString(manifest.DataSHA256) || len(manifest.Routes) == 0 || len(manifest.Routes) > 1500 {
+		return live, errors.New("prerender manifest does not match the live storefront")
+	}
+	for route, asset := range manifest.Routes {
+		if route != "/" && !prerenderRoute.MatchString(route) {
+			return live, errors.New("invalid route in prerender manifest")
+		}
+		expected := "home.html"
+		if route != "/" {
+			expected = strings.TrimPrefix(route, "/") + "/index.html"
+		}
+		if asset.File != expected || !prerenderDigest.MatchString(asset.SHA256) {
+			return live, errors.New("invalid file in prerender manifest")
+		}
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		path := r.URL.EscapedPath()
+		if path == "/store/" {
+			path = "/" // The live Caddy storefront forwards its public home here.
+		}
+		asset, found := manifest.Routes[path]
+		if !found || (r.Method != http.MethodGet && r.Method != http.MethodHead) || r.URL.RawQuery != "" {
+			live.ServeHTTP(w, r)
+			return
+		}
+		// Never let a shared cache mix the bot and live versions.
+		w.Header().Add("Vary", "User-Agent")
+		if !prerenderAgent.MatchString(r.UserAgent()) || r.Header.Get("Authorization") != "" {
+			live.ServeHTTP(w, r)
+			return
+		}
+		flag, err := os.Lstat(filepath.Join(root, "enabled"))
+		if err != nil || !flag.Mode().IsRegular() || !validData(r.Context(), manifest.DataSHA256) {
+			live.ServeHTTP(w, r)
+			return
+		}
+		body, err := readPrerenderFile(files, asset.File)
+		if err != nil {
+			live.ServeHTTP(w, r)
+			return
+		}
+		digest := sha256.Sum256(body)
+		if hex.EncodeToString(digest[:]) != asset.SHA256 {
+			live.ServeHTTP(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "private, no-cache")
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("ETag", `"`+asset.SHA256+`"`)
+		http.ServeContent(w, r, "index.html", time.Time{}, bytes.NewReader(body))
+	}), nil
+}
+
+func readPrerenderFile(files fs.FS, name string) ([]byte, error) {
+	file, err := files.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil || !info.Mode().IsRegular() || info.Size() <= 0 || info.Size() > maxSnapshotBytes {
+		return nil, errors.New("unavailable prerender document")
+	}
+	data, err := io.ReadAll(io.LimitReader(file, maxSnapshotBytes+1))
+	if len(data) > maxSnapshotBytes {
+		return nil, errors.New("prerender document too large")
+	}
+	return data, err
+}
