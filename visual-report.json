@@ -1,0 +1,254 @@
+[
+  {
+    "pair": "01-home-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "01-home-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "01-home-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "01-home-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "01-home-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "01-home-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-360.png",
+    "different_pixels": 9,
+    "percent": 0.003125,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-390.png",
+    "different_pixels": 9,
+    "percent": 0.0027342325920524974,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-768.png",
+    "different_pixels": 16,
+    "percent": 0.0020345052083333335,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-1024.png",
+    "different_pixels": 32,
+    "percent": 0.004069010416666667,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-1440.png",
+    "different_pixels": 16,
+    "percent": 0.0012345679012345679,
+    "pass": true
+  },
+  {
+    "pair": "02-catalog-1920.png",
+    "different_pixels": 16,
+    "percent": 0.0007716049382716049,
+    "pass": true
+  },
+  {
+    "pair": "03-product-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "03-product-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "03-product-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "03-product-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "03-product-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "03-product-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "04-offer-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "05-menu-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "06-request-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-360.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-390.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-768.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-1024.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-1440.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  },
+  {
+    "pair": "07-scene-1920.png",
+    "different_pixels": 0,
+    "percent": 0.0,
+    "pass": true
+  }
+]
