@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #04080f;
+    color: #eef6ff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: rgba(190, 222, 255, 0.28);
+  }
+}
+
+@layer components {
+  .battle-help, .crosshair, .charge-track, .hit-marker, .snow-impact {
+    position: absolute;
+    z-index: 25;
+    left: 50%;
+    pointer-events: none;
+    translate: -50% -50%;
+  }
+  .battle-help {
+    bottom: 14px;
+    width: 95%;
+    text-align: center;
+    text-shadow: 0 1px 4px #051426;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .crosshair, .hit-marker {
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    color: white;
+    filter: drop-shadow(0 1px 2px #0c223c);
+  }
+  .crosshair, .crosshair i { background: currentColor; box-shadow: 0 0 0 1px #122e45a8; }
+  .crosshair i {
+    position: absolute;
+    left: 1px;
+    top: -11px;
+    width: 2px;
+    height: 6px;
+    border-radius: 2px;
+    transform-origin: 1px 13px;
+  }
+  .crosshair i:nth-child(2) { rotate: 90deg; }
+  .crosshair i:nth-child(3) { rotate: 180deg; }
+  .crosshair i:nth-child(4) { rotate: 270deg; }
+  .charge-track {
+    top: calc(50% + 32px);
+    width: 82px;
+    height: 5px;
+    background: #102537a6;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .charge-track div {
+    height: 100%;
+    background: #ffcc77;
+    transform-origin: left;
+    transition: transform 80ms linear;
+  }
+  .hit-marker, .snow-impact { opacity: 0; }
+  .hit-marker[data-head="true"] { color: #ffc55d; }
+  .hit-marker::before, .hit-marker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -17px;
+    width: 38px;
+    height: 4px;
+    background: linear-gradient(90deg, currentColor 25%, transparent 25% 75%, currentColor 75%);
+    rotate: 45deg;
+  }
+  .hit-marker::after { rotate: -45deg; }
+  .snow-impact {
+    inset: 0;
+    translate: none;
+    background: radial-gradient(ellipse, transparent 52%, #c6ebffc9);
+  }
+  .snow-impact[data-head="true"] {
+    background:
+      radial-gradient(ellipse 25% 35% at 4% 8%, #fff 5%, transparent 85%),
+      radial-gradient(ellipse 21% 42% at 91% 85%, #fff9 5%, transparent 95%),
+      radial-gradient(ellipse, #fff1 15%, #d9f5ff99 62%, #fff 95%);
+  }
+  .snow-impact i {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 24% 28%, white 0.9vmin, transparent 1.4vmin),
+      radial-gradient(circle at 29% 33%, #fffd 0.4vmin, transparent 0.9vmin),
+      radial-gradient(circle at 43% 12%, white 1.2vmin, transparent 2.3vmin),
+      radial-gradient(circle at 69% 22%, white 0.8vmin, transparent 1.7vmin),
+      radial-gradient(circle at 88% 42%, #fffe 2vmin, transparent 3.2vmin),
+      radial-gradient(circle at 73% 75%, #fffe 1.1vmin, transparent 1.6vmin),
+      radial-gradient(circle at 69% 79%, white 0.4vmin, transparent 0.9vmin),
+      radial-gradient(circle at 44% 88%, white 1.1vmin, transparent 2vmin),
+      radial-gradient(circle at 12% 67%, white 1.5vmin, transparent 2.4vmin);
+  }
+  .snow-impact span, .hit-marker span {
+    position: absolute;
+    top: calc(50% - 50px);
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 14px;
+    font-weight: 800;
+    text-shadow: 0 1px 3px #071728, 0 0 8px #081528;
+    white-space: nowrap;
+  }
+  .snow-impact span { top: calc(50% + 64px); }
+  @media (prefers-reduced-motion: reduce) {
+    .snow-impact[data-head], .snow-impact { background: none; }
+  }
+}
