@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17222b">
+  <title>Праймпарк — цех станков</title>
+  <meta name="description" content="Игровой осмотр станков Прайм Станки в общем гараже: TurnY, VMC 1160 Pro и VMC 1160 ATC.">
+  <link rel="icon" href="/prime.svg" type="image/svg+xml">
+  <link rel="preload" href="/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <canvas id="view" aria-label="Трёхмерный цех Праймпарк"></canvas>
+
+  <section id="cover" class="cover" aria-labelledby="cover-title">
+    <div class="cover__blueprint" aria-hidden="true"></div>
+    <header class="cover__brand">
+      <img src="/prime.svg" alt="" width="30" height="30">
+      <span>ПРАЙМСТАНКИ</span>
+    </header>
+    <div class="cover__body">
+      <p class="eyebrow">Игровой осмотр оборудования</p>
+      <h1 id="cover-title">ПРАЙМ<span>ПАРК</span></h1>
+      <p class="cover__lead">Общий гараж станков в реальном масштабе. Подойдите к каждому станку, запустите полный 3D-цикл и посмотрите его в работе.</p>
+      <ul class="cover__machines" aria-label="Станки в цехе">
+        <li><span class="cover__num">01</span><strong>TurnY</strong><small>Токарный центр с осью Y</small></li>
+        <li><span class="cover__num">02</span><strong>VMC 1160 Pro</strong><small>Вертикальный обрабатывающий центр</small></li>
+        <li><span class="cover__num">03</span><strong>VMC 1160 ATC</strong><small>Автоматическая смена инструмента</small></li>
+      </ul>
+      <div class="cover__actions">
+        <button id="enter" class="button button--primary" type="button">Войти в цех</button>
+        <p class="cover__note">3D-модели загрузятся только после входа. Управление: WASD, мышь или свайп; на телефоне — джойстик.</p>
+      </div>
+    </div>
+    <footer class="cover__foot">
+      <span>Праймпарк · локальный осмотр</span>
+      <span>Цех 36 × 36 м</span>
+    </footer>
+  </section>
+
+  <div id="loading" class="loading" hidden role="status" aria-live="polite">
+    <div class="loading__card">
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="loading-label">Подготовка цеха…</p>
+    </div>
+  </div>
+
+  <div id="hud" class="hud" hidden>
+    <header class="hud__bar">
+      <div class="hud__brand">
+        <img src="/prime.svg" alt="" width="24" height="24">
+        <span>ПРАЙМ<span>ПАРК</span></span>
+      </div>
+      <span id="online" class="pill">Локальный осмотр</span>
+    </header>
+
+    <div class="hint" id="hint">Клик — осмотреть станок · WASD — идти · Shift — быстрее · Esc — вернуть курсор</div>
+    <div class="crosshair" id="crosshair" aria-hidden="true"></div>
+
+    <nav class="bays" id="bays" aria-label="Станки в цехе"></nav>
+
+    <aside class="card" id="card" hidden aria-live="polite">
+      <button class="card__close" id="card-close" type="button" aria-label="Закрыть карточку">×</button>
+      <p class="eyebrow" id="card-kicker"></p>
+      <h2 id="card-title"></h2>
+      <p class="card__sub" id="card-sub"></p>
+      <dl class="card__facts" id="card-facts"></dl>
+      <p class="card__state" id="card-state"></p>
+      <div class="card__actions">
+        <button class="button button--small button--secondary" id="card-cycle" type="button" hidden>Пауза цикла</button>
+        <button class="button button--small button--ghost" id="card-approach" type="button">К станку</button>
+        <a class="button button--small button--ghost" id="card-link" href="/store/#catalog/turn" target="_blank" rel="noopener">Открыть в каталоге</a>
+      </div>
+    </aside>
+
+    <div class="stick" id="stick" aria-label="Джойстик движения">
+      <div class="stick__knob" id="stick-knob"></div>
+    </div>
+  </div>
+
+  <div id="error" class="error" hidden role="alert"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

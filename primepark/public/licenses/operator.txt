@@ -1,0 +1,4 @@
+Man in T-Shirt and Jeans · Grab3D, CC0
+https://grab3d.com/models/characters/man-in-t-shirt/
+https://creativecommons.org/publicdomain/zero/1.0/
+Оптимизирована сетка и текстуры, созданы два варианта GLB, адаптированы бег и ходьба.
